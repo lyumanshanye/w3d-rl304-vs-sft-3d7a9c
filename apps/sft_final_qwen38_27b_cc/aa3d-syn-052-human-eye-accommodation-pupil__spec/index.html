@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accommodation — Human Eye Study</title>
+    <meta name="description" content="An explorable, sectioned human eye demonstrating accommodation, pupil light response, and ocular anatomy." />
+    <script type="module" crossorigin src="./assets/index-BVI_Iotq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ctt0HuVt.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene" aria-label="Interactive 3D human eye"></div>
+      <div id="labels" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="eyebrow">Ocular optics · interactive study</span>
+          <h1>Accommodation <span class="dash">—</span> Human Eye Study</h1>
+        </div>
+        <div class="status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Auto-focus · near book</span>
+        </div>
+      </header>
+
+      <aside class="panel" id="controls">
+        <section class="control-group">
+          <div class="group-head">
+            <h2>Focus</h2>
+            <button class="toggle" id="autoToggle" aria-pressed="true">Auto</button>
+          </div>
+          <label class="slider-row" for="accommodation">
+            <span>Accommodation</span>
+            <output id="accommodationOut">100%</output>
+          </label>
+          <input type="range" id="accommodation" min="0" max="1" step="0.01" value="1" />
+          <div class="scale"><span>Distance</span><span>Near</span></div>
+          <label class="select-row" for="targetSelect">
+            <span>Active target</span>
+            <select id="targetSelect">
+              <option value="book">Near book</option>
+              <option value="mountain">Distant mountain</option>
+              <option value="light">Light source</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="control-group">
+          <div class="group-head">
+            <h2>Illumination</h2>
+            <output id="pupilOut">2.5 mm</output>
+          </div>
+          <label class="slider-row" for="light">
+            <span>Light level</span>
+            <output id="lightOut">100%</output>
+          </label>
+          <input type="range" id="light" min="0" max="1" step="0.01" value="1" />
+          <div class="scale"><span>Dark</span><span>Bright</span></div>
+        </section>
+
+        <section class="control-group">
+          <div class="group-head">
+            <h2>Dissection</h2>
+            <button class="ghost" id="layersAll">All layers</button>
+          </div>
+          <div class="layer-grid" id="layerGrid">
+            <label><input type="checkbox" data-layer="sclera" checked /> Sclera</label>
+            <label><input type="checkbox" data-layer="iris" checked /> Iris</label>
+            <label><input type="checkbox" data-layer="lens" checked /> Lens</label>
+            <label><input type="checkbox" data-layer="ciliary" checked /> Ciliary body</label>
+            <label><input type="checkbox" data-layer="zonules" checked /> Zonules</label>
+            <label><input type="checkbox" data-layer="retina" checked /> Retina</label>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <div class="group-head">
+            <h2>Stations</h2>
+            <span class="hint">spline camera</span>
+          </div>
+          <div class="station-list" id="stationList">
+            <button data-station="0" class="active">Exterior</button>
+            <button data-station="1">Cornea</button>
+            <button data-station="2">Anterior chamber</button>
+            <button data-station="3">Lens equator</button>
+            <button data-station="4">Retina</button>
+          </div>
+        </section>
+
+        <div class="panel-foot">
+          <button class="ghost wide" id="reseed">Reseed procedural detail</button>
+          <span class="seed" id="seedLabel">seed 0x1A2B</span>
+        </div>
+      </aside>
+
+      <div class="readout" id="readout">
+        <div class="readout-item">
+          <span class="label">Lens curvature</span>
+          <strong id="curvatureOut">steep</strong>
+        </div>
+        <div class="readout-item">
+          <span class="label">Pupil</span>
+          <strong id="pupilDiam">2.5 mm</strong>
+        </div>
+        <div class="readout-item">
+          <span class="label">Zonule tension</span>
+          <strong id="tensionOut">slack</strong>
+        </div>
+        <div class="readout-item">
+          <span class="label">Station</span>
+          <strong id="stationOut">Exterior</strong>
+        </div>
+      </div>
+
+      <div class="legend" id="legend">
+        <span><i class="swatch sclera"></i>sclera</span>
+        <span><i class="swatch iris"></i>iris</span>
+        <span><i class="swatch lens"></i>lens</span>
+        <span><i class="swatch muscle"></i>ciliary</span>
+        <span><i class="swatch retina"></i>retina</span>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading-inner">
+          <span class="pulse"></span>
+          <span>Building ocular rig…</span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

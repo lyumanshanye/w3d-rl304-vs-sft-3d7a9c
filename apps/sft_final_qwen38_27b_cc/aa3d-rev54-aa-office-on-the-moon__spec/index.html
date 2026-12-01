@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<script type="importmap">{"imports":{"three":"../../../vendor/three/build/three.module.js","three/addons/":"../../../vendor/three/examples/jsm/","three/examples/jsm/":"../../../vendor/three/examples/jsm/"}}</script>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05070c" />
+    <title>SELENE-7 · Lunar Field Office</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="vignette"></div>
+      <div id="crosshair"></div>
+      <header id="hud-top">
+        <div class="brand">
+          <span class="eyebrow">ARTEMIS PROGRAM · OUTPOST 07</span>
+          <h1>SELENE‑7 <em>Lunar Field Office</em></h1>
+        </div>
+        <div class="telemetry">
+          <div><span>SOL</span><b id="sol">0142</b></div>
+          <div><span>CREW</span><b>50</b></div>
+          <div><span>O₂</span><b>20.9%</b></div>
+          <div><span>LINK</span><b class="ok">STABLE</b></div>
+        </div>
+      </header>
+      <aside id="hud-left">
+        <div class="panel-label">STATION MAP</div>
+        <div id="minimap"></div>
+        <div class="panel-label">CURRENT ZONE</div>
+        <div id="zone" class="zone">EXTERIOR · EVA</div>
+        <div class="panel-label">AIRLOCK</div>
+        <div id="airlock" class="airlock">CLOSED</div>
+      </aside>
+      <div id="hud-bottom">
+        <div class="controls">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span>
+          <span><kbd>SHIFT</kbd> RUN</span>
+          <span><kbd>SPACE</kbd> JUMP</span>
+          <span><kbd>MOUSE</kbd> LOOK</span>
+          <span><kbd>T</kbd> TOUR</span>
+        </div>
+        <button id="tour-btn" class="tour-btn">▶ GUIDED TOUR</button>
+      </div>
+      <div id="tour-card" class="hidden">
+        <div class="tour-kicker">GUIDED TOUR · EXHIBIT <span id="tour-index">01</span></div>
+        <div id="tour-title">Operations Deck</div>
+        <div id="tour-desc">Mission control and surface coordination.</div>
+      </div>
+      <div id="toast"></div>
+      <div id="loading">
+        <div class="loading-inner">
+          <div class="loading-title">SELENE‑7</div>
+          <div class="loading-bar"><i></i></div>
+          <div class="loading-sub">PRESSURIZING HABITAT · CALIBRATING RIGS</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

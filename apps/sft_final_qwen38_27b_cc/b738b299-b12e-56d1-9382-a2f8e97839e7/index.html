@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbit Cadence Board</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #e8edf5;
+        --muted: #8f9bb0;
+        --panel: rgba(12, 17, 28, 0.82);
+        --line: rgba(148, 163, 184, 0.2);
+        --accent: #7dd3fc;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background: #05070d;
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+
+      #scene {
+        position: fixed;
+        inset: 0;
+      }
+
+      #scene canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .hud {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        width: min(300px, calc(100vw - 40px));
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--panel);
+        backdrop-filter: blur(12px);
+        pointer-events: none;
+      }
+
+      h1 {
+        margin: 0 0 4px;
+        font-size: 18px;
+        letter-spacing: 0.02em;
+      }
+
+      .subtitle {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .day-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+
+      .day-label {
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      #day-readout {
+        font-size: 30px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #day-readout span {
+        margin-left: 4px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 400;
+      }
+
+      .conjunction-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .conjunction-label {
+        color: var(--muted);
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      #conjunction-readout {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px;
+      }
+
+      .conjunction-chip {
+        padding: 3px 8px;
+        border: 1px solid rgba(125, 211, 252, 0.45);
+        border-radius: 999px;
+        background: rgba(125, 211, 252, 0.12);
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      #conjunction-readout.none {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .legend {
+        display: grid;
+        gap: 7px;
+        margin-top: 14px;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex: none;
+      }
+
+      .legend-name {
+        font-weight: 600;
+      }
+
+      .legend-meta {
+        margin-left: auto;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .controls {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        transform: translateX(-50%);
+        width: min(720px, calc(100vw - 40px));
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--panel);
+        backdrop-filter: blur(12px);
+      }
+
+      .timeline-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .timeline-end {
+        color: var(--muted);
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      #day-slider {
+        flex: 1;
+        min-width: 0;
+        accent-color: var(--accent);
+        cursor: pointer;
+      }
+
+      .button-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      button {
+        padding: 8px 18px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: rgba(148, 163, 184, 0.1);
+        color: var(--ink);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: rgba(148, 163, 184, 0.18);
+      }
+
+      button:focus-visible,
+      #day-slider:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      #play-button {
+        border-color: rgba(125, 211, 252, 0.5);
+        background: rgba(125, 211, 252, 0.16);
+        color: var(--accent);
+      }
+
+      @media (max-width: 600px) {
+        .hud {
+          top: 12px;
+          left: 12px;
+          width: calc(100vw - 24px);
+          padding: 14px;
+        }
+
+        .legend {
+          display: none;
+        }
+
+        .controls {
+          bottom: 12px;
+          width: calc(100vw - 24px);
+        }
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-XoRafnHw.js"></script>
+  </head>
+  <body>
+    <div id="scene" aria-label="Interactive orrery"></div>
+
+    <aside class="hud" aria-live="polite">
+      <h1>Orbit Cadence Board</h1>
+      <p class="subtitle">Deterministic four-body orrery</p>
+      <div class="day-row">
+        <span class="day-label">Mission day</span>
+        <div id="day-readout">0.0<span>d</span></div>
+      </div>
+      <div class="conjunction-row">
+        <span class="conjunction-label">Conjunctions</span>
+        <div id="conjunction-readout" class="none">none</div>
+      </div>
+      <div class="legend" id="legend"></div>
+    </aside>
+
+    <section class="controls" aria-label="Timeline controls">
+      <div class="timeline-row">
+        <span class="timeline-end">0</span>
+        <input id="day-slider" type="range" min="0" max="360" step="0.5" value="0" aria-label="Day" />
+        <span class="timeline-end">360</span>
+      </div>
+      <div class="button-row">
+        <button id="play-button" type="button">Play</button>
+        <button id="reset-button" type="button">Reset</button>
+      </div>
+    </section>
+
+  </body>
+</html>

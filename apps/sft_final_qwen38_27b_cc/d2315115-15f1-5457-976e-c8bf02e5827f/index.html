@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#05030a" />
+    <title>SPINAL // DESCENT — A Neural Highway</title>
+    <script type="module" crossorigin src="./assets/index-D0RXtDJ_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D-EpSYLx.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="labels" class="labels" aria-hidden="true"></div>
+
+      <header class="hud-top">
+        <div class="brand">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M20 4 C30 4 34 12 30 20 C26 28 14 30 10 24 C6 18 12 12 18 14 C24 16 24 24 18 26 C12 28 10 22 14 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="3" fill="currentColor"/>
+          </svg>
+          <div>
+            <h1>SPINAL<span>//</span>DESCENT</h1>
+            <p>a neural highway · cross-section 07</p>
+          </div>
+        </div>
+        <div class="top-meta">
+          <span class="live"><i></i>LIVE TRAFFIC</span>
+          <span id="clock">00:00:00</span>
+        </div>
+      </header>
+
+      <aside class="depth-rail" aria-label="Descent depth">
+        <div class="rail-track">
+          <div id="rail-fill" class="rail-fill"></div>
+          <div class="rail-ticks"></div>
+          <div id="rail-thumb" class="rail-thumb"></div>
+        </div>
+        <div class="rail-readout">
+          <span class="eyebrow">DEPTH</span>
+          <strong id="depth-value">0.0</strong>
+          <span class="unit">µm</span>
+        </div>
+        <ol id="layer-list" class="layer-list"></ol>
+      </aside>
+
+      <section id="layer-card" class="layer-card" aria-live="polite">
+        <span id="layer-index" class="eyebrow">LAYER 00 / 04</span>
+        <h2 id="layer-name">WHITE MATTER</h2>
+        <p id="layer-desc">Myelinated tracts bundle into vertical highways. Signals arrive as light.</p>
+        <div class="layer-stats">
+          <span><b id="stat-a">1,200</b> tracts</span>
+          <span><b id="stat-b">0.4</b> ms latency</span>
+        </div>
+      </section>
+
+      <div class="scroll-hint" id="scroll-hint">
+        <span>SCROLL TO DESCEND</span>
+        <svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2 v24 M4 18 l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </div>
+
+      <nav class="controls" aria-label="Journey controls">
+        <button id="auto-btn" class="ctl active" type="button" aria-pressed="true">AUTO</button>
+        <button id="sound-btn" class="ctl" type="button" aria-pressed="false">SOUND</button>
+        <button id="reset-btn" class="ctl" type="button">RESET</button>
+      </nav>
+
+      <div class="speed-readout">
+        <span class="eyebrow">VELOCITY</span>
+        <strong id="speed-value">0.0</strong><span class="unit">µm/s</span>
+      </div>
+
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="scanlines" aria-hidden="true"></div>
+      <div id="loading" class="loading">
+        <div class="loading-inner">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 C30 4 34 12 30 20 C26 28 14 30 10 24 C6 18 12 12 18 14 C24 16 24 24 18 26 C12 28 10 22 14 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>SYNAPTIC LINK</span>
+          <div class="loading-bar"><i id="loading-fill"></i></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

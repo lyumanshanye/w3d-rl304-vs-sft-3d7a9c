@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17332b" />
+    <title>Windward Archery Range</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2216%22 fill=%22%23e8792f%22/%3E%3Ctext x=%2216%22 y=%2223%22 font-size=%2220%22 text-anchor=%22middle%22 fill=%22%23f4efe2%22%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-ClFnoex_.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-0B9IhW52.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">✦</span>
+          <div>
+            <h1>WINDWARD</h1>
+            <p>ARCHERY RANGE · EST. 2026</p>
+          </div>
+        </div>
+        <div class="wind-card">
+          <span class="wind-label">WIND</span>
+          <span class="wind-value" id="windValue">3.2</span>
+          <span class="wind-unit">m/s</span>
+          <div class="wind-bars" id="windBars"></div>
+        </div>
+      </header>
+
+      <aside class="score-card">
+        <span class="eyebrow">LAST SHOT</span>
+        <strong id="scoreValue">—</strong>
+        <span id="scoreDetail">Release an arrow to begin</span>
+        <div class="score-rule"></div>
+        <span class="eyebrow">SHOTS</span>
+        <span id="shotCount">0</span>
+      </aside>
+
+      <section class="controls" aria-label="Arrow tuning controls">
+        <div class="control-head">
+          <div>
+            <span class="eyebrow">TUNE YOUR SHOT</span>
+            <h2>Draw &amp; Release</h2>
+          </div>
+          <button class="reset-view" id="resetView" title="Reset camera">↺ View</button>
+        </div>
+
+        <div class="slider-row">
+          <label for="drawWeight">Draw weight <output id="drawWeightOut">45 lb</output></label>
+          <input type="range" id="drawWeight" min="25" max="65" value="45" step="1" />
+          <div class="range-ends"><span>Light</span><span>Heavy</span></div>
+        </div>
+
+        <div class="slider-row">
+          <label for="aimAngle">Aim angle <output id="aimAngleOut">2.0°</output></label>
+          <input type="range" id="aimAngle" min="-8" max="8" value="2" step="0.5" />
+          <div class="range-ends"><span>Low</span><span>High</span></div>
+        </div>
+
+        <div class="slider-row">
+          <label for="stiffness">Arrow stiffness <output id="stiffnessOut">60%</output></label>
+          <input type="range" id="stiffness" min="20" max="100" value="60" step="1" />
+          <div class="range-ends"><span>Whip</span><span>Stiff</span></div>
+        </div>
+
+        <button class="release" id="release">
+          <span class="release-icon">➤</span>
+          <span>RELEASE ARROW</span>
+          <kbd>SPACE</kbd>
+        </button>
+        <p class="hint">Drag to orbit · Scroll to zoom · Tune, release, and read the wind.</p>
+      </section>
+
+      <div class="toast" id="toast"></div>
+    </div>
+  </body>
+</html>

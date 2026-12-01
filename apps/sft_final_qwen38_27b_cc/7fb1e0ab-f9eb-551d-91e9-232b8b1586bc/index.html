@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080b24" />
+    <title>Kinetic Festival — Wind &amp; Beat</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23ff3d8b%22/%3E%3Cpath d=%22M8 8h16v6H8zm0 10h16v6H8z%22 fill=%22%2335f2e0%22/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-B1F09auq.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C4fnqcA8.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <header class="hud hud-top">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>KINETIC<br /><em>FESTIVAL</em></h1>
+            <p>A temporary street of moving flags</p>
+          </div>
+        </div>
+        <div class="live">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>LIVE STREET</span>
+          <span class="live-time" id="clock">20:00</span>
+        </div>
+      </header>
+
+      <div class="hud hud-bottom">
+        <div class="controls" aria-label="Festival controls">
+          <div class="control-head">
+            <span class="control-title">ATMOSPHERE</span>
+            <span class="control-hint">Drag to look · Space to play</span>
+          </div>
+          <div class="sliders">
+            <label class="slider-row" for="wind">
+              <span class="slider-label"><span>Wind</span><output id="wind-value">45</output></span>
+              <input id="wind" type="range" min="0" max="100" value="45" />
+            </label>
+            <label class="slider-row" for="music">
+              <span class="slider-label"><span>Music</span><output id="music-value">65</output></span>
+              <input id="music" type="range" min="0" max="100" value="65" />
+            </label>
+          </div>
+          <div class="presets" role="group" aria-label="Atmosphere presets">
+            <button type="button" data-preset="calm">Calm</button>
+            <button type="button" data-preset="groove" class="active">Groove</button>
+            <button type="button" data-preset="wild">Wild</button>
+          </div>
+          <button id="sound" class="sound" type="button" aria-pressed="false">
+            <span class="sound-icon" aria-hidden="true"></span>
+            <span id="sound-label">Play sound</span>
+          </button>
+        </div>
+        <div class="readout" aria-live="polite">
+          <span class="readout-label">VIBE</span>
+          <span class="readout-value" id="vibe">GROOVE</span>
+        </div>
+      </div>
+
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+    </div>
+  </body>
+</html>

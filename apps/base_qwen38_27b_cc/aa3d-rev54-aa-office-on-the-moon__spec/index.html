@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lunar Field Station — Metre-Scale Office Habitat</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+    #app { position: fixed; inset: 0; }
+    canvas { display: block; }
+    #hud {
+      position: fixed; top: 14px; left: 14px; z-index: 10;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #cfe3ff; font-size: 12px; line-height: 1.5;
+      background: rgba(6, 12, 24, 0.72); border: 1px solid rgba(120, 170, 255, 0.25);
+      border-radius: 10px; padding: 10px 14px; backdrop-filter: blur(6px);
+      user-select: none; pointer-events: none; max-width: 320px;
+    }
+    #hud h1 { margin: 0 0 4px; font-size: 13px; letter-spacing: 0.14em; color: #9ec5ff; font-weight: 600; }
+    #hud .dim { color: #7d93b8; }
+    #hud .key { color: #ffd9a0; font-weight: 600; }
+    #tour {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+      font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #ffe9c9; font-size: 13px; letter-spacing: 0.08em;
+      background: rgba(24, 16, 6, 0.72); border: 1px solid rgba(255, 200, 120, 0.35);
+      border-radius: 999px; padding: 8px 22px; backdrop-filter: blur(6px);
+      user-select: none; pointer-events: none; white-space: nowrap;
+    }
+    #err {
+      position: fixed; inset: auto 0 0 0; z-index: 20; display: none;
+      background: #3a0d0d; color: #ffd7d7; font: 12px/1.5 monospace; padding: 8px 12px;
+      white-space: pre-wrap; max-height: 40vh; overflow: auto;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-QnCRGBLp.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="hud">
+    <h1>LUNAR FIELD STATION · HADLEY-7</h1>
+    <div><span class="key">WASD</span> move · <span class="key">Mouse</span> look · <span class="key">Shift</span> run</div>
+    <div><span class="key">T</span> guided camera tour · <span class="key">Esc</span> release mouse</div>
+    <div class="dim">1 unit = 1 m · deck at 1.12 m · 50 crew · Rapier-style capsule collision</div>
+  </div>
+  <div id="tour" style="display:none"></div>
+  <div id="err"></div>
+</body>
+</html>

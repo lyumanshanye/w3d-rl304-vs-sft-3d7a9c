@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beer Pour — Interactive 3D</title>
+  <style>
+    :root {
+      --amber: #f2a93b;
+      --amber-deep: #c97a16;
+      --foam: #fff3dc;
+      --ink: #2a1c0c;
+      --panel: rgba(20, 13, 5, 0.72);
+      --panel-border: rgba(242, 169, 59, 0.35);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #120c06; }
+    body {
+      font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--foam);
+      -webkit-font-smoothing: antialiased;
+    }
+    #app { position: fixed; inset: 0; }
+    #app canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+
+    .vignette {
+      position: fixed; inset: 0; pointer-events: none; z-index: 2;
+      background:
+        radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(0,0,0,0.42) 100%),
+        linear-gradient(180deg, rgba(0,0,0,0.25) 0%, transparent 18%);
+    }
+
+    .hud { position: fixed; z-index: 5; pointer-events: none; }
+    .hud * { pointer-events: auto; }
+
+    /* ---------- header ---------- */
+    #header { top: 22px; left: 26px; max-width: 340px; }
+    #header .kicker {
+      font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase;
+      color: var(--amber); opacity: 0.9; margin-bottom: 6px;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+    }
+    #header h1 {
+      font-size: 30px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.05;
+      color: #fff8ec; text-shadow: 0 2px 14px rgba(0,0,0,0.65);
+    }
+    #header h1 em { font-style: normal; color: var(--amber); }
+    #header .sub {
+      margin-top: 8px; font-size: 13px; line-height: 1.45; color: rgba(255,243,220,0.75);
+      text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+    }
+
+    /* ---------- control panel ---------- */
+    #panel {
+      left: 26px; bottom: 26px; width: 268px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 16px;
+      padding: 16px 16px 14px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    #panel .row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    #panel .row:last-child { margin-bottom: 0; }
+    #panel label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,243,220,0.62); width: 62px; flex: none; }
+    #panel .val { font-size: 12px; color: var(--amber); width: 52px; text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+
+    input[type="range"] {
+      -webkit-appearance: none; appearance: none; flex: 1; height: 4px; border-radius: 4px;
+      background: linear-gradient(90deg, var(--amber-deep), var(--amber));
+      outline: none; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 15px; height: 15px; border-radius: 50%;
+      background: #fff6e6; border: 2px solid var(--amber-deep);
+      box-shadow: 0 1px 6px rgba(0,0,0,0.5); cursor: grab;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 13px; height: 13px; border-radius: 50%;
+      background: #fff6e6; border: 2px solid var(--amber-deep);
+      box-shadow: 0 1px 6px rgba(0,0,0,0.5); cursor: grab;
+    }
+
+    .btn {
+      font: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+      border-radius: 10px; border: 1px solid transparent; cursor: pointer;
+      padding: 9px 14px; transition: transform 0.08s ease, box-shadow 0.15s ease, background 0.15s ease;
+      color: var(--ink);
+    }
+    .btn:active { transform: translateY(1px) scale(0.99); }
+    .btn.primary {
+      background: linear-gradient(180deg, #ffc964 0%, var(--amber) 55%, var(--amber-deep) 100%);
+      box-shadow: 0 4px 18px rgba(242,169,59,0.4), inset 0 1px 0 rgba(255,255,255,0.5);
+      color: #3a2404;
+    }
+    .btn.primary:hover { box-shadow: 0 6px 24px rgba(242,169,59,0.55), inset 0 1px 0 rgba(255,255,255,0.5); }
+    .btn.ghost {
+      background: rgba(255,243,220,0.08); color: var(--foam);
+      border-color: rgba(255,243,220,0.22);
+    }
+    .btn.ghost:hover { background: rgba(255,243,220,0.16); }
+    #btn-pour { flex: 1; }
+    #btn-pour.pouring {
+      background: linear-gradient(180deg, #ffe9c4 0%, #ffd98f 60%, #f2b45a 100%);
+      box-shadow: 0 4px 26px rgba(255,214,130,0.75), inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    .toggle { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+    .toggle input { display: none; }
+    .toggle .pill {
+      width: 34px; height: 19px; border-radius: 19px; background: rgba(255,243,220,0.14);
+      border: 1px solid rgba(255,243,220,0.25); position: relative; transition: background 0.15s;
+      flex: none;
+    }
+    .toggle .pill::after {
+      content: ""; position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%;
+      background: #fff3dc; transition: left 0.15s ease;
+    }
+    .toggle input:checked + .pill { background: var(--amber); border-color: var(--amber); }
+    .toggle input:checked + .pill::after { left: 17px; background: #3a2404; }
+    .toggle .tlabel { font-size: 12px; color: rgba(255,243,220,0.8); }
+
+    /* ---------- fill meter ---------- */
+    #meter { right: 26px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    #meter .tube {
+      width: 14px; height: 220px; border-radius: 10px;
+      background: rgba(12, 8, 3, 0.55);
+      border: 1px solid rgba(242,169,59,0.4);
+      position: relative; overflow: hidden;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.6);
+    }
+    #meter .fill {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 0%;
+      background: linear-gradient(180deg, #ffd27a 0%, #f2a93b 40%, #b05f0a 100%);
+      transition: height 0.12s linear;
+    }
+    #meter .foamcap {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 0%;
+      background: linear-gradient(180deg, #fffdf6, #f3e3c2);
+      transition: height 0.12s linear;
+    }
+    #meter .pct { font-size: 12px; font-weight: 700; color: var(--amber); font-variant-numeric: tabular-nums; text-shadow: 0 1px 6px rgba(0,0,0,0.7); }
+    #meter .cap { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,243,220,0.5); writing-mode: vertical-rl; text-orientation: mixed; }
+
+    /* ---------- status chip ---------- */
+    #status {
+      right: 26px; bottom: 26px;
+      background: var(--panel); border: 1px solid var(--panel-border);
+      border-radius: 999px; padding: 9px 16px;
+      font-size: 12px; letter-spacing: 0.06em; color: rgba(255,243,220,0.85);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      display: flex; align-items: center; gap: 9px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    }
+    #status .dot { width: 8px; height: 8px; border-radius: 50%; background: #6b6b6b; flex: none; transition: background 0.2s; }
+    #status.pouring .dot { background: #ffb340; box-shadow: 0 0 10px #ffb340; animation: pulse 0.9s ease-in-out infinite; }
+    #status.full .dot { background: #7ddb7d; box-shadow: 0 0 10px #7ddb7d; }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.7; } }
+
+    /* ---------- hint ---------- */
+    #hint {
+      left: 50%; bottom: 24px; transform: translateX(-50%);
+      font-size: 12px; color: rgba(255,243,220,0.55); letter-spacing: 0.04em;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.7); white-space: nowrap;
+    }
+    #hint b { color: rgba(255,243,220,0.85); font-weight: 600; }
+
+    @media (max-width: 760px) {
+      #header { max-width: 240px; }
+      #header h1 { font-size: 22px; }
+      #panel { width: 220px; left: 14px; bottom: 14px; }
+      #meter { display: none; }
+      #hint { display: none; }
+      #status { right: 14px; bottom: 14px; }
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-Dvz3rjPA.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div class="vignette"></div>
+
+  <div class="hud" id="header">
+    <div class="kicker">Interactive 3D · WebGL</div>
+    <h1>The Perfect <em>Pour</em></h1>
+    <div class="sub">Pull the tap, watch the amber pour, and catch a crisp foam head. Orbit the scene to admire the glass.</div>
+  </div>
+
+  <div class="hud" id="panel">
+    <div class="row">
+      <label>Flow</label>
+      <input id="flow" type="range" min="0.4" max="1.6" step="0.01" value="1" />
+      <span class="val" id="flow-val">1.00×</span>
+    </div>
+    <div class="row">
+      <label>Bubbles</label>
+      <input id="bubbles" type="range" min="0" max="2" step="0.01" value="1" />
+      <span class="val" id="bubbles-val">1.00×</span>
+    </div>
+    <div class="row">
+      <label>Light</label>
+      <input id="light" type="range" min="0.25" max="1.6" step="0.01" value="1" />
+      <span class="val" id="light-val">1.00×</span>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="btn-pour">Hold to Pour</button>
+      <button class="btn ghost" id="btn-reset">Reset</button>
+    </div>
+    <div class="row">
+      <label class="toggle" title="Toggle orbit camera">
+        <input type="checkbox" id="orbit" checked />
+        <span class="pill"></span>
+        <span class="tlabel">Auto orbit</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="hud" id="meter">
+    <div class="cap">Fill</div>
+    <div class="tube">
+      <div class="foamcap" id="foamcap"></div>
+      <div class="fill" id="fillbar"></div>
+    </div>
+    <div class="pct" id="pct">0%</div>
+  </div>
+
+  <div class="hud" id="status"><span class="dot"></span><span id="status-text">Tap closed</span></div>
+
+  <div class="hud" id="hint"><b>Drag</b> to orbit &nbsp;·&nbsp; <b>Scroll</b> to zoom &nbsp;·&nbsp; <b>Hold Pour</b> or press <b>Space</b></div>
+
+</body>
+</html>

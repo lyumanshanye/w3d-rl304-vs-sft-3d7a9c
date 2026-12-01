@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b120d" />
+    <title>Dionaea · Venus Flytrap</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b120d'/%3E%3Cpath d='M32 50C20 40 14 28 22 16C26 26 30 32 32 36C34 32 38 26 42 16C50 28 44 40 32 50Z' fill='%23b8f36a'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CvZWihYj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BnfO_zJ5.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div class="vignette"></div>
+    <header class="hud-top">
+      <div class="brand">
+        <span class="eyebrow">SPECIMEN 01 · CARNIVOROUS PLANT</span>
+        <h1>DIONAEA</h1>
+        <p>Venus Flytrap</p>
+      </div>
+      <div class="controls">
+        <button id="slow" type="button" aria-pressed="false">
+          <span class="icon">◒</span> Slow motion
+        </button>
+        <button id="reset" type="button">
+          <span class="icon">↺</span> Reset
+        </button>
+      </div>
+    </header>
+    <section class="status-card" aria-live="polite">
+      <span class="status-label">TRAP STATUS</span>
+      <span id="status" class="status-value">AWAITING TRIGGER</span>
+      <div class="progress"><i id="dot1"></i><i id="dot2"></i></div>
+    </section>
+    <aside class="instructions">
+      <span class="step">01</span>
+      <p>Touch the glowing trigger hairs <strong>twice</strong> to snap the lobes shut.</p>
+    </aside>
+    <footer class="hud-bottom">
+      <span>Drag to orbit · Scroll to zoom</span>
+      <span id="mode-label">LIVE MOTION</span>
+    </footer>
+  </body>
+</html>

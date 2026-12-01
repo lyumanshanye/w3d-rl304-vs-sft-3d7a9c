@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Particle Constraint Gallery</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%2333ccff'/%3E%3C/svg%3E" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0e1116; }
+    #app { position: fixed; inset: 0; }
+    #app canvas { display: block; }
+    #ui {
+      position: fixed; top: 14px; left: 14px; z-index: 10;
+      display: flex; flex-direction: column; gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: #dfe6f0; user-select: none;
+    }
+    #ui .title { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
+    #ui .row { display: flex; gap: 8px; }
+    #ui button {
+      font: inherit; font-size: 13px; padding: 7px 14px; cursor: pointer;
+      color: #dfe6f0; background: #1b2230; border: 1px solid #33405a; border-radius: 7px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    #ui button:hover { background: #243049; }
+    #ui button.active { background: #2f4a7a; border-color: #5b83c4; }
+    #ui .status { font-size: 12px; color: #9fb0c8; }
+    #ui .hint { font-size: 11px; color: #66748c; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: baseline; }
+  </style>
+  <script type="module" crossorigin src="./assets/index-DuFNq8oB.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="ui">
+    <div class="title">Particle Constraint Gallery</div>
+    <div class="row">
+      <button id="btn-t0" data-target="0"><span class="dot" style="background:rgb(51,204,255)"></span>T0 Torus</button>
+      <button id="btn-t1" data-target="1"><span class="dot" style="background:rgb(255,140,38)"></span>T1 Cube</button>
+      <button id="btn-t2" data-target="2"><span class="dot" style="background:rgb(179,77,255)"></span>T2 Helix</button>
+    </div>
+    <div class="status" id="status"></div>
+    <div class="hint">Keys: 1 / 2 / 3 select target &middot; R reset camera &middot; drag to orbit, wheel to zoom</div>
+  </div>
+</body>
+</html>

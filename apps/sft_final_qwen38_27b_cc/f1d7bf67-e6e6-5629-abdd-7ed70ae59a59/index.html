@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eef4f1" />
+    <title>Genesis — A Kinetic Civilization Field Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/index-iPYS-U1i.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DTYKx2yB.css">
+  </head>
+  <body>
+    <div id="app">
+      <main class="stage" aria-label="Interactive 3D field guide">
+        <canvas id="scene"></canvas>
+        <div class="stage-grid" aria-hidden="true"></div>
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <div>
+              <p class="eyebrow">FIELD GUIDE / VOL. 01</p>
+              <h1>Genesis</h1>
+            </div>
+          </div>
+          <div class="live-status">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>LIVE OBSERVATION</span>
+            <span class="status-divider" aria-hidden="true"></span>
+            <span id="clock">T+ 00:00</span>
+          </div>
+        </header>
+
+        <div class="scene-meta" aria-hidden="true">
+          <span>SECTOR 07 / KINETIC PLAIN</span>
+          <span>SCALE 1:4000</span>
+          <span>ORBIT: MANUAL</span>
+        </div>
+
+        <div class="annotations" id="annotations" aria-hidden="true">
+          <div class="annotation" data-anchor="seed">
+            <span class="annotation-dot"></span>
+            <span class="annotation-line"></span>
+            <span class="annotation-text"><b>KINETIC SEED</b><small>ORIGIN NODE</small></span>
+          </div>
+          <div class="annotation" data-anchor="hub">
+            <span class="annotation-dot"></span>
+            <span class="annotation-line"></span>
+            <span class="annotation-text"><b>PULSE HUB</b><small>SYNC 0.98</small></span>
+          </div>
+          <div class="annotation" data-anchor="corridor">
+            <span class="annotation-dot"></span>
+            <span class="annotation-line"></span>
+            <span class="annotation-text"><b>CORRIDOR ARRAY</b><small>LIGHT TRANSIT</small></span>
+          </div>
+        </div>
+
+        <div class="coordinate-readout" aria-hidden="true">
+          <span>X <b id="coord-x">+00.00</b></span>
+          <span>Y <b id="coord-y">+00.00</b></span>
+          <span>Z <b id="coord-z">+00.00</b></span>
+        </div>
+
+        <footer class="timeline">
+          <button class="play-button" id="play" type="button" aria-label="Play evolution">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+          </button>
+          <div class="timeline-body">
+            <div class="timeline-head">
+              <span id="stage-label">01 / THE SEED</span>
+              <span id="time-label">00.0%</span>
+            </div>
+            <input id="scrub" type="range" min="0" max="1000" value="0" step="1" aria-label="Evolution timeline" />
+            <div class="ticks" id="ticks" aria-hidden="true"></div>
+          </div>
+          <button class="replay-button" id="replay" type="button" aria-label="Replay evolution">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+          </button>
+        </footer>
+      </main>
+
+      <aside class="panel" aria-label="Evolution chapters">
+        <div class="panel-head">
+          <p class="eyebrow">OBSERVATION LOG</p>
+          <h2>A civilization<br />grown from one seed.</h2>
+          <p class="lede">Watch a single kinetic node unfold into a living lattice. Select a chapter to jump to a key moment in its evolution.</p>
+        </div>
+
+        <nav class="chapters" id="chapters" aria-label="Evolution stages"></nav>
+
+        <div class="panel-foot">
+          <div class="metric">
+            <span class="metric-label">NODES</span>
+            <span class="metric-value" id="metric-nodes">000</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">LINKS</span>
+            <span class="metric-value" id="metric-links">000</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">HUBS</span>
+            <span class="metric-value" id="metric-hubs">00</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </body>
+</html>

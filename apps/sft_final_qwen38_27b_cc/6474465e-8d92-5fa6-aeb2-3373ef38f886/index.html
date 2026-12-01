@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8ecae6" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff7a66'/%3E%3Cpath d='M14 34h36v14H14z' fill='%23fffaf0'/%3E%3Cpath d='M32 12l16 18H16z' fill='%2317324a'/%3E%3C/svg%3E" />
+  <title>Tidehouse — Floating Home Voyage</title>
+  <script type="module" crossorigin src="./assets/index-B_BiyVaP.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-qTbJHl8e.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="Tidehouse 3D voyage"></canvas>
+
+    <div id="hud">
+      <header class="card brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-wave"></span>
+          <span class="brand-house"></span>
+        </div>
+        <div>
+          <h1>Tidehouse</h1>
+          <p>Floating home voyage</p>
+        </div>
+      </header>
+
+      <div class="card zone-banner" id="zoneBanner">
+        <span class="zone-dot"></span>
+        <div>
+          <span class="eyebrow">Now sailing</span>
+          <strong id="zoneName">Open Lagoon</strong>
+        </div>
+        <span class="keys" id="keyCount">0 / 3 keys</span>
+      </div>
+
+      <section class="card stats" aria-label="Vessel stats">
+        <h2>Vessel readout</h2>
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-label">Speed</span>
+            <strong id="statSpeed">0.0</strong>
+            <span class="stat-unit">kn</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Stability</span>
+            <strong id="statStability">82</strong>
+            <span class="stat-unit">%</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Draft</span>
+            <strong id="statDraft">0.9</strong>
+            <span class="stat-unit">m</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Float</span>
+            <strong id="statFloat">50</strong>
+            <span class="stat-unit">%</span>
+          </div>
+        </div>
+        <div class="stability-bar"><span id="stabilityFill"></span></div>
+        <div class="minimap-wrap">
+          <canvas id="minimap" width="320" height="320" aria-label="Map of channels"></canvas>
+          <span class="minimap-label">Channel radar</span>
+        </div>
+      </section>
+
+      <section class="card controls" aria-label="Trim controls">
+        <div class="controls-head">
+          <h2>Trim the house</h2>
+          <button class="chip" id="resetTrim" type="button">Reset</button>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label">
+            <span class="slider-icon">🎈</span>
+            <span>Buoyancy</span>
+            <output id="buoyancyValue">50%</output>
+          </div>
+          <input type="range" id="buoyancy" min="0" max="100" value="50" aria-label="Buoyancy" />
+          <div class="slider-scale"><span>Low float</span><span>High float</span></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label">
+            <span class="slider-icon">🛶</span>
+            <span>Hull shape</span>
+            <output id="shapeValue">50%</output>
+          </div>
+          <input type="range" id="shape" min="0" max="100" value="50" aria-label="Hull shape" />
+          <div class="slider-scale"><span>Sleek</span><span>Sturdy</span></div>
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-label">
+            <span class="slider-icon">🏠</span>
+            <span>Cabin lift</span>
+            <output id="liftValue">50%</output>
+          </div>
+          <input type="range" id="lift" min="0" max="100" value="50" aria-label="Cabin lift" />
+          <div class="slider-scale"><span>Low cabin</span><span>High cabin</span></div>
+        </div>
+
+        <div class="presets">
+          <span class="presets-label">Quick trim</span>
+          <button class="chip" data-preset="lagoon" type="button">Lagoon</button>
+          <button class="chip" data-preset="coral" type="button">Coral</button>
+          <button class="chip" data-preset="storm" type="button">Storm</button>
+        </div>
+
+        <div class="steer">
+          <div class="steer-pad">
+            <button class="steer-btn up" data-steer="forward" type="button" aria-label="Throttle forward">▲</button>
+            <button class="steer-btn left" data-steer="left" type="button" aria-label="Steer left">◀</button>
+            <button class="steer-btn right" data-steer="right" type="button" aria-label="Steer right">▶</button>
+            <button class="steer-btn down" data-steer="back" type="button" aria-label="Throttle back">▼</button>
+          </div>
+          <p class="steer-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to sail</p>
+        </div>
+      </section>
+
+      <section class="card channels" aria-label="Channel guide">
+        <h2>Channel guide</h2>
+        <ul class="channel-list">
+          <li class="channel" data-gate="lagoon">
+            <span class="channel-dot"></span>
+            <div class="channel-info">
+              <strong>Lagoon Gate</strong>
+              <span>Float ≥ 60</span>
+            </div>
+            <span class="channel-status">Blocked</span>
+          </li>
+          <li class="channel" data-gate="coral">
+            <span class="channel-dot"></span>
+            <div class="channel-info">
+              <strong>Coral Cut</strong>
+              <span>Hull ≤ 40</span>
+            </div>
+            <span class="channel-status">Blocked</span>
+          </li>
+          <li class="channel" data-gate="storm">
+            <span class="channel-dot"></span>
+            <div class="channel-info">
+              <strong>Storm Arch</strong>
+              <span>Hull ≥ 65 · Cabin ≤ 35</span>
+            </div>
+            <span class="channel-status">Blocked</span>
+          </li>
+        </ul>
+        <p class="channels-hint">Pass a glowing arch to collect its tide key.</p>
+      </section>
+
+      <div id="toast" role="status" aria-live="polite"></div>
+
+      <div id="tutorial" class="tutorial">
+        <span class="tutorial-title">Sail smart</span>
+        <span>Trim the house to match each channel, then steer through its arch.</span>
+        <button id="dismissTutorial" type="button" aria-label="Dismiss tutorial">Got it</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

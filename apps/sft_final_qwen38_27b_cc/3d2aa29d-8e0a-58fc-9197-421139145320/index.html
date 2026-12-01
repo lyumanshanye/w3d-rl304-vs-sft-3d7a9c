@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6b73c" />
+    <title>Play Street — Traffic Lights Are Game Consoles</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23172033'/%3E%3Ccircle cx='16' cy='7' r='3' fill='%23ff4d4d'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffcc00'/%3E%3Ccircle cx='16' cy='25' r='3' fill='%2322c55e'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-C2EKq_Gk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BjMsnbzx.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D play street"></canvas>
+      <div class="vignette"></div>
+
+      <header class="hud-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <div>
+            <h1>PLAY STREET</h1>
+            <p>Traffic lights are game consoles</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="shuffle" class="pill" type="button" title="Randomize all signals">
+            <span aria-hidden="true">✦</span> Remix
+          </button>
+          <button id="reset" class="pill" type="button" title="Reset signals">
+            Reset
+          </button>
+        </div>
+      </header>
+
+      <div class="hint" id="hint">
+        <span class="hint-cursor" aria-hidden="true"></span>
+        Click a traffic light to change the street
+      </div>
+
+      <section class="mode-card" id="mode-card" aria-live="polite">
+        <div class="mode-top">
+          <span class="mode-dot" id="mode-dot"></span>
+          <span class="mode-kicker">NOW PLAYING</span>
+          <span class="mode-index" id="mode-index">01 / 03</span>
+        </div>
+        <h2 id="mode-title">Board Game Block</h2>
+        <p id="mode-desc">The asphalt becomes a giant game. Roll the dice, move the tokens, and stop the cars.</p>
+        <div class="mode-meta">
+          <span id="mode-light">Light 1 · Red</span>
+          <span class="mode-key">KEY <kbd>1</kbd></span>
+        </div>
+      </section>
+
+      <nav class="signal-strip" aria-label="Traffic light signals">
+        <button class="signal-chip" data-light="0" type="button">
+          <span class="chip-lens red"></span><span class="chip-name">Light 1</span><span class="chip-state" id="chip-state-0">Red</span>
+        </button>
+        <button class="signal-chip" data-light="1" type="button">
+          <span class="chip-lens green"></span><span class="chip-name">Light 2</span><span class="chip-state" id="chip-state-1">Green</span>
+        </button>
+        <button class="signal-chip" data-light="2" type="button">
+          <span class="chip-lens yellow"></span><span class="chip-name">Light 3</span><span class="chip-state" id="chip-state-2">Yellow</span>
+        </button>
+      </nav>
+
+      <footer class="hud-footer">
+        <span>Drag to look around · Scroll to zoom</span>
+        <span class="footer-tag">A shared street, reimagined</span>
+      </footer>
+
+      <div class="loader" id="loader">
+        <div class="loader-light"><i></i><i></i><i></i></div>
+        <p>Warming up the street…</p>
+      </div>
+    </div>
+  </body>
+</html>

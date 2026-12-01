@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050318" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%235ffbf1'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23050318'/%3E%3C/svg%3E" />
+    <title>TIDELINE — Coastal Festival City</title>
+    <script type="module" crossorigin src="./assets/index-DBADX1fk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DfB14jM3.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Animated 3D coastal festival city at night"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="hud hud-top">
+      <div class="brand">
+        <span class="brand-mark">◉</span>
+        <div>
+          <h1>TIDELINE</h1>
+          <p>COASTAL FESTIVAL CITY · NIGHT 07</p>
+        </div>
+      </div>
+      <div class="status">
+        <span class="live-dot"></span>
+        <span id="clock">00:00:00</span>
+        <span class="status-sep">/</span>
+        <span>WATER RISING</span>
+      </div>
+    </header>
+
+    <aside class="hud hud-side" aria-hidden="true">
+      <span>34° 03' N</span>
+      <span class="side-line"></span>
+      <span>NEON TIDE</span>
+    </aside>
+
+    <section class="hud hud-bottom">
+      <div class="controls" role="group" aria-label="Scene controls">
+        <button id="pulseBtn" class="control active" type="button" aria-pressed="true">
+          <span class="control-key">P</span> PULSE
+        </button>
+        <button id="bloomBtn" class="control active" type="button" aria-pressed="true">
+          <span class="control-key">B</span> BLOOM
+        </button>
+        <button id="paletteBtn" class="control" type="button">
+          <span class="control-key">C</span> PALETTE
+        </button>
+      </div>
+      <p class="hint">FIXED CAMERA · MOVE POINTER TO BEND THE HORIZON</p>
+    </section>
+
+    <div class="palette-label" id="paletteLabel" aria-live="polite">SPECTRUM 01</div>
+
+  </body>
+</html>

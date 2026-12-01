@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#f7e9c8" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23f2b544'/%3E%3Cpath d='M32 48V28M32 34c-10 0-16-6-16-16 10 0 16 6 16 16ZM32 28c0-10 6-16 16-16 0 10-6 16-16 16Z' stroke='%233b2b22' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Seedling Slam — A Farm Pinball Story</title>
+    <script type="module" crossorigin src="./assets/index-Dgxb1K4O.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BfkAp3_b.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="ui">
+      <header class="hud-top">
+        <div class="brand">
+          <span class="brand-kicker">A tiny table-top tale</span>
+          <h1>Seedling <em>Slam</em></h1>
+        </div>
+        <div class="stats">
+          <div class="stat score-stat"><span>Harvest</span><strong id="score">0</strong></div>
+          <div class="stat"><span>Seeds</span><strong id="lives">● ● ●</strong></div>
+          <div class="weather-badge" id="weatherBadge"><span id="weatherIcon">☀</span><span id="weatherName">Sunny</span></div>
+        </div>
+      </header>
+
+      <aside class="story-card">
+        <div class="story-heading"><span>Field journal</span><span id="growthCount">0 / 9 crops</span></div>
+        <p id="storyText">Sow a glowing seed. Bounce it off the farm to wake the fields.</p>
+        <div class="growth-track"><div id="growthFill"></div></div>
+      </aside>
+
+      <div class="hint" id="hint">
+        <span class="key">←</span><span class="key">→</span> or move your pointer to flip
+        <span class="dot">•</span>
+        <span class="key">Space</span> to launch
+      </div>
+
+      <button class="launch-btn" id="launchBtn"><span>Launch seed</span><small>Space</small></button>
+      <button class="sound-btn" id="soundBtn" aria-label="Toggle sound">♪</button>
+
+      <div class="modal hidden" id="modal">
+        <div class="modal-card">
+          <span class="modal-kicker" id="modalKicker">Harvest complete!</span>
+          <h2 id="modalTitle">The farm is blooming.</h2>
+          <p id="modalText">Every crop grew, every animal woke, and the sky painted a rainbow.</p>
+          <div class="modal-stats"><span id="modalScore">0 harvest</span><span id="modalWeather">Sunny</span></div>
+          <button id="restartBtn">Sow again</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

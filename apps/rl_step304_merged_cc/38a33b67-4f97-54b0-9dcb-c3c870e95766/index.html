@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff5a5f'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%230b1020'/%3E%3C/svg%3E" />
+    <title>Booth 07 — Live Room Sound Design</title>
+    <script type="module" crossorigin src="./assets/index-BpFJj9XT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B51VH73p.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Interactive 3D theater control booth"></canvas>
+    <div class="vignette"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">◉</span>
+        <div>
+          <h1>BOOTH <em>07</em></h1>
+          <p>LIVE ROOM / SOUND DESIGN</p>
+        </div>
+      </div>
+      <div class="status">
+        <span class="live-dot"></span>
+        <span>LIVE</span>
+        <span class="clock" id="clock">00:00:00</span>
+      </div>
+    </header>
+
+    <aside class="scene-note">
+      <span class="eyebrow">STAGE 01</span>
+      <p>Move the knobs.<br />The room moves back.</p>
+    </aside>
+
+    <section class="mixer" aria-label="Sound design mixer">
+      <div class="mixer-head">
+        <div>
+          <span class="eyebrow">MASTER CONSOLE</span>
+          <h2>Shape the room.</h2>
+        </div>
+        <div class="meter" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+
+      <div class="knobs">
+        <div class="knob-group">
+          <div class="knob" id="reverbKnob" role="slider" tabindex="0" aria-label="Reverb" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62">
+            <div class="knob-ticks"></div>
+            <div class="knob-cap"><span class="knob-indicator"></span></div>
+          </div>
+          <div class="knob-label">
+            <strong>REVERB</strong>
+            <span>SPACE</span>
+          </div>
+          <output id="reverbValue">62%</output>
+          <p class="readout" id="reverbReadout">WIDE &amp; OPEN</p>
+        </div>
+
+        <div class="knob-group">
+          <div class="knob" id="filterKnob" role="slider" tabindex="0" aria-label="Filter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48">
+            <div class="knob-ticks"></div>
+            <div class="knob-cap"><span class="knob-indicator"></span></div>
+          </div>
+          <div class="knob-label">
+            <strong>FILTER</strong>
+            <span>AIR</span>
+          </div>
+          <output id="filterValue">48%</output>
+          <p class="readout" id="filterReadout">BALANCED DEPTH</p>
+        </div>
+
+        <div class="knob-group">
+          <div class="knob" id="tempoKnob" role="slider" tabindex="0" aria-label="Tempo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+            <div class="knob-ticks"></div>
+            <div class="knob-cap"><span class="knob-indicator"></span></div>
+          </div>
+          <div class="knob-label">
+            <strong>TEMPO</strong>
+            <span>PULSE</span>
+          </div>
+          <output id="tempoValue">70%</output>
+          <p class="readout" id="tempoReadout">STEADY GROOVE</p>
+        </div>
+      </div>
+
+      <div class="presets">
+        <span class="eyebrow">PRESETS</span>
+        <button data-preset="cinema">CINEMA</button>
+        <button data-preset="cavern">CAVERN</button>
+        <button data-preset="bubblegum">BUBBLEGUM</button>
+        <button class="pulse-btn" id="pulseBtn">PULSE <span>✦</span></button>
+      </div>
+    </section>
+
+    <footer class="hint">DRAG KNOBS VERTICALLY · TAP TO NUDGE · KEYS ↑ ↓</footer>
+  </body>
+</html>

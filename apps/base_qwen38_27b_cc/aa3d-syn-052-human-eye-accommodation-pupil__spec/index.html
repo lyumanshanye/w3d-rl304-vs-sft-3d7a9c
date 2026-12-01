@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accommodation — Human Eye Study</title>
+  <script type="module" crossorigin src="./assets/index-BhwDK0f7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DwZ0nybw.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <header id="hud-top">
+      <h1>Accommodation <span class="dash">—</span> Human Eye Study</h1>
+      <div id="readouts">
+        <span class="chip" id="chip-acc">Accommodation <b id="ro-acc">0.00</b></span>
+        <span class="chip" id="chip-pupil">Pupil <b id="ro-pupil">7.0 mm</b></span>
+        <span class="chip" id="chip-target">Target <b id="ro-target">Mountain</b></span>
+        <span class="chip" id="chip-station">Station <b id="ro-station">Exterior</b></span>
+      </div>
+    </header>
+
+    <aside id="panel">
+      <section class="group">
+        <h2>Focus</h2>
+        <div class="row">
+          <label for="sl-acc">Accommodation</label>
+          <span class="val" id="val-acc">0.00</span>
+        </div>
+        <input id="sl-acc" type="range" min="0" max="1" step="0.01" value="0" />
+        <div class="row">
+          <label for="sl-light">Light level</label>
+          <span class="val" id="val-light">0.85</span>
+        </div>
+        <input id="sl-light" type="range" min="0" max="1" step="0.01" value="0.85" />
+        <div class="row toggle-row">
+          <span class="lbl">Auto-focus (raycast)</span>
+          <button id="tg-auto" class="toggle on" role="switch" aria-checked="true">ON</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Target</h2>
+        <div class="seg" id="seg-target">
+          <button data-target="book" class="seg-btn">Book (near)</button>
+          <button data-target="mountain" class="seg-btn on">Mountain (far)</button>
+          <button data-target="light" class="seg-btn">Light</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Dissection layers</h2>
+        <div class="checks">
+          <label><input type="checkbox" data-layer="sclera" checked /> Sclera</label>
+          <label><input type="checkbox" data-layer="iris" checked /> Iris</label>
+          <label><input type="checkbox" data-layer="lens" checked /> Lens</label>
+          <label><input type="checkbox" data-layer="ciliary" checked /> Ciliary body</label>
+          <label><input type="checkbox" data-layer="zonules" checked /> Zonules</label>
+          <label><input type="checkbox" data-layer="retina" checked /> Retina</label>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Camera stations</h2>
+        <div class="stations" id="stations">
+          <button data-station="0" class="st on">1 · Exterior</button>
+          <button data-station="1" class="st">2 · Cornea</button>
+          <button data-station="2" class="st">3 · Anterior chamber</button>
+          <button data-station="3" class="st">4 · Lens equator</button>
+          <button data-station="4" class="st">5 · Retina</button>
+        </div>
+        <div class="row toggle-row">
+          <span class="lbl">Auto tour</span>
+          <button id="tg-tour" class="toggle" role="switch" aria-checked="false">OFF</button>
+        </div>
+      </section>
+
+      <section class="group">
+        <h2>Rebuild</h2>
+        <div class="row">
+          <span class="lbl">Seed <b id="ro-seed">1</b></span>
+          <button id="btn-reseed" class="btn">↻ Reseed geometry</button>
+        </div>
+      </section>
+
+      <footer id="hint">Drag to orbit · scroll to zoom · double-click a target to focus it</footer>
+    </aside>
+
+    <div id="loading">
+      <div class="spinner"></div>
+      <p>Building eye…</p>
+    </div>
+  </div>
+
+</body>
+</html>

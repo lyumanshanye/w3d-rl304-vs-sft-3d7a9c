@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#02040a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='6' fill='%237ef5ff'/%3E%3C/svg%3E" />
+    <title>Pulsar // Cosmic Lighthouse</title>
+    <script type="module" crossorigin src="./assets/index-BXKtL5nN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C68A7BXD.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <header class="hud topbar">
+      <div class="brand">
+        <span class="eyebrow">Deep-space observatory · sector 7</span>
+        <h1>PULSAR <span>//</span> VELA-X1</h1>
+        <p>A spinning neutron star. A tilted magnetic lighthouse.</p>
+      </div>
+      <div class="telemetry" aria-live="polite">
+        <div><span>Spin period</span><strong id="period">33.0 ms</strong></div>
+        <div><span>Beam tilt</span><strong id="tilt-readout">28°</strong></div>
+        <div><span>Flash flux</span><strong id="flux">0.00</strong></div>
+      </div>
+    </header>
+
+    <div class="reticle" aria-hidden="true"><span></span></div>
+
+    <section class="hud controls" aria-label="Pulsar controls">
+      <div class="control-row">
+        <label for="spin">Spin speed <output id="spin-output">1.0×</output></label>
+        <input id="spin" type="range" min="0.1" max="2.5" step="0.1" value="1" />
+      </div>
+      <div class="control-row">
+        <label for="tilt">Magnetic tilt <output id="tilt-output">28°</output></label>
+        <input id="tilt" type="range" min="0" max="70" step="1" value="40" />
+      </div>
+      <button id="ride" type="button">
+        <span class="button-icon">✦</span>
+        <span><strong>Ride the flash</strong><small>Chase the beam across the sky</small></span>
+      </button>
+    </section>
+
+    <footer class="hud hints">
+      <span>Drag to orbit</span><i></i><span>Scroll to zoom</span><i></i><span>Space to ride</span>
+    </footer>
+
+  </body>
+</html>

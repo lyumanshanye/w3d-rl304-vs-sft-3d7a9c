@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Verdant Hall — Kinetic Façade Conservatory</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232f9e63'/%3E%3Cpath d='M16 6c4 5 4 10 0 16-4-6-4-11 0-16z' fill='white'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --green:#2f9e63; --green-deep:#1c6b41; --green-soft:#e8f5ee;
+    --wood:#a9713f; --wood-soft:#f3e8da; --ink:#17251d; --ink-soft:#4c5f54;
+    --white:#ffffff; --glass:rgba(255,255,255,.82);
+    --shadow:0 10px 34px rgba(23,37,29,.14);
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,sans-serif;
+    background:linear-gradient(180deg,#f6fbf7 0%,#eef6ef 100%);
+    color:var(--ink); overflow:hidden;
+  }
+  #app{position:fixed;inset:0}
+  #scene{position:absolute;inset:0;display:block;touch-action:none}
+
+  /* ---------- header ---------- */
+  header{
+    position:absolute;top:0;left:0;right:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 22px;pointer-events:none;
+  }
+  .brand{display:flex;align-items:center;gap:12px;pointer-events:auto}
+  .brand .mark{
+    width:44px;height:44px;border-radius:14px;
+    background:linear-gradient(140deg,#37b071,#1c6b41);
+    display:grid;place-items:center;box-shadow:var(--shadow);
+  }
+  .brand .mark svg{width:26px;height:26px}
+  .brand h1{font-size:19px;letter-spacing:.4px;font-weight:700}
+  .brand h1 span{color:var(--green-deep)}
+  .brand p{font-size:11.5px;color:var(--ink-soft);letter-spacing:1.6px;text-transform:uppercase;margin-top:2px}
+  nav{display:flex;gap:6px;pointer-events:auto}
+  nav button{
+    border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:600;
+    color:var(--ink-soft);padding:9px 14px;border-radius:999px;cursor:pointer;
+    transition:all .25s ease;
+  }
+  nav button:hover{background:rgba(255,255,255,.7);color:var(--ink)}
+  nav button.active{background:var(--green);color:#fff;box-shadow:0 6px 18px rgba(47,158,99,.35)}
+
+  /* ---------- side panel ---------- */
+  #panel{
+    position:absolute;top:86px;right:22px;z-index:20;width:308px;
+    max-height:calc(100% - 170px);display:flex;flex-direction:column;
+    background:var(--glass);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.9);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;
+    transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s;
+  }
+  #panel.hidden{transform:translateX(120%);opacity:0;pointer-events:none}
+  #panel .panel-head{
+    padding:16px 18px 12px;border-bottom:1px solid rgba(23,37,29,.07);
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  #panel .panel-head h2{font-size:14px;letter-spacing:1.4px;text-transform:uppercase;color:var(--green-deep)}
+  #panel .panel-head .count{font-size:11px;color:var(--ink-soft);background:var(--green-soft);padding:3px 9px;border-radius:999px}
+  #exhibitList{overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+  .exhibit{
+    display:flex;gap:12px;align-items:center;text-align:left;width:100%;
+    border:1px solid transparent;background:rgba(255,255,255,.55);
+    border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;
+    transition:all .22s ease;
+  }
+  .exhibit:hover{background:#fff;border-color:rgba(47,158,99,.35);transform:translateX(-3px)}
+  .exhibit.active{background:#fff;border-color:var(--green);box-shadow:0 6px 16px rgba(47,158,99,.22)}
+  .exhibit .dot{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center}
+  .exhibit .dot svg{width:20px;height:20px}
+  .exhibit b{display:block;font-size:13.5px}
+  .exhibit small{display:block;font-size:11.5px;color:var(--ink-soft);margin-top:2px;line-height:1.35}
+  #panel .panel-foot{padding:12px 18px 14px;font-size:11px;color:var(--ink-soft);border-top:1px solid rgba(23,37,29,.07);line-height:1.5}
+
+  /* ---------- detail card ---------- */
+  #detail{
+    position:absolute;left:22px;bottom:96px;z-index:20;width:330px;
+    background:var(--glass);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.9);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px 20px;
+    opacity:0;transform:translateY(14px);pointer-events:none;
+    transition:all .4s cubic-bezier(.22,1,.36,1);
+  }
+  #detail.show{opacity:1;transform:none;pointer-events:auto}
+  #detail .tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--green-deep);background:var(--green-soft);padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  #detail h3{font-size:19px;margin-bottom:6px}
+  #detail p{font-size:13px;line-height:1.55;color:var(--ink-soft)}
+  #detail .close{position:absolute;top:12px;right:12px;border:0;background:rgba(23,37,29,.06);width:26px;height:26px;border-radius:999px;cursor:pointer;font-size:13px;color:var(--ink-soft)}
+  #detail .close:hover{background:rgba(23,37,29,.12)}
+
+  /* ---------- control bar ---------- */
+  #controls{
+    position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;
+    display:flex;align-items:center;gap:18px;
+    background:var(--glass);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.9);border-radius:999px;
+    box-shadow:var(--shadow);padding:11px 20px;
+  }
+  .ctl{display:flex;align-items:center;gap:9px}
+  .ctl label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
+  .ctl input[type=range]{
+    -webkit-appearance:none;appearance:none;width:110px;height:5px;border-radius:99px;
+    background:linear-gradient(90deg,var(--green) var(--fill,50%),#d9e6dd var(--fill,50%));
+    outline:none;cursor:pointer;
+  }
+  .ctl input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:16px;height:16px;border-radius:50%;
+    background:#fff;border:3px solid var(--green);box-shadow:0 2px 6px rgba(23,37,29,.25);cursor:grab;
+  }
+  .ctl input[type=range]::-moz-range-thumb{
+    width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid var(--green);cursor:grab;
+  }
+  .ctl .val{font-size:11.5px;font-weight:700;color:var(--green-deep);width:34px;text-align:right}
+  .divider{width:1px;height:26px;background:rgba(23,37,29,.12)}
+  .views{display:flex;gap:5px;background:rgba(23,37,29,.05);padding:4px;border-radius:999px}
+  .views button{
+    border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;color:var(--ink-soft);
+    padding:6px 12px;border-radius:999px;cursor:pointer;transition:all .2s;
+  }
+  .views button.active{background:#fff;color:var(--green-deep);box-shadow:0 2px 8px rgba(23,37,29,.15)}
+  .iconbtn{
+    border:0;background:rgba(23,37,29,.05);width:34px;height:34px;border-radius:999px;
+    cursor:pointer;font-size:15px;display:grid;place-items:center;transition:all .2s;color:var(--ink);
+  }
+  .iconbtn:hover{background:rgba(47,158,99,.15)}
+  .iconbtn.on{background:var(--green);color:#fff}
+
+  /* ---------- hint ---------- */
+  #hint{
+    position:absolute;left:22px;top:86px;z-index:15;max-width:230px;
+    background:var(--glass);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.9);
+    border-radius:14px;padding:12px 15px;font-size:12px;color:var(--ink-soft);line-height:1.55;
+    box-shadow:var(--shadow);transition:opacity .5s;
+  }
+  #hint b{color:var(--ink)}
+  #hint.gone{opacity:0;pointer-events:none}
+
+  /* ---------- loader ---------- */
+  #loader{
+    position:absolute;inset:0;z-index:50;background:linear-gradient(180deg,#f6fbf7,#e9f4ec);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+    transition:opacity .7s;
+  }
+  #loader.gone{opacity:0;pointer-events:none}
+  .leafspin{width:58px;height:58px;border-radius:50%;border:3px solid #d9e6dd;border-top-color:var(--green);animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #loader p{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-soft)}
+
+  @media (max-width:860px){
+    #panel{width:260px}
+    #detail{width:270px;bottom:88px}
+    #hint{display:none}
+    nav{display:none}
+  }
+</style>
+  <script type="module" crossorigin src="./assets/index-BBPXp5zV.js"></script>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <header>
+    <div class="brand">
+      <div class="mark">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.5c5 5.5 5 11 0 19-5-8-5-13.5 0-19z" fill="#fff"/><path d="M12 6v13" stroke="#2f9e63" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </div>
+      <div>
+        <h1>Verdant <span>Hall</span></h1>
+        <p>Kinetic Façade Conservatory</p>
+      </div>
+    </div>
+    <nav>
+      <button class="active" data-nav="exhibits">Exhibits</button>
+      <button data-nav="architecture">Architecture</button>
+      <button data-nav="visit">Visit</button>
+    </nav>
+  </header>
+
+  <div id="hint">
+    <b>Drag</b> to orbit · <b>Scroll</b> to zoom<br/>
+    The façade breathes with an invisible breeze — click a glowing ring to explore an exhibit.
+  </div>
+
+  <aside id="panel">
+    <div class="panel-head">
+      <h2>On display</h2>
+      <span class="count" id="exhibitCount">5 exhibits</span>
+    </div>
+    <div id="exhibitList"></div>
+    <div class="panel-foot">
+      Each of the building's 220 kinetic panels traces the same slow wave that moves the plants inside — architecture and garden, one continuous motion.
+    </div>
+  </aside>
+
+  <div id="detail">
+    <button class="close" id="detailClose">✕</button>
+    <span class="tag" id="detailTag"></span>
+    <h3 id="detailTitle"></h3>
+    <p id="detailBody"></p>
+  </div>
+
+  <div id="controls">
+    <div class="ctl">
+      <label>Breeze</label>
+      <input type="range" id="breeze" min="0" max="100" value="55" />
+      <span class="val" id="breezeVal">55%</span>
+    </div>
+    <div class="ctl">
+      <label>Tempo</label>
+      <input type="range" id="tempo" min="0" max="100" value="45" />
+      <span class="val" id="tempoVal">45%</span>
+    </div>
+    <div class="divider"></div>
+    <div class="views">
+      <button data-view="orbit" class="active">Orbit</button>
+      <button data-view="plaza">Plaza</button>
+      <button data-view="inside">Inside</button>
+      <button data-view="aerial">Aerial</button>
+    </div>
+    <div class="divider"></div>
+    <button class="iconbtn" id="soundBtn" title="Ambient sound">♪</button>
+  </div>
+
+  <div id="loader">
+    <div class="leafspin"></div>
+    <p>Growing the conservatory…</p>
+  </div>
+</div>
+</body>
+</html>

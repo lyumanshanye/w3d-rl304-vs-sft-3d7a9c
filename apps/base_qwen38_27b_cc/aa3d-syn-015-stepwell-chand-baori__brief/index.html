@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Chand Baori — The Moon Well</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<style>
+  :root{
+    --ink:#f4e9d8; --ink-dim:#c9b79a; --gold:#d9a441; --teal:#6fc4c9;
+    --panel:rgba(16,12,8,.62); --line:rgba(217,164,65,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0a0806}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink)}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  /* ---------- UI ---------- */
+  .ui{position:fixed;z-index:10;pointer-events:none}
+  .ui *{pointer-events:auto}
+  #title{top:18px;left:22px;max-width:340px}
+  #title h1{font-size:26px;letter-spacing:.14em;font-weight:400;color:var(--ink);
+    text-shadow:0 2px 12px rgba(0,0,0,.8)}
+  #title h1 span{color:var(--gold)}
+  #title p{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--ink-dim);
+    font-style:italic;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+  #season{top:18px;right:22px;background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:10px 14px;backdrop-filter:blur(6px);min-width:230px}
+  #season .row{display:flex;align-items:center;gap:10px}
+  #season label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  #season input[type=range]{flex:1;accent-color:var(--teal);height:4px;cursor:pointer}
+  #season .val{font-size:12px;color:var(--ink);min-width:74px;text-align:right}
+  #season .waterline{margin-top:8px;font-size:11.5px;color:var(--ink-dim);display:flex;justify-content:space-between}
+  #season .waterline b{color:var(--teal);font-weight:400}
+  #hud{bottom:20px;left:22px;background:var(--panel);border:1px solid var(--line);
+    border-radius:10px;padding:12px 16px;backdrop-filter:blur(6px);min-width:250px}
+  #hud .depth{font-size:15px;color:var(--ink)}
+  #hud .depth b{color:var(--gold);font-weight:400;font-size:17px}
+  #hud .bar{margin-top:7px;height:5px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+  #hud .bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .2s}
+  #hud .hint{margin-top:9px;font-size:11px;color:var(--ink-dim);line-height:1.6}
+  #hud .hint kbd{font-family:inherit;color:var(--ink);background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:0 5px;font-size:10.5px}
+  #actions{bottom:20px;right:22px;display:flex;flex-direction:column;gap:9px;align-items:flex-end}
+  .btn{pointer-events:auto;font-family:inherit;font-size:13px;letter-spacing:.06em;
+    color:var(--ink);background:var(--panel);border:1px solid var(--line);
+    border-radius:9px;padding:9px 16px;cursor:pointer;backdrop-filter:blur(6px);
+    transition:background .2s,border-color .2s,transform .1s;min-width:210px;text-align:left}
+  .btn:hover{background:rgba(40,30,18,.8);border-color:var(--gold)}
+  .btn:active{transform:scale(.98)}
+  .btn .st{float:right;font-size:11px;color:var(--teal)}
+  .btn.armed{border-color:var(--teal);box-shadow:0 0 14px rgba(111,196,201,.25)}
+  #toast{top:86px;left:50%;transform:translateX(-50%);background:var(--panel);
+    border:1px solid var(--line);border-radius:9px;padding:9px 18px;font-size:13px;
+    color:var(--ink);opacity:0;transition:opacity .4s;backdrop-filter:blur(6px);max-width:520px;text-align:center}
+  #toast.show{opacity:1}
+  #vignette{position:fixed;inset:0;z-index:5;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}
+  #flash{position:fixed;inset:0;z-index:6;pointer-events:none;background:#fff;opacity:0}
+  #loading{position:fixed;inset:0;z-index:50;background:#0a0806;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    transition:opacity .8s}
+  #loading .moon{width:54px;height:54px;border-radius:50%;
+    background:radial-gradient(circle at 35% 35%,#f4e9d8,#d9a441 70%,#8a5a1c);
+    box-shadow:0 0 40px rgba(217,164,65,.5);animation:pulse 1.6s ease-in-out infinite}
+  #loading p{font-size:13px;letter-spacing:.3em;color:var(--ink-dim);text-transform:uppercase}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.12);opacity:1}}
+  #err{position:fixed;inset:0;z-index:99;background:#1a0f08;color:#f4e9d8;display:none;
+    align-items:center;justify-content:center;font-size:15px;padding:30px;text-align:center}
+</style>
+  <script type="module" crossorigin src="./assets/index-8RRbudLd.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+<div id="flash"></div>
+<div class="ui" id="title">
+  <h1>CHAND <span>BAORI</span></h1>
+  <p>Abhaneri, Rajasthan · 3,500 steps carved in perfect symmetry, c. 8th–9th century.
+  Descend toward the water — it remembers the monsoon.</p>
+</div>
+<div class="ui" id="season">
+  <div class="row">
+    <label for="seasonRange">Season</label>
+    <input id="seasonRange" type="range" min="0" max="1" step="0.001" value="0.15" />
+    <div class="val" id="seasonVal">Early spring</div>
+  </div>
+  <div class="waterline"><span>Pool level</span><b id="waterPct">18%</b></div>
+</div>
+<div class="ui" id="hud">
+  <div class="depth">Depth <b id="depthVal">0 m</b> · Step <b id="stepVal">0</b> / 3,500</div>
+  <div class="bar"><i id="depthBar"></i></div>
+  <div class="hint">
+    <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk &nbsp; <kbd>Mouse</kbd> look &nbsp;
+    <kbd>Q</kbd>/<kbd>E</kbd> or <kbd>Shift</kbd> up/down &nbsp; <kbd>R</kbd> reset<br/>
+    Click the <b>sluice gate</b> to open it · Click <b>shutters</b> to swing them
+  </div>
+</div>
+<div class="ui" id="actions">
+  <button class="btn" id="btnSluice">Open the sluice gate <span class="st" id="sluiceSt">shut</span></button>
+  <button class="btn" id="btnShutters">Swing the balcony shutters <span class="st" id="shutterSt">closed</span></button>
+  <button class="btn" id="btnReset">Reset to the top</button>
+</div>
+<div class="ui" id="toast"></div>
+<div id="loading"><div class="moon"></div><p>Chand Baori</p></div>
+<div id="err"></div>
+</body>
+</html>

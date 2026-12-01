@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>River Memory — A Valley in Motion</title>
+    <script type="module" crossorigin src="./assets/index-B9l2ln0Y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BONUN3Lj.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="vignette"></div>
+
+      <header class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M4 26c6-8 10 6 16-2s10 4 16-4" />
+            <path d="M4 32c6-8 10 6 16-2s10 4 16-4" />
+          </svg>
+        </div>
+        <div>
+          <h1>River Memory</h1>
+          <p>A valley in motion</p>
+        </div>
+      </header>
+
+      <div class="top-actions">
+        <button id="orbitBtn" class="icon-btn" title="Toggle auto orbit" aria-label="Toggle auto orbit">
+          <svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>
+        </button>
+        <button id="resetBtn" class="icon-btn" title="Reset camera" aria-label="Reset camera">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        </button>
+      </div>
+
+      <aside class="info-panel">
+        <div class="info-head">
+          <span class="eyebrow">Valley record</span>
+          <span id="stageDot" class="stage-dot"></span>
+        </div>
+        <h2 id="stageName">Incision</h2>
+        <p id="stageDesc">The river cuts a narrow course through the valley floor.</p>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label"><span>Migration</span><span id="migrationVal">0 m</span></div>
+            <div class="bar"><i id="migrationBar"></i></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label"><span>Bank erosion</span><span id="erosionVal">0%</span></div>
+            <div class="bar"><i id="erosionBar"></i></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label"><span>Sediment build</span><span id="sedimentVal">0%</span></div>
+            <div class="bar"><i id="sedimentBar"></i></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label"><span>Oxbow formation</span><span id="oxbowVal">0%</span></div>
+            <div class="bar"><i id="oxbowBar"></i></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i class="swatch erosion"></i>Erosion</span>
+          <span><i class="swatch sediment"></i>Sediment</span>
+          <span><i class="swatch water"></i>Water</span>
+        </div>
+      </aside>
+
+      <div id="callouts">
+        <div id="erosionCallout" class="callout">
+          <span class="callout-dot"></span>
+          <span class="callout-text"><b>Outer bank</b>Erosion</span>
+        </div>
+        <div id="sedimentCallout" class="callout">
+          <span class="callout-dot"></span>
+          <span class="callout-text"><b>Inner bank</b>Sand bar</span>
+        </div>
+        <div id="oxbowCallout" class="callout">
+          <span class="callout-dot"></span>
+          <span class="callout-text"><b>Abandoned loop</b>Oxbow lake</span>
+        </div>
+      </div>
+
+      <section class="timeline-panel">
+        <div class="timeline-top">
+          <button id="playBtn" class="play-btn" aria-label="Play">
+            <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="year-block">
+            <span class="eyebrow">Year</span>
+            <strong id="yearVal">0</strong>
+          </div>
+          <div class="flow-block">
+            <label for="flowInput">Flow rate</label>
+            <input id="flowInput" type="range" min="0.4" max="1.6" step="0.05" value="1" />
+            <span id="flowVal">1.0×</span>
+          </div>
+        </div>
+        <div class="timeline-wrap">
+          <input id="timeInput" type="range" min="0" max="1000" step="1" value="0" aria-label="Time in years" />
+          <div class="timeline-marks">
+            <span style="left:0%">Incision</span>
+            <span style="left:35%">Meander</span>
+            <span style="left:76%">Cutoff</span>
+            <span style="left:100%">Oxbow</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="hint">Drag to orbit · Scroll to zoom · Space to play</div>
+    </div>
+  </body>
+</html>

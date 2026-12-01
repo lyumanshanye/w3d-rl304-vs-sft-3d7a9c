@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#f7e9c8" />
+    <title>Seed &amp; Sow — A Farm Pinball Tale</title>
+    <script type="module" crossorigin src="./assets/index-BUE60c1I.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-gWUJo2XR.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Seed and Sow farm pinball table"></canvas>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">🌱</span>
+          <div>
+            <h1>Seed &amp; Sow</h1>
+            <p>A Farm Pinball Tale</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">Score</span><strong id="score">0</strong></div>
+          <div class="stat"><span class="stat-label">Seeds</span><strong id="seeds">3</strong></div>
+          <div class="stat weather-stat"><span class="stat-label">Weather</span><strong id="weather">☀️ Sunny</strong></div>
+        </div>
+      </header>
+
+      <aside class="story-panel">
+        <h2>Farm Story</h2>
+        <div class="progress-row"><span>🌾 Crops</span><div class="bar"><i id="crops-bar"></i></div><b id="crops-count">0/5</b></div>
+        <div class="progress-row"><span>🐣 Animals</span><div class="bar"><i id="animals-bar"></i></div><b id="animals-count">0/4</b></div>
+        <div class="progress-row"><span>🌈 Weather</span><div class="bar"><i id="weather-bar"></i></div><b id="weather-count">0/3</b></div>
+        <p id="story-text">A quiet morning on the farm. Sow a seed and see what grows!</p>
+      </aside>
+
+      <div id="combo-badge" class="combo-badge hidden">Combo ×<span id="combo-value">1</span></div>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <div class="bottom-ui">
+        <div class="controls-hint">
+          <span><kbd>←</kbd><kbd>→</kbd> or <kbd>A</kbd><kbd>D</kbd> flippers</span>
+          <span><kbd>Space</kbd> launch seed</span>
+          <span><kbd>R</kbd> restart</span>
+        </div>
+        <button id="launch-btn" class="launch-btn" type="button">🌱 Sow Seed</button>
+      </div>
+
+      <div class="mobile-controls">
+        <button id="left-btn" type="button" aria-label="Left flipper">◀</button>
+        <button id="right-btn" type="button" aria-label="Right flipper">▶</button>
+      </div>
+
+      <button id="mute-btn" class="mute-btn" type="button" aria-label="Toggle sound">🔊</button>
+
+      <div id="start-overlay" class="overlay">
+        <div class="overlay-card">
+          <div class="overlay-emoji">🌻🐔🌈</div>
+          <h2>Seed &amp; Sow</h2>
+          <p class="overlay-sub">A whimsical farm pinball adventure</p>
+          <p>Bounce the glowing seed into farm targets. Grow crops, wake the animals, and change the weather. Every hit shapes the farm's story!</p>
+          <div class="overlay-rules">
+            <span>🌾 Hit crop targets to grow fields</span>
+            <span>🐣 Hit animal targets to pop friends</span>
+            <span>🌈 Hit weather targets to change the sky</span>
+          </div>
+          <button id="start-btn" class="primary-btn" type="button">Press Space to Sow</button>
+          <p class="overlay-note">3 seeds · 12 targets · 1 happy farm</p>
+        </div>
+      </div>
+
+      <div id="end-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <div class="overlay-emoji" id="end-emoji">🌾</div>
+          <h2 id="end-title">Harvest Festival!</h2>
+          <p id="end-text">You nurtured the farm into a storybook paradise.</p>
+          <div class="end-stats">
+            <div><span>Final Score</span><strong id="end-score">0</strong></div>
+            <div><span>Targets Hit</span><strong id="end-targets">0/12</strong></div>
+          </div>
+          <button id="restart-btn" class="primary-btn" type="button">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

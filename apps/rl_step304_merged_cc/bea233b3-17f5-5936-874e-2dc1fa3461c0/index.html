@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#0b0908" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0908'/%3E%3Cpath d='M16 4l9 12-9 12-9-12z' fill='%23ff7a1a'/%3E%3C/svg%3E" />
+    <title>Forge Pinball — Strike the Anvil</title>
+    <script type="module" crossorigin src="./assets/index-D_nEcdSk.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C0iy-apc.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="hud-top">
+      <div class="brand">
+        <span class="brand-mark">◆</span>
+        <div>
+          <h1>FORGE PINBALL</h1>
+          <p class="tagline">HEAVY STEEL · HOT IRON · NO MERCY</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span>SCORE</span><strong id="score">000000</strong></div>
+        <div class="stat"><span>COMBO</span><strong id="combo">x1</strong></div>
+        <div class="stat"><span>STRIKES</span><strong id="strikes">0</strong></div>
+      </div>
+      <button id="mute" class="icon-btn" aria-label="Toggle sound">SOUND ON</button>
+    </header>
+
+    <aside class="heat-panel">
+      <span class="label">FORGE HEAT</span>
+      <div class="heat-bar"><div id="heat-fill"></div></div>
+      <span class="heat-value" id="heat-value">READY</span>
+    </aside>
+
+    <div id="toast" class="toast"></div>
+
+    <section id="start" class="overlay">
+      <div class="panel">
+        <p class="eyebrow">THE FOUNDRY AWAITS</p>
+        <h2>STRIKE THE<br /><em>ANVIL</em></h2>
+        <p class="brief">Nudge the heavy steel ball through the forge. Hit the flippers to open routes, topple the anvils, and chain your bounces toward the molten core.</p>
+        <div class="controls-grid">
+          <div><kbd>A</kbd><kbd>D</kbd><span>or move mouse</span><small>Nudge the ball</small></div>
+          <div><kbd>SPACE</kbd><span>or click</span><small>Fire the ball</small></div>
+        </div>
+        <button id="start-btn" class="primary">ENTER THE FORGE</button>
+        <p class="hint">Each flipper strike changes the arena. Keep the ball moving.</p>
+      </div>
+    </section>
+
+    <section id="win" class="overlay hidden">
+      <div class="panel win-panel">
+        <p class="eyebrow">CORE IGNITED</p>
+        <h2>FORGE<br /><em>MASTER</em></h2>
+        <p class="brief">The molten core is yours. The foundry remembers.</p>
+        <div class="final-stats">
+          <div><span>FINAL SCORE</span><strong id="final-score">0</strong></div>
+          <div><span>BEST COMBO</span><strong id="final-combo">x1</strong></div>
+          <div><span>STRIKES</span><strong id="final-strikes">0</strong></div>
+        </div>
+        <button id="again-btn" class="primary">SMELT AGAIN</button>
+      </div>
+    </section>
+
+    <div class="touch-controls" aria-hidden="true">
+      <button id="touch-left" aria-label="Nudge left">◀</button>
+      <button id="touch-fire" aria-label="Fire">FIRE</button>
+      <button id="touch-right" aria-label="Nudge right">▶</button>
+    </div>
+
+    <footer class="hud-bottom">
+      <span><kbd>A</kbd><kbd>D</kbd> / MOUSE — NUDGE</span>
+      <span><kbd>SPACE</kbd> / CLICK — FIRE</span>
+      <span class="status"><i></i> STEEL BALL TRACKED</span>
+    </footer>
+
+  </body>
+</html>

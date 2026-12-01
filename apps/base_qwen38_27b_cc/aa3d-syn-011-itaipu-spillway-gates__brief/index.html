@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:," />
+<title>Itaipu Dam — Spillway Simulator</title>
+<style>
+  html, body { margin:0; padding:0; overflow:hidden; background:#0a0e14; font-family:'Segoe UI', system-ui, sans-serif; }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; }
+  .panel {
+    position:absolute; z-index:10; color:#e8f1f8;
+    background:rgba(8,16,26,.78); backdrop-filter:blur(8px);
+    border:1px solid rgba(120,190,255,.25); border-radius:12px;
+    box-shadow:0 8px 32px rgba(0,0,0,.5);
+  }
+  #hud { top:16px; left:16px; padding:14px 18px; max-width:340px; }
+  #hud h1 { margin:0 0 2px; font-size:17px; letter-spacing:.06em; color:#9fd4ff; text-transform:uppercase; }
+  #hud .sub { font-size:11px; color:#7fa8c9; margin-bottom:10px; }
+  #controls { bottom:16px; left:50%; transform:translateX(-50%); padding:14px 18px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center; max-width:92vw; }
+  button {
+    cursor:pointer; border:1px solid rgba(120,190,255,.4); border-radius:8px;
+    background:rgba(30,60,95,.6); color:#dff0ff; padding:9px 16px; font-size:13px; font-weight:600;
+    transition:background .15s, transform .05s;
+  }
+  button:hover { background:rgba(50,100,150,.8); }
+  button:active { transform:scale(.97); }
+  button.primary { background:rgba(20,120,160,.85); border-color:rgba(140,220,255,.7); }
+  button.danger  { background:rgba(150,50,50,.7); border-color:rgba(255,160,160,.5); }
+  .sliderbox { display:flex; flex-direction:column; gap:4px; min-width:180px; }
+  .sliderbox label { font-size:11px; color:#9fc4e0; letter-spacing:.04em; }
+  input[type=range] { width:100%; accent-color:#4db8ff; }
+  .stat { display:flex; justify-content:space-between; font-size:12px; padding:2px 0; color:#b8d4ea; }
+  .stat b { color:#fff; font-variant-numeric:tabular-nums; }
+  #statbox { top:16px; right:16px; padding:12px 16px; min-width:210px; }
+  #statbox h2 { margin:0 0 8px; font-size:12px; letter-spacing:.1em; color:#9fd4ff; text-transform:uppercase; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:10px; font-weight:700; letter-spacing:.05em; }
+  .badge.open { background:rgba(40,160,90,.35); color:#8ff0b0; border:1px solid rgba(90,220,140,.5); }
+  .badge.closed { background:rgba(160,60,60,.35); color:#ffb0a0; border:1px solid rgba(255,120,120,.5); }
+  #hint { bottom:16px; right:16px; padding:8px 12px; font-size:11px; color:#7fa8c9; }
+  .gatechips { display:flex; gap:6px; margin-top:10px; }
+  .chip { flex:1; text-align:center; padding:6px 4px; border-radius:8px; border:1px solid rgba(120,190,255,.3); background:rgba(20,40,65,.5); cursor:pointer; user-select:none; }
+  .chip .n { font-size:10px; color:#7fa8c9; }
+  .chip .v { font-size:13px; font-weight:700; color:#fff; font-variant-numeric:tabular-nums; }
+  .chip:hover { background:rgba(40,80,120,.6); }
+</style>
+  <script type="module" crossorigin src="./assets/index-DVz2WrtI.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div class="panel" id="hud">
+  <h1>Itaipu Spillway</h1>
+  <div class="sub">Curved ogee-gate simulator &middot; 20 bays &middot; Rio Paraná</div>
+  <div class="gatechips" id="chips"></div>
+</div>
+<div class="panel" id="statbox">
+  <h2>Operations</h2>
+  <div class="stat"><span>Gate state</span><b id="st-state"><span class="badge closed">CLOSED</span></b></div>
+  <div class="stat"><span>Open bays</span><b id="st-bays">0 / 20</b></div>
+  <div class="stat"><span>Discharge</span><b id="st-flow">0 m³/s</b></div>
+  <div class="stat"><span>Jet velocity</span><b id="st-vel">0 m/s</b></div>
+  <div class="stat"><span>Mist drift</span><b id="st-mist">0%</b></div>
+</div>
+<div class="panel" id="controls">
+  <button class="primary" id="btn-all-open">Open All Gates</button>
+  <button class="danger" id="btn-all-close">Close All Gates</button>
+  <button id="btn-stagger">Staggered Release</button>
+  <div class="sliderbox">
+    <label>Master gate opening</label>
+    <input type="range" id="slider" min="0" max="100" value="0" step="1" />
+  </div>
+</div>
+<div class="panel" id="hint">Drag to orbit &middot; Scroll to zoom &middot; Click a bay chip to toggle</div>
+</body>
+</html>

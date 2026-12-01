@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#bfe9f2" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23ff7a6b'/%3E%3Cpath d='M6 26c4 0 4-5 8-5s4 5 8 5 4-5 8-5 4 5 6 5' fill='none' stroke='%23fffdf8' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Tidehouse — Floating Home</title>
+    <script type="module" crossorigin src="./assets/index-DPsU6Tu-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DvQLlkBx.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40"><path d="M6 26c4 0 4-5 8-5s4 5 8 5 4-5 8-5 4 5 6 5" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M14 21l6-9 6 9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="31" cy="10" r="4" fill="#ffd166"/></svg>
+          </div>
+          <div>
+            <h1>TIDEHOUSE</h1>
+            <p>floating home · sector 7</p>
+          </div>
+        </div>
+        <div class="conditions">
+          <div class="condition"><span>WIND</span><strong>12 kn</strong></div>
+          <div class="condition"><span>SWELL</span><strong id="swell-value">1.4 m</strong></div>
+          <div class="condition mood"><span>MOOD</span><strong id="mood-value">Playful</strong></div>
+        </div>
+      </header>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <aside class="ride-gauge" aria-label="Ride height gauge">
+        <span class="gauge-label">RIDE</span>
+        <div class="gauge-track"><div id="gauge-fill" class="gauge-fill"></div></div>
+        <strong id="ride-value">2.0 m</strong>
+      </aside>
+
+      <section class="panel controls-panel" aria-label="Vessel controls">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">VESSEL TRIM</span>
+            <h2>Shape the ride</h2>
+          </div>
+          <span class="live-dot">LIVE</span>
+        </div>
+
+        <label class="control" for="buoyancy">
+          <div class="control-row">
+            <span class="control-name">Buoyancy</span>
+            <output id="buoyancy-value" for="buoyancy">50%</output>
+          </div>
+          <input id="buoyancy" type="range" min="0" max="100" value="50" />
+          <div class="scale"><span>LOW · sinks</span><span>HIGH · lifts</span></div>
+        </label>
+
+        <label class="control" for="shape">
+          <div class="control-row">
+            <span class="control-name">Hull shape</span>
+            <output id="shape-value" for="shape">Balanced</output>
+          </div>
+          <input id="shape" type="range" min="0" max="100" value="50" />
+          <div class="scale"><span>NARROW · agile</span><span>WIDE · steady</span></div>
+        </label>
+
+        <div class="presets" role="group" aria-label="Trim presets">
+          <button class="preset" data-buoyancy="18" data-shape="22">Skiff</button>
+          <button class="preset active" data-buoyancy="50" data-shape="50">Balanced</button>
+          <button class="preset" data-buoyancy="82" data-shape="80">Barge</button>
+        </div>
+
+        <div class="steer-row">
+          <button id="steer-left" class="steer" aria-label="Steer left">←</button>
+          <span>Steer</span>
+          <button id="steer-right" class="steer" aria-label="Steer right">→</button>
+          <span class="lane-readout" id="lane-readout">Center lane</span>
+        </div>
+      </section>
+
+      <section class="panel channel-panel" aria-label="Next channel">
+        <div class="panel-head">
+          <div>
+            <span class="eyebrow">NEXT CHANNEL</span>
+            <h2 id="channel-name">Sun Gate</h2>
+          </div>
+          <span id="channel-badge" class="badge fits">FITS</span>
+        </div>
+        <p class="channel-desc" id="channel-desc">A sunny middle lane with a medium arch.</p>
+        <div class="requirements">
+          <div><span>CLEARANCE</span><strong id="req-height">11.0 m</strong></div>
+          <div><span>WIDTH</span><strong id="req-width">9.0 m</strong></div>
+          <div><span>LANE</span><strong id="req-lane">Center</strong></div>
+        </div>
+        <div class="progress-row">
+          <span>DISTANCE</span>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+          <strong id="distance-value">60 m</strong>
+        </div>
+        <div class="course-dots" id="course-dots" aria-label="Course progress"></div>
+      </section>
+
+      <footer class="hint">
+        <span><kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd> steer</span>
+        <span>Trim buoyancy &amp; hull to slip through each arch</span>
+      </footer>
+    </div>
+  </body>
+</html>

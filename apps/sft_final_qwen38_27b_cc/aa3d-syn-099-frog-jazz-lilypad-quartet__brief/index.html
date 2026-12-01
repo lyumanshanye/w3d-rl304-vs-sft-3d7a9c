@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#102a2b" />
+    <title>Lily Pad Jazz — A Whimsical Pond Concert</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8D%AB%3C/text%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-B_dDNc8Y.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dphk4Q7-.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D pond with four tree frogs playing jazz"></canvas>
+
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">♫</div>
+        <div>
+          <h1>Lily Pad Jazz</h1>
+          <p>A whimsical pond concert</p>
+        </div>
+      </header>
+
+      <div class="badge" id="liveBadge"><span></span> Live from the pond</div>
+
+      <section class="intro" id="intro">
+        <div class="intro-card">
+          <p class="eyebrow">Tonight only · under the moon</p>
+          <h2>Four frogs.<br />One swinging groove.</h2>
+          <p class="lede">Upright bass, saxophone, piano and brush snare — performed by the pond’s most expressive tree frogs.</p>
+          <button class="start-btn" id="startBtn" type="button">
+            <span class="start-icon">▶</span> Start the jam
+          </button>
+          <p class="hint">Sound on · drag to look around</p>
+        </div>
+      </section>
+
+      <nav class="frog-nav" aria-label="Frog performers">
+        <button class="frog-chip" data-frog="bass" type="button"><span class="chip-dot bass"></span>Bass</button>
+        <button class="frog-chip" data-frog="sax" type="button"><span class="chip-dot sax"></span>Sax</button>
+        <button class="frog-chip" data-frog="piano" type="button"><span class="chip-dot piano"></span>Piano</button>
+        <button class="frog-chip" data-frog="snare" type="button"><span class="chip-dot snare"></span>Snare</button>
+      </nav>
+
+      <footer class="controls">
+        <button class="ctrl" id="playBtn" type="button" aria-label="Pause music" title="Play / pause">
+          <span id="playIcon">❚❚</span>
+        </button>
+        <label class="tempo">
+          <span>Tempo</span>
+          <input id="tempo" type="range" min="72" max="140" value="104" />
+          <output id="tempoOut">104</output>
+        </label>
+        <button class="ctrl" id="soundBtn" type="button" aria-label="Mute music" title="Mute / unmute">🔊</button>
+        <button class="ctrl" id="resetBtn" type="button" aria-label="Reset camera" title="Reset camera">⌂</button>
+      </footer>
+
+      <div class="now-playing" id="nowPlaying">
+        <span class="np-label">Now playing</span>
+        <span class="np-title">Moonlit Pond Blues</span>
+        <div class="np-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+
+      <div class="loading" id="loading"><span>Waking the frogs…</span></div>
+    </div>
+  </body>
+</html>

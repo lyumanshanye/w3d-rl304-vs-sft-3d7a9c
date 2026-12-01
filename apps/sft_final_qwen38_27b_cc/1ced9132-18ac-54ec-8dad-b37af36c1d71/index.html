@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f3e9" />
+    <meta name="description" content="Verdant Science Center — a kinetic conservatory where architecture and living things move together." />
+    <title>Verdant — The Kinetic Conservatory</title>
+    <script type="module" crossorigin src="./assets/index-BXt4Wq9K.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B5z1tL2r.css">
+  </head>
+  <body>
+    <div id="scene" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Verdant home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16 29V13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M16 17C10 17 6 13 6 7c6 0 10 4 10 10Z" fill="currentColor"/>
+          <path d="M16 21c6 0 10-4 10-10-6 0-10 4-10 10Z" fill="currentColor" opacity=".55"/>
+        </svg>
+        <span class="brand-name">VERDANT</span>
+        <span class="brand-sub">Science Center</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#conservatory">The Conservatory</a>
+        <a href="#exhibits">Exhibits</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="btn btn-small" href="#visit">Plan a visit <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="conservatory">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot"></span> Living architecture · Open today</p>
+          <h1>A building<br />that <em>breathes.</em></h1>
+          <p class="hero-lede">
+            Step inside a conservatory whose façade moves with an invisible breeze —
+            and whose plants answer in kind. Science, made visible.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#exhibits">Explore the exhibits <span aria-hidden="true">↓</span></a>
+            <button class="btn btn-ghost" id="focus-btn" type="button">
+              <span class="focus-icon" aria-hidden="true"></span> Watch the façade
+            </button>
+          </div>
+        </div>
+
+        <div class="live-card" aria-label="Live façade status">
+          <div class="live-head">
+            <span class="live-label"><span class="pulse-dot"></span> Façade live</span>
+            <span class="live-time" id="live-time">00:00</span>
+          </div>
+          <div class="live-stats">
+            <div><strong>252</strong><span>kinetic panels</span></div>
+            <div><strong>2.4</strong><span>m/s breeze</span></div>
+          </div>
+          <div class="wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="live-note">Panels ripple in a slow wave. Plants unfurl in sync.</p>
+        </div>
+
+        <div class="hero-hint" aria-hidden="true">
+          <span class="drag-icon"></span> Drag to look around
+        </div>
+      </section>
+
+      <section class="exhibits" id="exhibits" aria-labelledby="exhibits-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Now on view</p>
+            <h2 id="exhibits-title">Three ways to<br />feel the wind.</h2>
+          </div>
+          <p class="section-intro">
+            Each exhibit reveals a different conversation between structure and biology.
+            Select one to bring it into focus.
+          </p>
+        </div>
+
+        <div class="exhibit-grid" id="exhibit-grid"></div>
+      </section>
+
+      <section class="visit" id="visit" aria-labelledby="visit-title">
+        <div class="visit-card">
+          <p class="eyebrow">Visit Verdant</p>
+          <h2 id="visit-title">Come for the science.<br />Stay for the quiet.</h2>
+          <div class="visit-info">
+            <div><span>Hours</span><p>Wed – Sun<br />10:00 – 18:00</p></div>
+            <div><span>Location</span><p>14 Meadow Lane<br />North Garden District</p></div>
+            <div><span>Admission</span><p>Free entry<br />Exhibits included</p></div>
+          </div>
+          <a class="btn" href="#top">Reserve a time <span aria-hidden="true">↗</span></a>
+        </div>
+        <footer class="site-footer">
+          <span>© 2026 Verdant Science Center</span>
+          <span class="footer-mid">Architecture in motion, every day.</span>
+          <button type="button" id="reset-btn" class="text-link">Reset view</button>
+        </footer>
+      </section>
+    </main>
+
+    <aside class="detail-panel" id="detail-panel" aria-live="polite" hidden>
+      <button class="detail-close" id="detail-close" type="button" aria-label="Close exhibit detail">×</button>
+      <p class="eyebrow" id="detail-tag"></p>
+      <h3 id="detail-title"></h3>
+      <p id="detail-body"></p>
+      <dl class="detail-meta" id="detail-meta"></dl>
+    </aside>
+
+  </body>
+</html>

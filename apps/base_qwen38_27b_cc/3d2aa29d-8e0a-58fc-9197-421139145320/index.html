@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9A%A6%3C/text%3E%3C/svg%3E" />
+<title>Play Street — Traffic Light Game Console</title>
+<style>
+  :root{
+    --red:#ff4b5c; --green:#35e07f; --yellow:#ffd23f;
+    --panel:rgba(16,18,30,.72);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#0b0d17;
+    font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:#eef1ff}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+
+  .hud{position:fixed;z-index:10;pointer-events:none;user-select:none}
+  #title{top:18px;left:22px}
+  #title h1{font-size:22px;letter-spacing:.5px;font-weight:700;
+    text-shadow:0 2px 12px rgba(0,0,0,.6)}
+  #title p{font-size:12.5px;opacity:.75;margin-top:3px;max-width:340px;line-height:1.45}
+
+  #modeBadge{top:18px;right:22px;background:var(--panel);backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 16px;
+    text-align:right;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+  #modeBadge .label{font-size:10px;letter-spacing:2px;opacity:.6;text-transform:uppercase}
+  #modeBadge .name{font-size:18px;font-weight:700;margin-top:2px}
+  #modeBadge .sub{font-size:11px;opacity:.7;margin-top:2px}
+
+  #console{bottom:22px;left:50%;transform:translateX(-50%);pointer-events:auto;
+    background:var(--panel);backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,.16);border-radius:20px;
+    padding:14px 18px 16px;box-shadow:0 10px 40px rgba(0,0,0,.45);
+    display:flex;flex-direction:column;align-items:center;gap:10px}
+  #console .row{display:flex;gap:12px}
+  .sigBtn{pointer-events:auto;cursor:pointer;width:150px;border-radius:14px;
+    padding:11px 10px 12px;border:2px solid transparent;background:rgba(255,255,255,.06);
+    color:#eef1ff;font-family:inherit;display:flex;align-items:center;gap:10px;
+    transition:transform .12s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease}
+  .sigBtn .lamp{width:22px;height:22px;border-radius:50%;flex:none;
+    box-shadow:inset 0 -3px 6px rgba(0,0,0,.35);opacity:.35;transition:opacity .2s, box-shadow .2s}
+  .sigBtn .txt{text-align:left;line-height:1.15}
+  .sigBtn .txt b{font-size:13.5px;display:block}
+  .sigBtn .txt span{font-size:10.5px;opacity:.65}
+  .sigBtn:hover{transform:translateY(-2px)}
+  .sigBtn.active{transform:translateY(-3px)}
+  .sigBtn[data-sig="red"] .lamp{background:var(--red)}
+  .sigBtn[data-sig="green"] .lamp{background:var(--green)}
+  .sigBtn[data-sig="yellow"] .lamp{background:var(--yellow)}
+  .sigBtn[data-sig="red"].active{border-color:var(--red);background:rgba(255,75,92,.16);box-shadow:0 0 22px rgba(255,75,92,.45)}
+  .sigBtn[data-sig="green"].active{border-color:var(--green);background:rgba(53,224,127,.14);box-shadow:0 0 22px rgba(53,224,127,.45)}
+  .sigBtn[data-sig="yellow"].active{border-color:var(--yellow);background:rgba(255,210,63,.14);box-shadow:0 0 22px rgba(255,210,63,.45)}
+  .sigBtn.active .lamp{opacity:1;box-shadow:0 0 14px currentColor}
+  .sigBtn[data-sig="red"].active .lamp{color:var(--red)}
+  .sigBtn[data-sig="green"].active .lamp{color:var(--green)}
+  .sigBtn[data-sig="yellow"].active .lamp{color:var(--yellow)}
+
+  #hint{position:fixed;bottom:26px;left:22px;z-index:10;font-size:11.5px;opacity:.55;
+    line-height:1.5;pointer-events:none;user-select:none}
+  #hint b{opacity:.9}
+  #toast{position:fixed;top:74px;left:50%;transform:translateX(-50%) translateY(-8px);
+    z-index:11;background:var(--panel);border:1px solid rgba(255,255,255,.18);
+    padding:8px 18px;border-radius:999px;font-size:13px;font-weight:600;
+    opacity:0;transition:opacity .3s, transform .3s;pointer-events:none}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+  <script type="module" crossorigin src="./assets/index-Bx1PZsyw.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<div class="hud" id="title">
+  <h1>🚦 Play Street</h1>
+  <p>The traffic lights are game consoles. Click a light (or a button below) to flip the signal — the whole street changes with it.</p>
+</div>
+
+<div class="hud" id="modeBadge">
+  <div class="label">Street Mode</div>
+  <div class="name" id="modeName">Red · Board Game</div>
+  <div class="sub" id="modeSub">Asphalt becomes a giant board</div>
+</div>
+
+<div class="hud" id="console">
+  <div class="row">
+    <button class="sigBtn" data-sig="red"><span class="lamp"></span>
+      <span class="txt"><b>RED</b><span>Board Game</span></span></button>
+    <button class="sigBtn" data-sig="green"><span class="lamp"></span>
+      <span class="txt"><b>GREEN</b><span>Rolling Balls</span></span></button>
+    <button class="sigBtn" data-sig="yellow"><span class="lamp"></span>
+      <span class="txt"><b>YELLOW</b><span>Dance Party</span></span></button>
+  </div>
+</div>
+
+<div id="hint"><b>Drag</b> to orbit · <b>Scroll</b> to zoom · <b>Click a traffic light</b> to cycle its signal</div>
+<div id="toast"></div>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Jazz Pond — A Whimsical 3D Night</title>
+    <meta name="description" content="Four expressive tree frogs play jazz on bobbing lilypads in a living 3D pond." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230e3339'/%3E%3Ccircle cx='24' cy='26' r='6' fill='%23ffd88a'/%3E%3Ccircle cx='40' cy='26' r='6' fill='%23ffd88a'/%3E%3Cpath d='M20 38 Q32 50 44 38' stroke='%238be0a0' stroke-width='4' fill='none'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-B3bA8Vqo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DAuCZb9B.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D pond with four frogs playing jazz"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="hud topbar">
+        <div class="brand">
+          <span class="eyebrow">Lily Pad Sessions · Vol. 4</span>
+          <h1>The <em>Jazz</em> Pond</h1>
+          <p>Four frogs. One swing. No encores until dawn.</p>
+        </div>
+        <div class="now-playing" aria-live="polite">
+          <span class="live-dot"></span>
+          <span id="track-name">Midnight Bloom</span>
+          <span class="bpm">112 BPM · swing</span>
+        </div>
+      </header>
+
+      <div class="hint" id="hint">Drag to look around · Scroll to zoom · Click a frog to solo</div>
+
+      <footer class="hud controls">
+        <button id="sound-toggle" class="pill primary" type="button" aria-pressed="false">
+          <span class="icon" aria-hidden="true">♪</span>
+          <span id="sound-label">Start the music</span>
+        </button>
+        <button id="solo-toggle" class="pill" type="button" disabled>Solo: all four</button>
+        <button id="reset-view" class="pill" type="button">Reset view</button>
+        <div class="legend" aria-label="Frog instruments">
+          <span><i style="--c:#8be0a0"></i>Bass</span>
+          <span><i style="--c:#e8c06a"></i>Sax</span>
+          <span><i style="--c:#f2e6c8"></i>Piano</span>
+          <span><i style="--c:#f0a878"></i>Snare</span>
+        </div>
+      </footer>
+
+      <div id="toast" class="toast" role="status"></div>
+      <div id="loading" class="loading">Tuning the reeds…</div>
+      <div id="webgl-error" class="webgl-error" hidden>
+        This pond needs WebGL. Try a browser with hardware acceleration enabled.
+      </div>
+    </div>
+  </body>
+</html>

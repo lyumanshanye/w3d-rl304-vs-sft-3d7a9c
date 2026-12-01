@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304060d'/%3E%3Cpath d='M16 28 L16 12 M16 12 L10 4 M16 12 L22 4' stroke='%2337f2ff' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<title>RESONANCE ARENA — The Storm Finals</title>
+<style>
+  :root{
+    --cyan:#37f2ff; --mag:#ff3df0; --gold:#ffc63d; --ink:#04060d;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:100%; height:100%; overflow:hidden; background:var(--ink);
+    font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  #app{ position:fixed; inset:0; }
+  canvas{ display:block; }
+
+  /* ---------- cinematic letterbox ---------- */
+  .bar{ position:fixed; left:0; right:0; height:5.5vh; background:#000; z-index:30; pointer-events:none; }
+  .bar.top{ top:0; } .bar.bot{ bottom:0; }
+
+  /* ---------- vignette / grain ---------- */
+  .vignette{ position:fixed; inset:0; z-index:20; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%, transparent 52%, rgba(0,0,8,.55) 100%); }
+  .grain{ position:fixed; inset:0; z-index:21; pointer-events:none; opacity:.05; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+  /* ---------- HUD ---------- */
+  .hud{ position:fixed; inset:0; z-index:40; pointer-events:none; color:#eaf6ff; }
+  .hud .corner{ position:absolute; width:34px; height:34px; border:2px solid rgba(120,220,255,.5); }
+  .c1{ top:7.5vh; left:18px; border-right:none; border-bottom:none; }
+  .c2{ top:7.5vh; right:18px; border-left:none; border-bottom:none; }
+  .c3{ bottom:7.5vh; left:18px; border-right:none; border-top:none; }
+  .c4{ bottom:7.5vh; right:18px; border-left:none; border-top:none; }
+
+  .title{ position:absolute; top:7.2vh; left:50%; transform:translateX(-50%); text-align:center; }
+  .title h1{ font-size:clamp(18px,2.6vw,34px); font-weight:900; letter-spacing:.42em; padding-left:.42em;
+    color:#fff; text-shadow:0 0 18px rgba(55,242,255,.9), 0 0 46px rgba(55,242,255,.45); }
+  .title p{ margin-top:4px; font-size:clamp(8px,1vw,12px); letter-spacing:.62em; padding-left:.62em;
+    color:rgba(160,225,255,.75); text-transform:uppercase; }
+
+  .score{ position:absolute; top:7.2vh; display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .score .team{ font-size:clamp(9px,1.1vw,14px); font-weight:800; letter-spacing:.34em; }
+  .score .num{ font-size:clamp(26px,4.2vw,58px); font-weight:900; line-height:1;
+    font-variant-numeric:tabular-nums; }
+  .score .lbl{ font-size:9px; letter-spacing:.3em; color:rgba(150,215,255,.6); }
+  .score.left{ left:5vw; color:var(--cyan); text-shadow:0 0 14px rgba(55,242,255,.8); }
+  .score.right{ right:5vw; color:var(--mag); text-shadow:0 0 14px rgba(255,61,240,.8); }
+  .score.left .num{ text-shadow:0 0 22px rgba(55,242,255,.9); }
+  .score.right .num{ text-shadow:0 0 22px rgba(255,61,240,.9); }
+
+  .clock{ position:absolute; top:calc(7.2vh + clamp(64px,9vw,118px)); left:50%; transform:translateX(-50%);
+    display:flex; align-items:center; gap:10px; font-size:clamp(10px,1.3vw,16px); font-weight:700;
+    letter-spacing:.28em; color:rgba(210,240,255,.9); }
+  .clock .dot{ width:9px; height:9px; border-radius:50%; background:var(--gold);
+    box-shadow:0 0 12px var(--gold); animation:blink 1s steps(2) infinite; }
+  @keyframes blink{ 50%{ opacity:.15; } }
+
+  /* ---------- banner ---------- */
+  .banner{ position:absolute; top:34%; left:50%; transform:translate(-50%,-50%) scale(.6);
+    opacity:0; text-align:center; transition:none; will-change:transform,opacity; }
+  .banner .b1{ font-size:clamp(30px,6vw,84px); font-weight:900; letter-spacing:.18em; padding-left:.18em;
+    color:#fff; text-shadow:0 0 24px rgba(255,255,255,.9), 0 0 70px rgba(120,220,255,.8); }
+  .banner .b2{ margin-top:6px; font-size:clamp(11px,1.6vw,20px); font-weight:700; letter-spacing:.5em; padding-left:.5em;
+    color:var(--gold); text-shadow:0 0 16px rgba(255,198,61,.9); }
+
+  /* ---------- bottom bar ---------- */
+  .bottom{ position:absolute; bottom:7.2vh; left:0; right:0; display:flex; align-items:flex-end;
+    justify-content:space-between; padding:0 4.5vw; }
+  .hint{ font-size:clamp(8px,1vw,11px); letter-spacing:.24em; color:rgba(150,215,255,.55); text-transform:uppercase;
+    line-height:1.9; }
+  .hint b{ color:rgba(220,245,255,.85); }
+  .controls{ display:flex; gap:10px; pointer-events:auto; }
+  .btn{ position:relative; cursor:pointer; user-select:none; border:1px solid rgba(120,220,255,.55);
+    background:rgba(6,14,26,.55); color:#dff4ff; padding:10px 18px; font-size:11px; font-weight:800;
+    letter-spacing:.3em; text-transform:uppercase; backdrop-filter:blur(3px);
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+    transition:background .15s, box-shadow .15s, color .15s; }
+  .btn:hover{ background:rgba(55,242,255,.16); box-shadow:0 0 18px rgba(55,242,255,.35); }
+  .btn.primary{ border-color:var(--gold); color:#ffe9bd; }
+  .btn.primary:hover{ background:rgba(255,198,61,.18); box-shadow:0 0 20px rgba(255,198,61,.4); }
+  .btn.active{ background:rgba(55,242,255,.22); box-shadow:0 0 22px rgba(55,242,255,.5); color:#fff; }
+  .btn .key{ display:inline-block; margin-right:8px; padding:1px 6px; border:1px solid currentColor;
+    font-size:9px; letter-spacing:.1em; opacity:.85; }
+</style>
+  <script type="module" crossorigin src="./assets/index-BwW4FGGa.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div class="bar top"></div><div class="bar bot"></div>
+  <div class="vignette"></div><div class="grain"></div>
+
+  <div class="hud">
+    <div class="corner c1"></div><div class="corner c2"></div>
+    <div class="corner c3"></div><div class="corner c4"></div>
+
+    <div class="title">
+      <h1>RESONANCE&nbsp;ARENA</h1>
+      <p>Storm Finals &middot; Live Broadcast</p>
+    </div>
+
+    <div class="score left">
+      <div class="team">VOLT</div>
+      <div class="num" id="scoreL">0</div>
+      <div class="lbl">RESONANCE</div>
+    </div>
+    <div class="score right">
+      <div class="team">TEMPEST</div>
+      <div class="num" id="scoreR">0</div>
+      <div class="lbl">RESONANCE</div>
+    </div>
+
+    <div class="clock"><span class="dot"></span><span id="clock">Q4 &middot; 00:00</span></div>
+
+    <div class="banner" id="banner"><div class="b1" id="banner1"></div><div class="b2" id="banner2"></div></div>
+
+    <div class="bottom">
+      <div class="hint">
+        <b>Click</b> field — summon a strike &nbsp;&middot;&nbsp; <b>Drag</b> — orbit camera<br>
+        <b>1</b> lightning &nbsp; <b>2</b> crowd &nbsp; <b>3</b> camera &nbsp; <b>4</b> slow-mo &nbsp; <b>C</b> cycle
+      </div>
+      <div class="controls">
+        <div class="btn" id="btnStrike"><span class="key">SPACE</span>Strike</div>
+        <div class="btn" id="btnCine"><span class="key">C</span>Cinematic</div>
+        <div class="btn" id="btnSlow"><span class="key">4</span>Slow-Mo</div>
+        <div class="btn" id="btnReset"><span class="key">R</span>Reset</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

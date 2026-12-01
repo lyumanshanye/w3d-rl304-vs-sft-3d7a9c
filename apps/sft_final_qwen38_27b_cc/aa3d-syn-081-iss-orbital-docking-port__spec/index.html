@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#05080f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 29 9v14l-13 7L3 23V9z' fill='%235fd4ff'/%3E%3C/svg%3E" />
+  <title>Aurora Docking // ISS Expedition 71</title>
+  <script type="module" crossorigin src="./assets/index-BkQK-yuT.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-6rM6EBhd.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene" aria-label="Interactive spacecraft docking scene"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+
+    <header id="masthead">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <div>
+          <h1>AURORA DOCKING</h1>
+          <p>ISS EXPEDITION 71 · CREW VEHICLE <em>AURORA-4</em></p>
+        </div>
+      </div>
+      <div class="telemetry">
+        <div class="tele"><span>RANGE</span><strong id="tele-range">--</strong><small>m</small></div>
+        <div class="tele"><span>CLOSING</span><strong id="tele-closing">--</strong><small>m/s</small></div>
+        <div class="tele"><span>ALIGN ERR</span><strong id="tele-align">--</strong><small>deg</small></div>
+        <div class="tele"><span>MISSION CLOCK</span><strong id="tele-clock">T-30:00</strong></div>
+        <div class="state-badge" id="state-badge">IDLE</div>
+      </div>
+    </header>
+
+    <aside id="left-rail">
+      <section class="panel">
+        <h2>PROXIMITY RCS</h2>
+        <p class="hint">Manual thrust · Hill frame</p>
+        <div class="slider-row">
+          <label>TRANSLATION X <output id="out-tx">0.0</output></label>
+          <input id="tx" type="range" min="-1" max="1" step="0.01" value="0" />
+        </div>
+        <div class="slider-row">
+          <label>TRANSLATION Y <output id="out-ty">0.0</output></label>
+          <input id="ty" type="range" min="-1" max="1" step="0.01" value="0" />
+        </div>
+        <div class="slider-row">
+          <label>TRANSLATION Z <output id="out-tz">0.0</output></label>
+          <input id="tz" type="range" min="-1" max="1" step="0.01" value="0" />
+        </div>
+        <div class="slider-row">
+          <label>PITCH <output id="out-pitch">0.0</output></label>
+          <input id="pitch" type="range" min="-1" max="1" step="0.01" value="0" />
+        </div>
+        <div class="slider-row">
+          <label>YAW <output id="out-yaw">0.0</output></label>
+          <input id="yaw" type="range" min="-1" max="1" step="0.01" value="0" />
+        </div>
+        <div class="slider-row">
+          <label>ROLL <output id="out-roll">0.0</output></label>
+          <input id="roll" type="range" min="-1" max="1" step="0.01" value="0" />
+        </div>
+        <div class="slider-row throttle">
+          <label>RCS THROTTLE <output id="out-throttle">65%</output></label>
+          <input id="throttle" type="range" min="0" max="1" step="0.01" value="0.65" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>SEQUENCE</h2>
+        <button id="btn-auto" class="primary">AUTO-APPROACH</button>
+        <div class="button-row">
+          <button id="btn-pause">PAUSE</button>
+          <button id="btn-reset">RESET</button>
+        </div>
+        <h2 class="mt">CAMERA</h2>
+        <div class="button-row">
+          <button id="cam-chase" class="cam active">1 CHASE</button>
+          <button id="cam-iss" class="cam">2 ISS</button>
+          <button id="cam-port" class="cam">3 PORT</button>
+        </div>
+        <p class="hint keys">WASD thrust · Q/E roll · Space pause · 1–3 cameras</p>
+      </section>
+    </aside>
+
+    <aside id="inspector">
+      <h2>PART INSPECTOR</h2>
+      <div id="inspector-empty" class="empty">Click a highlighted part to inspect its assembly.</div>
+      <div id="inspector-content" hidden>
+        <h3 id="ins-name">--</h3>
+        <p id="ins-desc" class="desc">--</p>
+        <dl>
+          <dt>Type</dt><dd id="ins-type">--</dd>
+          <dt>Parent</dt><dd id="ins-parent">--</dd>
+          <dt>Mass</dt><dd id="ins-mass">--</dd>
+          <dt>Material</dt><dd id="ins-material">--</dd>
+        </dl>
+      </div>
+      <div class="legend">
+        <span><i class="dot cyan"></i>Vehicle</span>
+        <span><i class="dot amber"></i>ISS</span>
+        <span><i class="dot green"></i>Docking</span>
+      </div>
+    </aside>
+
+    <div id="timeline">
+      <div class="timeline-head">
+        <button id="btn-play" class="play">▶</button>
+        <div class="speed">
+          <button data-speed="1" class="active">1×</button>
+          <button data-speed="4">4×</button>
+          <button data-speed="16">16×</button>
+        </div>
+        <span id="timeline-label">T-30:00</span>
+        <span class="dock-mark">DOCKING T-0</span>
+      </div>
+      <input id="scrub" type="range" min="-1800" max="300" step="1" value="-1800" aria-label="Mission timeline" />
+      <div class="ticks"><span>T-30:00</span><span>T-05:00</span><span>T-00:00</span><span>T+05:00</span></div>
+    </div>
+
+    <div id="reticle">
+      <div class="reticle-ring"></div>
+      <div class="reticle-cross"></div>
+      <span id="reticle-label">CORRIDOR</span>
+    </div>
+
+    <div id="banner" hidden></div>
+    <div id="toast" hidden></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>Itaipu Dam — Spillway Control</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M12 44c8-18 20-26 40-26' stroke='%2338d6ff' stroke-width='6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-B8hND0fG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bq4SEY5W.css">
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="loading">
+      <div class="loading-inner">
+        <div class="loading-mark">ITAIPU</div>
+        <div class="loading-bar"><span></span></div>
+        <div class="loading-text">Initializing spillway simulation…</div>
+      </div>
+    </div>
+
+    <div id="ui">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M6 34c7-14 16-20 36-20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              <path d="M6 40c10-6 20-8 36-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>ITAIPU</h1>
+            <p>SPILLWAY CONTROL · BINACIONAL</p>
+          </div>
+        </div>
+        <div class="live-badge"><span class="live-dot"></span>LIVE SIMULATION</div>
+      </header>
+
+      <aside class="telemetry" aria-label="Telemetry">
+        <div class="telemetry-title">OPERATING DATA</div>
+        <div class="metric">
+          <span class="metric-label">GATE OPENING</span>
+          <span class="metric-value" id="metric-opening">0.0<small>%</small></span>
+          <div class="metric-bar"><span id="bar-opening"></span></div>
+        </div>
+        <div class="metric">
+          <span class="metric-label">FLOW RATE</span>
+          <span class="metric-value" id="metric-flow">0<small> m³/s</small></span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">MIST PLUME</span>
+          <span class="metric-value" id="metric-mist">CALM</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">GATE ANGLE</span>
+          <span class="metric-value" id="metric-angle">0.0<small>°</small></span>
+        </div>
+      </aside>
+
+      <div class="view-label" id="view-label">
+        <span class="view-index">01</span>
+        <span class="view-name">RESERVOIR OVERVIEW</span>
+      </div>
+
+      <section class="control-panel" aria-label="Spillway controls">
+        <div class="control-head">
+          <div>
+            <span class="panel-kicker">RADIAL GATES · UNIT 1–5</span>
+            <h2 id="control-title">Gates sealed</h2>
+          </div>
+          <button id="auto-btn" class="chip" type="button" aria-pressed="false">
+            <span class="chip-dot"></span>AUTO
+          </button>
+        </div>
+
+        <div class="control-row">
+          <button id="gate-btn" class="gate-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V6h16v12" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 18V6m8 12V6" stroke="currentColor" stroke-width="2"/></svg>
+            <span id="gate-btn-text">OPEN GATES</span>
+          </button>
+          <div class="slider-wrap">
+            <div class="slider-label"><span>OPENING</span><span id="slider-value">0%</span></div>
+            <input id="opening-slider" type="range" min="0" max="100" value="0" step="1" aria-label="Gate opening percentage" />
+          </div>
+        </div>
+
+        <div class="camera-row">
+          <span class="camera-label">VIEW</span>
+          <button class="cam-btn active" data-view="overview" type="button">Overview</button>
+          <button class="cam-btn" data-view="spillway" type="button">Spillway</button>
+          <button class="cam-btn" data-view="mist" type="button">Mist</button>
+        </div>
+      </section>
+
+      <div class="hint">DRAG TO ORBIT · SCROLL TO ZOOM · SPACE TO TOGGLE</div>
+    </div>
+
+    <div class="vignette"></div>
+  </body>
+</html>

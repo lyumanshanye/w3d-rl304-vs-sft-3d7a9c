@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voltage Arena — Mythic Final</title>
+    <meta name="description" content="A storm-lit arena where giant tuning forks strike the ground and lightning arcs across the field." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ctext y=%2226%22 font-size=%2226%22%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-C-zIGD5H.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DZup002P.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div class="vignette"></div>
+      <div class="scanlines"></div>
+
+      <header class="hud-top">
+        <div class="brand">
+          <span class="brand-mark">⚡</span>
+          <div>
+            <h1>VOLTAGE ARENA</h1>
+            <p>MYTHIC FINAL <span>//</span> ROUND 03</p>
+          </div>
+        </div>
+        <div class="live"><span class="live-dot"></span>LIVE STORM</div>
+      </header>
+
+      <aside class="team team-left">
+        <span class="team-tag">HOME</span>
+        <strong>VOLT</strong>
+        <span class="team-score">87</span>
+      </aside>
+      <aside class="team team-right">
+        <span class="team-tag">AWAY</span>
+        <strong>RESONANCE</strong>
+        <span class="team-score">84</span>
+      </aside>
+
+      <div class="energy-panel">
+        <div class="energy-label"><span>FIELD CHARGE</span><span id="charge-value">72%</span></div>
+        <div class="energy-bar"><div id="energy-fill"></div></div>
+      </div>
+
+      <footer class="hud-bottom">
+        <div class="controls">
+          <button id="strike-btn" class="strike-btn" type="button">
+            <span class="strike-icon">⚡</span> STRIKE <kbd>SPACE</kbd>
+          </button>
+          <div class="camera-modes" role="group" aria-label="Camera mode">
+            <button type="button" data-mode="0" class="mode active">CINEMATIC</button>
+            <button type="button" data-mode="1" class="mode">LOW ANGLE</button>
+            <button type="button" data-mode="2" class="mode">OVERHEAD</button>
+          </div>
+        </div>
+        <p class="hint">MOVE MOUSE TO LOOK AROUND · CLICK TO STRIKE</p>
+      </footer>
+
+      <div id="loading">
+        <div class="loading-bolt">⚡</div>
+        <p>CHARGING THE ARENA</p>
+      </div>
+    </div>
+  </body>
+</html>

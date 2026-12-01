@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cold Pour — Taproom</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23120c08'/%3E%3Cpath d='M10 9h20l-3 24H13z' fill='none' stroke='%23f5a623' stroke-width='2.4'/%3E%3C/svg%3E" />
+    <meta name="description" content="An interactive 3D beer pour: pull the tap, watch the amber liquid rise and the foam head develop." />
+    <script type="module" crossorigin src="./assets/index-CJwDeqJ6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CiYDUJ7V.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <header class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <path d="M9 8h22l-3 26H12z" fill="none" stroke="currentColor" stroke-width="2.4" />
+            <path d="M13 15h14M14 21h12M15 27h10" stroke="currentColor" stroke-width="2.4" />
+          </svg>
+        </div>
+        <div>
+          <h1>Cold Pour</h1>
+          <p>Taproom No. 7</p>
+        </div>
+      </header>
+
+      <aside class="stats" aria-live="polite">
+        <div class="stat">
+          <span class="stat-label">Fill</span>
+          <span class="stat-value" id="fill-value">0%</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Foam</span>
+          <span class="stat-value" id="foam-value">0%</span>
+        </div>
+        <div class="meter"><div class="meter-fill" id="fill-meter"></div></div>
+        <div class="stat-row">
+          <span class="stat-label">Pour rate</span>
+          <span class="stat-value small" id="rate-value">Idle</span>
+        </div>
+      </aside>
+
+      <div class="hint" id="hint">
+        <span class="hint-key">Hold</span> to pull the tap
+        <span class="hint-sep">·</span>
+        <span class="hint-key">Drag</span> to orbit
+      </div>
+
+      <footer class="controls">
+        <button id="pour-btn" class="btn btn-primary" type="button" aria-pressed="false">
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v10m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          </span>
+          <span class="btn-text">Pour</span>
+        </button>
+        <button id="reset-btn" class="btn btn-ghost" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Reset</span>
+        </button>
+      </footer>
+
+      <div class="badge" id="badge">Fresh pour</div>
+    </div>
+  </body>
+</html>

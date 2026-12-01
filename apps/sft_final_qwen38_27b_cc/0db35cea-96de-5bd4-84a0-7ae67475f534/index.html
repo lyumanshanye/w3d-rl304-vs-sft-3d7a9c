@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07101c" />
+    <title>GRIDLINE — Substation 04</title>
+    <meta name="description" content="An interactive blue-hour story about energizing an electrical substation." />
+    <script type="module" crossorigin src="./assets/index-_V8p1Vuv.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BSXiXN54.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="vignette"></div>
+      <div id="grain"></div>
+
+      <header id="topbar">
+        <div class="brand">
+          <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+          <div class="brand-text"><strong>GRIDLINE</strong><span>SUBSTATION 04 · BLUE HOUR</span></div>
+        </div>
+        <div class="top-stats">
+          <div class="stat"><span class="dot cyan"></span><b id="gridStatus">ISOLATED</b><small>GRID STATE</small></div>
+          <div class="stat"><span class="dot amber"></span><b>19:42</b><small>LOCAL TIME</small></div>
+          <div class="stat"><b>12 km/h</b><small>WIND · NW</small></div>
+        </div>
+        <div class="top-actions">
+          <button id="soundBtn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+          </button>
+          <button id="resetBtn" class="ghost-btn">RESET SEQ</button>
+        </div>
+      </header>
+
+      <aside id="storyRail">
+        <div class="rail-label">INTERACTIVE STORY</div>
+        <h1>Energize<br/>the grid.</h1>
+        <p class="rail-sub">Three breakers. One living system. Follow the sequence and watch power travel from steel to skyline.</p>
+        <ol id="steps">
+          <li data-step="0"><span class="step-num">01</span><span class="step-name">SOURCE</span><span class="step-state">IDLE</span></li>
+          <li data-step="1"><span class="step-num">02</span><span class="step-name">TRANSFORM</span><span class="step-state">LOCKED</span></li>
+          <li data-step="2"><span class="step-num">03</span><span class="step-name">DISTRIBUTE</span><span class="step-state">LOCKED</span></li>
+        </ol>
+        <div class="rail-progress"><div id="railFill"></div></div>
+      </aside>
+
+      <section id="breakerPanel">
+        <div class="panel-head">
+          <div><span class="eyebrow">CONTROL DESK</span><h2>Breaker sequence</h2></div>
+          <span id="seqCounter" class="seq-counter">00 / 03</span>
+        </div>
+        <div id="breakerList"></div>
+        <div id="panelHint" class="panel-hint">Close BK-01 to connect the source.</div>
+      </section>
+
+      <section id="narrative">
+        <div class="narrative-head"><span class="eyebrow">SYSTEM LOG</span><span id="logTime">19:42:07</span></div>
+        <p id="narrativeText">The grid is dark. The city waits. Close breaker BK-01 to connect the source.</p>
+        <div class="telemetry">
+          <div><small>VOLTAGE</small><b id="voltVal">0.0</b><span>kV</span></div>
+          <div><small>CURRENT</small><b id="currVal">0.0</b><span>A</span></div>
+          <div><small>LOAD</small><b id="loadVal">0</b><span>%</span></div>
+          <div><small>FREQUENCY</small><b id="freqVal">—</b><span>Hz</span></div>
+        </div>
+      </section>
+
+      <div id="sceneTags" aria-hidden="true"></div>
+
+      <div id="toast" role="status"></div>
+
+      <div id="success" class="success" aria-hidden="true">
+        <div class="success-inner">
+          <span class="eyebrow">SEQUENCE COMPLETE</span>
+          <h2>Grid online.</h2>
+          <p>Power is flowing. The city is awake.</p>
+          <button id="replayBtn" class="ghost-btn">REPLAY SEQUENCE</button>
+        </div>
+      </div>
+
+      <div id="hint">DRAG TO ORBIT · SCROLL TO ZOOM · CLICK BREAKERS</div>
+      <div id="coords">51°30'26"N 0°07'39"W · 48.8566° N</div>
+    </div>
+  </body>
+</html>

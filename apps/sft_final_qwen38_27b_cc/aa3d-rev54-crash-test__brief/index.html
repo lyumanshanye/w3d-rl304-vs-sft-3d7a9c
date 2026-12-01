@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0e12" />
+    <title>Impact Lab — Interactive Crash Test</title>
+    <script type="module" crossorigin src="./assets/index-Cc4BoGNG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-PC0jVU9E.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="vignette"></div>
+      <div id="flash"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">IL</span>
+          <div>
+            <h1>IMPACT LAB</h1>
+            <p>FRONTAL CRASH SIMULATION · NCAP-07</p>
+          </div>
+        </div>
+        <div class="top-status">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">SYSTEM READY</span>
+          <span class="divider"></span>
+          <span class="mono" id="clock">T+00.00s</span>
+        </div>
+      </header>
+
+      <aside class="panel left-panel">
+        <div class="panel-header">
+          <span>TEST CONFIGURATION</span>
+          <span class="tag">RIGID BARRIER</span>
+        </div>
+        <div class="config-row">
+          <span class="label">Impact speed</span>
+          <span class="value" id="speedConfig">56 km/h</span>
+        </div>
+        <div class="config-row">
+          <span class="label">Occupant</span>
+          <span class="value">Hybrid III 50th</span>
+        </div>
+        <div class="config-row">
+          <span class="label">Restraint</span>
+          <span class="value value-ok">3-point + airbag</span>
+        </div>
+        <div class="panel-header secondary">CAMERA</div>
+        <div class="camera-grid">
+          <button class="cam-btn active" data-view="cinematic">Cinematic</button>
+          <button class="cam-btn" data-view="front">Front</button>
+          <button class="cam-btn" data-view="driver">Driver</button>
+          <button class="cam-btn" data-view="top">Top</button>
+        </div>
+        <div class="panel-header secondary">CONTROLS</div>
+        <p class="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</p>
+      </aside>
+
+      <aside class="panel right-panel">
+        <div class="panel-header">
+          <span>LIVE TELEMETRY</span>
+          <span class="tag warn" id="eventTag">STANDBY</span>
+        </div>
+        <div class="telemetry">
+          <div class="metric">
+            <span class="metric-label">VELOCITY</span>
+            <span class="metric-value" id="velocity">0.0 <small>km/h</small></span>
+            <div class="meter"><div class="meter-fill" id="velocityBar"></div></div>
+          </div>
+          <div class="metric">
+            <span class="metric-label">PEAK G-FORCE</span>
+            <span class="metric-value" id="gforce">0.0 <small>g</small></span>
+            <div class="meter"><div class="meter-fill danger" id="gforceBar"></div></div>
+          </div>
+          <div class="metric">
+            <span class="metric-label">FRONT INTRUSION</span>
+            <span class="metric-value" id="intrusion">0 <small>mm</small></span>
+            <div class="meter"><div class="meter-fill warn" id="intrusionBar"></div></div>
+          </div>
+          <div class="metric">
+            <span class="metric-label">DUMMY DISPLACEMENT</span>
+            <span class="metric-value" id="displacement">0 <small>mm</small></span>
+            <div class="meter"><div class="meter-fill ok" id="displacementBar"></div></div>
+          </div>
+        </div>
+        <div class="airbag-status">
+          <div class="airbag-icon" id="airbagIcon">◎</div>
+          <div>
+            <span class="metric-label">AIRBAG SYSTEM</span>
+            <span class="airbag-state" id="airbagState">STOWED</span>
+          </div>
+        </div>
+        <div class="event-log">
+          <div class="log-entry" id="log1"><span>00.00</span> Test armed</div>
+          <div class="log-entry" id="log2"><span>--.--</span> Awaiting impact</div>
+          <div class="log-entry" id="log3"><span>--.--</span> Restraint engaged</div>
+        </div>
+      </aside>
+
+      <div class="timeline">
+        <button id="playBtn" class="play-btn" aria-label="Play crash test">▶</button>
+        <button id="resetBtn" class="reset-btn" aria-label="Reset test">⟲</button>
+        <div class="timeline-track">
+          <div class="timeline-fill" id="timelineFill"></div>
+          <div class="timeline-knob" id="timelineKnob"></div>
+          <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Crash timeline" />
+        </div>
+        <div class="timeline-labels">
+          <span>CONTACT</span><span>DEPLOY</span><span>PEAK</span><span>SETTLE</span>
+        </div>
+        <div class="timeline-time mono" id="timelineTime">0.00 / 1.80 s</div>
+      </div>
+
+      <div class="impact-banner" id="impactBanner">
+        <span class="banner-kicker">FRONTAL IMPACT</span>
+        <span class="banner-main">56 KM/H</span>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading-inner">
+          <span class="loading-mark">IL</span>
+          <p>INITIALIZING CRASH LAB</p>
+          <div class="loading-bar"><div id="loadingFill"></div></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

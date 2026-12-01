@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05020a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305020a'/%3E%3Cpath d='M16 4v24' stroke='%2300f0ff' stroke-width='4'/%3E%3C/svg%3E" />
+    <title>SPINAL // DESCENT</title>
+    <script type="module" crossorigin src="./assets/index-DjFiP0no.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CjBhGcXk.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div class="vignette"></div>
+    <div class="scanlines"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1>SPINAL<span>//</span>DESCENT</h1>
+          <p>VERTICAL NEURAL TRANSIT AUTHORITY</p>
+        </div>
+      </div>
+      <div class="live">
+        <span class="live-dot"></span>
+        <span>LIVE SIGNAL</span>
+        <span class="live-bars"><i></i><i></i><i></i><i></i></span>
+      </div>
+    </header>
+
+    <aside class="depth-gauge" aria-label="Descent depth">
+      <div class="gauge-label">DEPTH</div>
+      <div class="gauge-track">
+        <div class="gauge-fill" id="gauge-fill"></div>
+        <div class="gauge-tick" style="--p:0%"><span>000</span></div>
+        <div class="gauge-tick" style="--p:25%"><span>250</span></div>
+        <div class="gauge-tick" style="--p:50%"><span>500</span></div>
+        <div class="gauge-tick" style="--p:75%"><span>750</span></div>
+        <div class="gauge-tick" style="--p:100%"><span>1000</span></div>
+        <div class="gauge-cursor" id="gauge-cursor"></div>
+      </div>
+      <div class="gauge-unit">METERS</div>
+    </aside>
+
+    <section class="chapter-panel" id="chapter-panel">
+      <div class="chapter-index" id="chapter-index">01</div>
+      <div class="chapter-copy">
+        <p class="chapter-kicker" id="chapter-kicker">OUTER SHELL</p>
+        <h2 id="chapter-title">WHITE MATTER</h2>
+        <p id="chapter-desc">Myelinated tracts bundle the city's first express lines. Signals climb and fall in saturated columns.</p>
+      </div>
+    </section>
+
+    <div class="reticle"><span></span><span></span><span></span><span></span></div>
+
+    <footer class="controls">
+      <div class="control-group">
+        <button id="pause-btn" class="ctrl primary" aria-label="Pause descent">
+          <svg viewBox="0 0 24 24" id="pause-icon"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <button id="restart-btn" class="ctrl" aria-label="Restart descent">
+          <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.34-5.66M4 4v6h6"/></svg>
+        </button>
+      </div>
+      <div class="speed-group" role="group" aria-label="Descent speed">
+        <button class="speed active" data-speed="1">1×</button>
+        <button class="speed" data-speed="2">2×</button>
+        <button class="speed" data-speed="4">4×</button>
+      </div>
+      <div class="status">
+        <span class="status-label">DESCENT</span>
+        <span class="status-value" id="status-value">AUTO</span>
+      </div>
+    </footer>
+
+    <div class="chapter-nav" id="chapter-nav" aria-label="Jump to layer">
+      <button data-progress="0.05" class="active"><i></i><span>WHITE MATTER</span></button>
+      <button data-progress="0.35"><i></i><span>GRAY HUB</span></button>
+      <button data-progress="0.65"><i></i><span>DEEP HUB</span></button>
+      <button data-progress="0.95"><i></i><span>CORE</span></button>
+    </div>
+
+    <div class="intro" id="intro">
+      <div class="intro-inner">
+        <p class="intro-kicker">SECTION 7 // NEURAL TRANSIT</p>
+        <h2>DESCEND INTO<br /><em>THE SIGNAL.</em></h2>
+        <p class="intro-text">A vertical journey through the layered architecture of the spinal cord. Ride the express. Find the humming core.</p>
+        <button id="begin-btn" class="begin">BEGIN DESCENT <span>↓</span></button>
+        <p class="intro-hint">AUTO-DESCENT · 42 SECONDS · USE CONTROLS TO EXPLORE</p>
+      </div>
+    </div>
+
+  </body>
+</html>

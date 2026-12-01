@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><circle cx=%228%22 cy=%228%22 r=%226%22 fill=%22%234ff2ff%22/></svg>" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+<title>DESCENT // Spinal Cord — A Vertical City of Nerve Traffic</title>
+<style>
+  :root{
+    --cyan:#4ff2ff; --mag:#ff3df0; --lime:#b8ff3d; --gold:#ffc44d; --ice:#d8f6ff;
+    --dim:rgba(150,215,255,.55);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:#02040a;
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ice);user-select:none;-webkit-user-select:none;cursor:crosshair}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+
+  /* ---------- HUD ---------- */
+  .hud{position:fixed;z-index:10;pointer-events:none}
+  #hud-top{top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;
+    padding:18px 22px;gap:16px}
+  .title{font-size:15px;font-weight:800;letter-spacing:.42em;color:var(--ice);
+    text-shadow:0 0 14px rgba(79,242,255,.9),0 0 40px rgba(79,242,255,.35)}
+  .title small{display:block;font-size:9px;font-weight:600;letter-spacing:.34em;color:var(--dim);
+    margin-top:5px;text-shadow:none}
+  .tele{display:flex;gap:10px;align-items:center;font-size:11px;letter-spacing:.18em}
+  .tele .cell{border:1px solid rgba(79,242,255,.35);background:rgba(4,12,24,.55);
+    padding:7px 12px;backdrop-filter:blur(4px);min-width:86px;text-align:center}
+  .tele .cell b{display:block;font-size:15px;font-weight:700;color:var(--cyan);
+    text-shadow:0 0 10px rgba(79,242,255,.8);font-variant-numeric:tabular-nums}
+  .tele .cell span{font-size:8px;letter-spacing:.3em;color:var(--dim)}
+  #hud-left{top:50%;left:22px;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+  .depth-read{border-left:2px solid var(--cyan);padding-left:12px;
+    text-shadow:0 0 10px rgba(79,242,255,.6)}
+  .depth-read b{font-size:30px;font-weight:800;letter-spacing:.06em;color:#fff;
+    text-shadow:0 0 18px rgba(79,242,255,.95),0 0 50px rgba(79,242,255,.4);
+    font-variant-numeric:tabular-nums}
+  .depth-read span{display:block;font-size:9px;letter-spacing:.34em;color:var(--dim);margin-top:2px}
+  #zone{font-size:12px;font-weight:800;letter-spacing:.3em;color:var(--mag);
+    text-shadow:0 0 14px rgba(255,61,240,.85);transition:color .5s}
+  #zone small{display:block;font-size:8px;font-weight:600;letter-spacing:.26em;color:var(--dim);margin-top:3px}
+  .legend{display:flex;flex-direction:column;gap:7px;font-size:9px;letter-spacing:.22em;color:var(--dim)}
+  .legend i{display:inline-block;width:18px;height:3px;margin-right:8px;vertical-align:middle;
+    box-shadow:0 0 8px currentColor}
+  .legend .l1 i{background:var(--cyan);color:var(--cyan)}
+  .legend .l2 i{background:var(--mag);color:var(--mag)}
+  .legend .l3 i{background:var(--lime);color:var(--lime)}
+
+  #hud-bottom{left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;
+    padding:16px 22px;gap:14px}
+  #hint{font-size:9px;letter-spacing:.26em;color:var(--dim);line-height:1.9}
+  #hint b{color:var(--ice);font-weight:700}
+  #hud-bottom .right{text-align:right;font-size:9px;letter-spacing:.26em;color:var(--dim);line-height:1.9}
+  #hud-bottom .right b{color:var(--gold);text-shadow:0 0 10px rgba(255,196,77,.7)}
+
+  /* ---------- progress rail ---------- */
+  #rail{position:fixed;z-index:10;right:26px;top:50%;transform:translateY(-50%);
+    height:46vh;width:2px;background:rgba(79,242,255,.18);pointer-events:none}
+  #rail .fill{position:absolute;top:0;left:0;width:100%;height:0%;
+    background:linear-gradient(#4ff2ff,#ff3df0);box-shadow:0 0 12px rgba(79,242,255,.9)}
+  #rail .dot{position:absolute;left:50%;width:9px;height:9px;border-radius:50%;
+    transform:translate(-50%,-50%);background:#0a1626;border:1px solid rgba(79,242,255,.5)}
+  #rail .dot.passed{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+  #rail .dot .lbl{position:absolute;right:16px;top:50%;transform:translateY(-50%);
+    font-size:8px;letter-spacing:.28em;color:var(--dim);white-space:nowrap}
+  #rail .dot.passed .lbl{color:var(--cyan);text-shadow:0 0 8px rgba(79,242,255,.8)}
+
+  /* ---------- chapter card ---------- */
+  #card{position:fixed;z-index:11;left:50%;bottom:11vh;transform:translate(-50%,26px);
+    text-align:center;opacity:0;transition:opacity .8s ease,transform .8s ease;pointer-events:none;max-width:74vw}
+  #card.show{opacity:1;transform:translate(-50%,0)}
+  #card .k{font-size:10px;font-weight:800;letter-spacing:.5em;color:var(--mag);
+    text-shadow:0 0 12px rgba(255,61,240,.9)}
+  #card .t{font-size:34px;font-weight:900;letter-spacing:.14em;margin:8px 0 6px;color:#fff;
+    text-shadow:0 0 22px rgba(79,242,255,.9),0 0 70px rgba(79,242,255,.4)}
+  #card .d{font-size:11px;letter-spacing:.2em;color:var(--dim);line-height:1.8}
+
+  /* ---------- boot ---------- */
+  #boot{position:fixed;inset:0;z-index:40;background:radial-gradient(120% 90% at 50% 42%,#071228 0%,#02040a 62%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+    transition:opacity 1.1s ease;cursor:pointer}
+  #boot.gone{opacity:0;pointer-events:none}
+  #boot .bt{font-size:26px;font-weight:900;letter-spacing:.5em;color:#fff;
+    text-shadow:0 0 26px rgba(79,242,255,.95),0 0 90px rgba(79,242,255,.4)}
+  #boot .bs{font-size:10px;letter-spacing:.4em;color:var(--dim)}
+  #boot .go{margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.44em;color:var(--cyan);
+    border:1px solid rgba(79,242,255,.5);padding:13px 34px;
+    box-shadow:0 0 18px rgba(79,242,255,.35),inset 0 0 18px rgba(79,242,255,.12);
+    animation:pulse 1.6s ease-in-out infinite}
+  #boot .fine{font-size:8px;letter-spacing:.3em;color:rgba(150,215,255,.35);margin-top:6px}
+  @keyframes pulse{0%,100%{box-shadow:0 0 14px rgba(79,242,255,.3),inset 0 0 14px rgba(79,242,255,.1)}
+    50%{box-shadow:0 0 34px rgba(79,242,255,.7),inset 0 0 26px rgba(79,242,255,.25)}}
+
+  /* ---------- vignette / fx ---------- */
+  #vig{position:fixed;inset:0;z-index:5;pointer-events:none;
+    background:radial-gradient(120% 100% at 50% 50%,transparent 52%,rgba(1,3,9,.55) 82%,rgba(0,0,4,.92) 100%)}
+  #flash{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;
+    background:radial-gradient(60% 60% at 50% 50%,rgba(180,255,255,.5),rgba(79,242,255,.12) 55%,transparent 75%)}
+  #flash.on{animation:flashA .9s ease-out}
+  @keyframes flashA{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+  .scan{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:.5;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.028) 0 1px,transparent 1px 3px)}
+  @media (max-width:760px){ #hud-left{display:none} #card .t{font-size:24px} }
+</style>
+  <script type="module" crossorigin src="./assets/index-CutqyxG2.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="vig"></div><div id="flash"></div><div class="scan"></div>
+
+  <div class="hud" id="hud-top">
+    <div class="title">DESCENT<small>SPINAL CORD · VERTICAL CITY OF NERVE TRAFFIC</small></div>
+    <div class="tele">
+      <div class="cell"><b id="t-speed">0.0</b><span>SIGNAL m/s</span></div>
+      <div class="cell"><b id="t-syn">0</b><span>SYNAPSES/s</span></div>
+      <div class="cell"><b id="t-depth">0</b><span>MM DEPTH</span></div>
+    </div>
+  </div>
+
+  <div class="hud" id="hud-left">
+    <div class="depth-read"><b id="d-val">0.0</b><span>DEPTH · MILLIMETRES</span></div>
+    <div id="zone">SURFACE<small>EPIDERMAL GATE</small></div>
+    <div class="legend">
+      <div class="l1"><i></i>ASCENDING · SENSORY UP</div>
+      <div class="l2"><i></i>DESCENDING · MOTOR DOWN</div>
+      <div class="l3"><i></i>REFLEX LOOP · LOCAL</div>
+    </div>
+  </div>
+
+  <div id="rail">
+    <div class="fill" id="rail-fill"></div>
+    <div class="dot" style="top:0%"   data-p="0"><span class="lbl">SURFACE</span></div>
+    <div class="dot" style="top:34%"  data-p="0.34"><span class="lbl">CROWN HUB</span></div>
+    <div class="dot" style="top:53%"  data-p="0.53"><span class="lbl">CORE CANAL</span></div>
+    <div class="dot" style="top:72%"  data-p="0.72"><span class="lbl">BASE HUB</span></div>
+    <div class="dot" style="top:100%" data-p="1"><span class="lbl">CORE</span></div>
+  </div>
+
+  <div class="hud" id="hud-bottom">
+    <div id="hint"><b>DRAG</b> LOOK &nbsp;·&nbsp; <b>SCROLL / ↑↓</b> DIVE &nbsp;·&nbsp;
+      <b>SPACE</b> BOOST &nbsp;·&nbsp; <b>R</b> RESTART &nbsp;·&nbsp; <b>H</b> HUD</div>
+    <div class="right">AUTO-DESCENT <b id="auto">ON</b><br>NEON CORTEX RENDER · 60 FPS TARGET</div>
+  </div>
+
+  <div id="card"><div class="k" id="card-k">CHAPTER 01</div>
+    <div class="t" id="card-t">THE WHITE MATTER</div>
+    <div class="d" id="card-d">Myelinated highways — a sheathed express grid.</div></div>
+
+  <div id="boot">
+    <div class="bt">DESCENT</div>
+    <div class="bs">A VERTICAL CITY OF NERVE TRAFFIC · SPINAL CORD</div>
+    <div class="go" id="go">BEGIN DESCENT</div>
+    <div class="fine">CLICK ANYWHERE OR PRESS SPACE · WEBGL2 REQUIRED</div>
+  </div>
+
+</body>
+</html>

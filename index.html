@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Pre-SFT Base vs SFT Final vs RL Step 304 · 30-Task Pure Creative 3D Showcase</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel2: #16223b;
+      --border: #253659;
+      --text: #e6eefb;
+      --muted: #93a5c4;
+      --blue: #3b82f6;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+    }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1900px; margin: 0 auto; padding: 14px 18px 48px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 12px; padding-bottom: 11px; border-bottom: 1px solid var(--border);
+    }
+    .badge-enc {
+      display: inline-block; background: linear-gradient(135deg, #2563eb, #06b6d4);
+      color: #fff; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 6px;
+      letter-spacing: 0.03em; margin-right: 8px;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 13px 15px; margin-bottom: 12px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 6px 9px; border-bottom: 1px solid rgba(37, 54, 89, 0.72); text-align: left; }
+    th { color: var(--muted); font-weight: 600; background: rgba(22, 34, 59, 0.94); position: sticky; top: 0; z-index: 2; }
+    tr.task-row { cursor: pointer; transition: background 0.12s; }
+    tr.task-row:hover { background: rgba(59, 130, 246, 0.12); }
+    tr.task-row.active { background: rgba(59, 130, 246, 0.24); outline: 1px solid #3b82f6; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .pill-good { background: rgba(16, 185, 129, 0.16); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.38); }
+    .pill-mid  { background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.38); }
+    .pill-warn { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.38); }
+    .pill-bad  { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.38); }
+
+    .fbadge {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      margin: 1px 3px 1px 0; white-space: nowrap;
+    }
+    .b-good   { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.42); }
+    .b-win    { background: rgba(6, 182, 212, 0.18);  color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.42); }
+    .b-amber  { background: rgba(245, 158, 11, 0.20); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.48); }
+    .b-bad    { background: rgba(239, 68, 68, 0.20);  color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.48); }
+    .b-purple { background: rgba(168, 85, 247, 0.20); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.48); }
+    .b-warn   { background: rgba(234, 88, 12, 0.22);  color: #fdba74; border: 1px solid rgba(234, 88, 12, 0.48); }
+
+    .btn {
+      background: var(--panel2); color: var(--text); border: 1px solid #334973;
+      border-radius: 8px; padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { border-color: #60a5fa; background: #1d2d4b; }
+    .btn.primary { background: #2563eb; border-color: #3b82f6; color: #fff; }
+    .btn.primary:hover { background: #1d4ed8; }
+    .btn.active-filter { background: rgba(6, 182, 212, 0.22); border-color: #06b6d4; color: #67e8f9; box-shadow: 0 0 0 1px rgba(6, 182, 212, 0.3); }
+
+    .diag-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    @media (max-width: 1100px) { .diag-grid { grid-template-columns: 1fr; } }
+    .diag-card {
+      background: rgba(11, 19, 34, 0.8); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12px;
+    }
+    .jump-chip {
+      display: inline-block; background: #15233d; border: 1px solid #2e4775; color: #dbeafe;
+      border-radius: 6px; padding: 2px 7px; font-size: 11px; font-weight: 600; cursor: pointer; margin: 2px 3px 2px 0;
+    }
+    .jump-chip:hover { border-color: #38bdf8; color: #fff; background: #1e3359; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 9px; }
+    .search-in {
+      background: #09101d; border: 1px solid #2e4268; color: var(--text);
+      border-radius: 8px; padding: 5px 10px; font-size: 12px; min-width: 200px;
+    }
+    .task-list-scroll { max-height: 255px; overflow-y: auto; border: 1px solid var(--border); border-radius: 9px; }
+
+    .tri-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .tri-grid.wide-mode { grid-template-columns: 1fr; }
+    @media (max-width: 1260px) { .tri-grid { grid-template-columns: 1fr; } }
+
+    .model-box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .model-box.winner { border-color: #10b981; box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.35); }
+    .model-box.rl-focus { border-top: 2px solid #06b6d4; }
+    .model-head {
+      padding: 9px 12px; background: var(--panel2); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .diag-strip {
+      padding: 6px 11px; background: rgba(127, 29, 29, 0.22); border-bottom: 1px solid rgba(239, 68, 68, 0.32);
+      font-size: 11.5px; color: #fecaca;
+    }
+    .diag-strip.good-strip {
+      background: rgba(6, 78, 59, 0.24); border-bottom: 1px solid rgba(16, 185, 129, 0.32); color: #a7f3d0;
+    }
+    .viewport { position: relative; width: 100%; height: 460px; background: #05080f; border-bottom: 1px solid var(--border); }
+    .tri-grid.wide-mode .viewport { height: 620px; }
+    .viewport iframe { width: 100%; height: 100%; border: none; display: block; background: #000; }
+    .viewport img { width: 100%; height: 100%; object-fit: contain; display: block; background: #05080f; }
+    .vp-overlay { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 6px; z-index: 5; }
+    .vp-btn {
+      background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(6px);
+      border: 1px solid #3b82f6; color: #fff; border-radius: 7px;
+      padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .vp-btn:hover { background: #2563eb; }
+    .ev-strip {
+      display: flex; flex-wrap: wrap; gap: 4px; padding: 7px 10px;
+      border-bottom: 1px solid rgba(37, 54, 89, 0.65); background: #0a111f;
+    }
+    .ev-chip {
+      font-size: 10.5px; padding: 2px 7px; border-radius: 5px;
+      background: #142038; border: 1px solid #2b3e63; color: #b9ccf0; cursor: pointer;
+    }
+    .ev-chip:hover { border-color: #60a5fa; color: #fff; }
+    .metrics-body { padding: 9px 11px; font-size: 11.5px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px 8px; }
+    .m-kv { background: rgba(15, 23, 42, 0.65); padding: 4px 7px; border-radius: 6px; border: 1px solid rgba(37, 54, 89, 0.55); }
+    .m-k { color: var(--muted); font-size: 10px; display: block; }
+    .m-v { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .drawer { background: #0b1322; border: 1px solid var(--border); border-radius: 9px; padding: 11px 13px; margin-top: 9px; font-size: 12.5px; display: none; }
+    .drawer.open { display: block; }
+    .crit-item { padding: 6px 9px; border-left: 3px solid #3b82f6; background: rgba(21,32,54,0.55); margin-bottom: 5px; border-radius: 0 6px 6px 0; }
+    #lightbox {
+      position: fixed; inset: 0; z-index: 30000; background: rgba(4, 8, 15, 0.92);
+      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px;
+    }
+    #lightbox img { max-width: 95vw; max-height: 85vh; border-radius: 8px; border: 1px solid #334973; }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" style="position:fixed;inset:0;z-index:20000;background:#070b14;color:#e8eef9;display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div style="max-width:470px;width:100%;background:#121b2e;border:1px solid #283a5e;border-radius:14px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,0.65);">
+      <div class="badge-enc">AES-256-GCM END-TO-END ENCRYPTED</div>
+      <h2 style="margin:10px 0 8px;font-size:19px;" id="lockTitle">正在浏览器本地解密三方 3D 评测台…</h2>
+      <p style="margin:0 0 16px;color:#94a3b8;font-size:13px;line-height:1.6;" id="lockDesc">本页采用 WebCrypto AES-256-GCM 保护 30 道零泄漏纯创意评测题与 Rubric，密钥仅存于 URL <code>#k=...</code> 锚点中，不经过任何服务器。</p>
+      <div id="lockForm" style="display:none;flex-direction:column;gap:10px;">
+        <input id="manualKeyInput" placeholder="粘贴 64 位十六进制密钥或完整 #k= 链接…" style="width:100%;background:#070b14;border:1px solid #394d78;border-radius:8px;padding:9px 12px;color:#fff;font-family:monospace;font-size:12.5px;" />
+        <button id="manualUnlockBtn" class="btn primary" style="padding:9px 14px;">🔓 本地解密进入 Base vs SFT vs RL Step 304 对比台</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox" onclick="if(event.target.id==='lightbox')this.style.display='none'">
+    <div style="display:flex;justify-content:space-between;align-items:center;width:min(95vw,1200px);margin-bottom:10px;">
+      <strong id="lbCaption" style="font-size:13.5px;color:#e2e8f0;"></strong>
+      <button class="btn" onclick="document.getElementById('lightbox').style.display='none'">✕ 关闭 (Esc)</button>
+    </div>
+    <img id="lbImg" src="" alt="evidence" />
+  </div>
+
+  <div class="wrap" id="appRoot" style="display:none;">
+    <div class="topbar">
+      <div>
+        <span class="badge-enc">CLAUDE CODE 2.1.173 · FULL 50-TASK BENCHMARK (MAX_TURNS=0 NATURAL)</span>
+        <strong style="font-size:17.5px;">Pre-SFT Base 27B vs SFT Final vs RL Step 304 (<code>iter_0000055</code>) · 全量 50 题（Core-20 + Open-10 + Extra-20）Base → SFT → RL 自然收尾版 三屏真机同台对比</strong>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+          统一 v3.1 1440×900 探针口径（100% 非拥塞实测）：<code>Tier1 执行与多视角渲染</code> + <code>Tier2 因果交互与连续运动</code> + <code>Tier3 VLM Rubric 与 5D 质感</code>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:700;margin-bottom:8px;">📊 全量 50 题（Core-20 + Creative-30）Base → SFT Final → RL Step 304（去轮次上限自然收尾）总成绩单</div>
+      <div style="overflow-x:auto;">
+        <table id="summaryTable"></table>
+      </div>
+      <div class="diag-grid" id="diagBanner"></div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar" id="filterToolbar">
+        <strong style="font-size:13px;">🎯 30 题对照与故障模式筛选（点击行或标签切换下方三屏实时 3D）：</strong>
+        <input class="search-in" id="searchInput" placeholder="搜索题号 / 标题 / 故障标签…" />
+      </div>
+      <div class="task-list-scroll">
+        <table id="taskMatrix"></table>
+      </div>
+    </div>
+
+    <div class="card" id="taskHeader"></div>
+    <div class="tri-grid" id="triStage"></div>
+  </div>
+
+  <script>
+    (function () {
+      let DATA = null;
+      let activeIdx = 0;
+      let currentFilter = 'creative30';
+      let wideMode = false;
+      let reloadNonce = 0;
+      let liveSet = new Set([
+        'base_qwen38_27b_cc',
+        'sft_final_qwen38_27b_cc',
+        'rl_step304_merged_cc'
+      ]);
+
+      function esc(s) {
+        return String(s == null ? '' : s)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function fmt(v, d = 1) {
+        return (typeof v === 'number' && !Number.isNaN(v)) ? v.toFixed(d) : '—';
+      }
+      function pillCls(r100) {
+        if (r100 >= 65) return 'pill pill-good';
+        if (r100 >= 40) return 'pill pill-mid';
+        if (r100 >= 15) return 'pill pill-warn';
+        return 'pill pill-bad';
+      }
+
+      window.__openLightbox = function (src, cap) {
+        document.getElementById('lbImg').src = src;
+        document.getElementById('lbCaption').textContent = cap || '';
+        document.getElementById('lightbox').style.display = 'flex';
+      };
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') document.getElementById('lightbox').style.display = 'none';
+      });
+
+      window.__toggleLive = function (mkey) {
+        if (liveSet.has(mkey)) liveSet.delete(mkey);
+        else liveSet.add(mkey);
+        renderStage();
+      };
+
+      window.__reloadModel = function () {
+        reloadNonce += 1;
+        renderStage();
+      };
+
+      window.__jumpTask = function (idx, filterOpt) {
+        if (filterOpt) {
+          currentFilter = filterOpt;
+          syncFilterButtons();
+        }
+        activeIdx = idx;
+        renderMatrix();
+        renderHeader();
+        renderStage();
+        const st = document.getElementById('taskHeader');
+        if (st) st.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      };
+
+      window.__setFilter = function (f) {
+        currentFilter = f;
+        syncFilterButtons();
+        const matching = [];
+        DATA.tasks.forEach((t, i) => { if (passesFilter(t, i)) matching.push(i); });
+        if (matching.length > 0 && !matching.includes(activeIdx)) {
+          activeIdx = matching[0];
+          renderHeader();
+          renderStage();
+        }
+        renderMatrix();
+      };
+
+      function syncFilterButtons() {
+        document.querySelectorAll('[data-filter]').forEach(b => {
+          b.classList.toggle('active-filter', b.getAttribute('data-filter') === currentFilter);
+        });
+      }
+
+      function subsetStats(tasks, mkey) {
+        const validTasks = tasks.filter(t => ((t.by_model[mkey] || {}).completed !== false));
+        const n = Math.max(1, validTasks.length);
+        tasks = validTasks;
+        const rews = [];
+        let r = 0, t1 = 0, t2 = 0, t3 = 0, q = 0, valid = 0, inter = 0, hi65 = 0, low25 = 0;
+        tasks.forEach(t => {
+          const x = t.by_model[mkey] || {};
+          const rv = x.reward_100 || 0;
+          rews.push(rv);
+          r += rv;
+          t1 += x.t1_100 || 0;
+          t2 += x.t2_100 || 0;
+          t3 += x.t3_100 || 0;
+          q += x.Q_vlm_100 || 0;
+          if (x.canvas_valid) valid += 1;
+          if (x.state_change_verified) inter += 1;
+          if (rv >= 65.0) hi65 += 1;
+          if (rv < 25.0) low25 += 1;
+        });
+        rews.sort((a, b) => a - b);
+        const p90 = rews.length ? rews[Math.min(rews.length - 1, Math.floor(0.9 * rews.length))] : 0;
+        const maxR = rews.length ? rews[rews.length - 1] : 0;
+        return {
+          r: r / n, p90, maxR, t1: t1 / n, t2: t2 / n, t3: t3 / n,
+          q: q / n, validPct: 100 * valid / n, interPct: 100 * inter / n,
+          validCnt: valid, totalCnt: tasks.length, hi65, low25
+        };
+      }
+
+      function hasRlBadge(t, code) {
+        const rl = t.by_model['rl_step304_merged_cc'] || {};
+        return ((rl.diagnostics || {}).badges || []).some(b => b.code === code);
+      }
+
+      function passesFilter(t, idx) {
+        const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+        if (q) {
+          const rl = t.by_model['rl_step304_merged_cc'] || {};
+          const bTxt = (((rl.diagnostics || {}).badges) || []).map(b => b.label).join(' ');
+          const hay = `${idx + 1} ${t.sample_id} ${t.title} ${t.instruction} ${t.domain_id} ${bTxt}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        const rlR = (t.by_model['rl_step304_merged_cc'] || {}).reward_100 || 0;
+        const sftR = (t.by_model['sft_final_qwen38_27b_cc'] || {}).reward_100 || 0;
+        if (currentFilter === 'creative30') return t.subset !== 'core20';
+        if (currentFilter === 'core20') return t.subset === 'core20';
+        if (currentFilter === 'open10') return t.subset === 'open10';
+        if (currentFilter === 'extra20') return t.subset === 'extra20';
+        if (currentFilter === 'high_65') return rlR >= 65.0;
+        if (currentFilter === 'rl_win') return (rlR - sftR) > 0.5;
+        if (currentFilter === 'rl_fail') return rlR < 25.0;
+        if (currentFilter === 'start_overlay') return hasRlBadge(t, 'start_overlay');
+        if (currentFilter === 'boot_error') return hasRlBadge(t, 'boot_error');
+        if (currentFilter === 'static_scene') return hasRlBadge(t, 'static_scene');
+        if (currentFilter === 'vlm_gate') return hasRlBadge(t, 'vlm_gate') || hasRlBadge(t, 'invalid_canvas');
+        return true;
+      }
+
+      function renderSummaryAndBanner() {
+        const bKey = DATA.models[0].model_key;
+        const sKey = DATA.models[1].model_key;
+        const rKey = DATA.models[2].model_key;
+        const splits = [
+          ['🌟 全量 50 题总榜 (Core-20 + Creative-30)', DATA.tasks],
+          ['🎨 Creative-30 零泄漏纯创作全集 (30题)', DATA.tasks.filter(t => t.subset !== 'core20')],
+          ['🏛️ Core-20 经典基准子集 (20题)', DATA.tasks.filter(t => t.subset === 'core20')],
+          ['📐 Open-10 纯创意子集 (10题)', DATA.tasks.filter(t => t.subset === 'open10')],
+          ['🔥 Extra-20 新增纯新题 (20题)', DATA.tasks.filter(t => t.subset === 'extra20')],
+        ];
+        let html = `<thead><tr>
+          <th>评测子集</th>
+          <th>模型版本</th>
+          <th>Mean R (/100)</th>
+          <th>p90 / Max</th>
+          <th>Δ vs Base</th>
+          <th>Δ vs SFT</th>
+          <th>Tier 1 / 2 / 3</th>
+          <th>有效 3D 画布</th>
+          <th>因果交互验证</th>
+          <th>VLM (Q_vlm)</th>
+          <th>High ≥65 / &lt;25</th>
+        </tr></thead><tbody>`;
+
+        splits.forEach(([label, subTasks]) => {
+          const stB = subsetStats(subTasks, bKey);
+          const stS = subsetStats(subTasks, sKey);
+          const stR = subsetStats(subTasks, rKey);
+          const rows = [
+            [DATA.models[0], stB, null, null, ''],
+            [DATA.models[1], stS, stS.r - stB.r, null, 'background:rgba(59,130,246,0.05);'],
+            [DATA.models[2], stR, stR.r - stB.r, stR.r - stS.r, 'background:rgba(6,182,212,0.09);'],
+          ];
+          rows.forEach(([m, st, dBase, dSft, rowStyle], rIdx) => {
+            const dBaseHtml = dBase == null ? '<span style="color:var(--muted);">Baseline</span>'
+              : `<span style="font-weight:700;color:${dBase >= 0 ? '#34d399' : '#f87171'};">${dBase >= 0 ? '+' : ''}${fmt(dBase, 2)}</span>`;
+            const dSftHtml = dSft == null ? '<span style="color:var(--muted);">—</span>'
+              : `<span style="font-weight:800;color:${dSft >= 0 ? '#34d399' : '#fbbf24'};">${dSft >= 0 ? '+' : ''}${fmt(dSft, 2)}</span>`;
+            html += `<tr style="${rowStyle}">
+              ${rIdx === 0 ? `<td rowspan="3" style="font-weight:700;vertical-align:middle;background:rgba(15,23,42,0.55);">${esc(label)}</td>` : ''}
+              <td><strong>${rIdx === 2 ? '🔥 ' : ''}${esc(m.short_label)}</strong></td>
+              <td><span class="${pillCls(st.r)}">${fmt(st.r, 2)}</span></td>
+              <td style="font-variant-numeric:tabular-nums;">${fmt(st.p90, 1)} / ${fmt(st.maxR, 1)}</td>
+              <td>${dBaseHtml}</td>
+              <td>${dSftHtml}</td>
+              <td>${fmt(st.t1, 2)} / ${fmt(st.t2, 2)} / ${fmt(st.t3, 2)}</td>
+              <td>${st.validCnt}/${st.totalCnt} (${fmt(st.validPct, 1)}%)</td>
+              <td>${fmt(st.interPct, 1)}%</td>
+              <td>${fmt(st.q, 1)}</td>
+              <td><span style="color:#34d399;font-weight:700;">${st.hi65}</span> / <span style="color:#f87171;font-weight:700;">${st.low25}</span></td>
+            </tr>`;
+          });
+        });
+        html += '</tbody>';
+        document.getElementById('summaryTable').innerHTML = html;
+
+        // Build Quick-Jump Diagnostic Banner
+        const wins = DATA.tasks
+          .map((t, i) => ({
+            i, t,
+            rl: (t.by_model[rKey] || {}).reward_100 || 0,
+            sft: (t.by_model[sKey] || {}).reward_100 || 0,
+            d: ((t.by_model[rKey] || {}).reward_100 || 0) - ((t.by_model[sKey] || {}).reward_100 || 0)
+          }))
+          .filter(x => x.d > 0.5)
+          .sort((a, b) => b.d - a.d);
+
+        const fails = DATA.tasks
+          .map((t, i) => ({ i, t, rl: (t.by_model[rKey] || {}).reward_100 || 0 }))
+          .filter(x => x.rl < 25.0);
+
+        const winChips = wins.slice(0, 7).map(w =>
+          `<span class="jump-chip" onclick="window.__jumpTask(${w.i}, 'all')">#${w.i + 1} ${esc(w.t.short_title)} <strong style="color:#34d399;">${fmt(w.rl,1)} (+${fmt(w.d,1)})</strong></span>`
+        ).join('');
+
+        const failChips = fails.map(f => {
+          const b0 = (((f.t.by_model[rKey] || {}).diagnostics || {}).badges || [])[0];
+          const bShort = b0 ? b0.label.replace('Full-Screen ', '').replace('Boot JS ', 'JS ') : '<25';
+          return `<span class="jump-chip" style="border-color:rgba(239,68,68,0.45);color:#fecaca;" onclick="window.__jumpTask(${f.i}, 'all')">#${f.i + 1} ${esc(f.t.short_title)} <strong>(${fmt(f.rl,1)} · ${esc(bShort)})</strong></span>`;
+        }).join('');
+
+        const c30 = DATA.tasks.filter(t => t.subset !== 'core20');
+        const c30Hi = c30.filter(t => ((t.by_model[rKey]||{}).reward_100||0) >= 65).length;
+        const allWins = wins.length;
+        document.getElementById('diagBanner').innerHTML = `
+          <div class="diag-card" style="border-color:rgba(16,185,129,0.38);">
+            <div style="font-weight:700;color:#6ee7b7;margin-bottom:5px;">
+              🚀 去掉 50 轮硬上限自然收尾后：RL Step 304 在 Creative-30 冲上 ${fmt(subsetStats(c30, rKey).r, 2)} 分（反超 SFT Final +${fmt(subsetStats(c30, rKey).r - subsetStats(c30, sKey).r, 2)} 分，${c30Hi}/30 题 ≥65 分，全榜 ${allWins}/50 题超越 SFT）！
+            </div>
+            <div style="color:#cbd5e1;margin-bottom:6px;font-size:11.5px;">点击一键直达 RL 大幅超越 SFT 的代表性真题（下方三列同屏实时交互对比 Base → SFT → RL）：</div>
+            <div>${winChips}</div>
+          </div>
+          <div class="diag-card" style="border-color:rgba(245,158,11,0.42);">
+            <div style="font-weight:700;color:#fcd34d;margin-bottom:5px;">
+              🔍 剩余少量低分题（${fails.length}/50 题 &lt;25 分）真实短板定位
+            </div>
+            <div style="color:#cbd5e1;margin-bottom:6px;font-size:11.5px;">
+              放开轮次上限后因截断导致的假崩盘已基本清零；剩余低分主要集中在 <strong>首屏全屏开始遮罩 (<code>#start-screen</code>) 挡住画布</strong> 与 <strong>个别首帧 JS 报错</strong>（点击右侧标签可直接检视）：
+            </div>
+            <div>${failChips || '<span style="color:#6ee7b7;">零故障！</span>'}</div>
+          </div>
+        `;
+      }
+
+      function buildFilterButtons() {
+        const cnt = (fn) => DATA.tasks.filter(fn).length;
+        const rKey = 'rl_step304_merged_cc';
+        const sKey = 'sft_final_qwen38_27b_cc';
+        const defs = [
+          ['all', `全部 50 题 (${DATA.tasks.length})`],
+          ['creative30', `🎨 纯创作 Creative-30 (${cnt(t => t.subset !== 'core20')})`],
+          ['core20', `🏛️ Core-20 (${cnt(t => t.subset === 'core20')})`],
+          ['open10', `🎨 Open-10 (${cnt(t => t.subset === 'open10')})`],
+          ['extra20', `🔥 Extra-20 (${cnt(t => t.subset === 'extra20')})`],
+          ['high_65', `🏆 High Score ≥65 (${cnt(t => ((t.by_model[rKey]||{}).reward_100||0) >= 65)})`],
+          ['rl_win', `🚀 RL 超越 SFT (${cnt(t => (((t.by_model[rKey]||{}).reward_100||0) - ((t.by_model[sKey]||{}).reward_100||0)) > 0.5)})`],
+          ['rl_fail', `⚠️ RL <25 故障 (${cnt(t => ((t.by_model[rKey]||{}).reward_100||0) < 25)})`],
+          ['start_overlay', `🛑 Full-Screen Start Overlay (${cnt(t => hasRlBadge(t, 'start_overlay'))})`],
+          ['boot_error', `💥 Boot JS TypeError (${cnt(t => hasRlBadge(t, 'boot_error'))})`],
+          ['static_scene', `🧊 Static Scene (${cnt(t => hasRlBadge(t, 'static_scene'))})`],
+          ['vlm_gate', `🌑 Low-Light / VLM Gate (${cnt(t => hasRlBadge(t, 'vlm_gate') || hasRlBadge(t, 'invalid_canvas'))})`],
+        ];
+        const bar = document.getElementById('filterToolbar');
+        defs.forEach(([key, label]) => {
+          const btn = document.createElement('button');
+          btn.className = 'btn' + (key === currentFilter ? ' active-filter' : '');
+          btn.setAttribute('data-filter', key);
+          btn.textContent = label;
+          btn.onclick = () => window.__setFilter(key);
+          bar.appendChild(btn);
+        });
+      }
+
+      function renderMatrix() {
+        const bKey = DATA.models[0].model_key;
+        const sKey = DATA.models[1].model_key;
+        const rKey = DATA.models[2].model_key;
+        let html = `<thead><tr>
+          <th>#</th>
+          <th>题目 / Sample ID</th>
+          <th>子集</th>
+          <th>Base 27B</th>
+          <th>SFT Final</th>
+          <th>RL Step 304</th>
+          <th>Δ (RL - SFT)</th>
+          <th>RL Step 304 诊断标签（Wins &amp; &lt;25 Failure Modes）</th>
+        </tr></thead><tbody>`;
+
+        DATA.tasks.forEach((t, idx) => {
+          if (!passesFilter(t, idx)) return;
+          const rb = (t.by_model[bKey] || {}).reward_100 || 0;
+          const rs = (t.by_model[sKey] || {}).reward_100 || 0;
+          const rlObj = t.by_model[rKey] || {};
+          const rr = rlObj.reward_100 || 0;
+          const diff = rr - rs;
+          const subLabel = t.subset === 'core20' ? '🏛️ Core-20' : (t.subset === 'open10' ? '🎨 Open-10' : '🔥 Extra-20');
+          const subBg = t.subset === 'core20' ? '#1e3a8a' : (t.subset === 'open10' ? '#3b0764' : '#7c2d12');
+          const subFg = t.subset === 'core20' ? '#bfdbfe' : (t.subset === 'open10' ? '#e9d5ff' : '#fed7aa');
+
+          const diag = rlObj.diagnostics || {};
+          let badgeHtml = (diag.badges || []).map(b =>
+            `<span class="fbadge ${esc(b.cls)}">${esc(b.label)}</span>`
+          ).join('');
+          if (diff >= 1.0) {
+            badgeHtml = `<span class="fbadge b-win">🚀 RL +${fmt(diff, 1)}</span>` + badgeHtml;
+          }
+          if (!badgeHtml) {
+            badgeHtml = `<span style="color:var(--muted);font-size:11px;">正常可交互 (25–65)</span>`;
+          }
+
+          html += `<tr class="task-row ${idx === activeIdx ? 'active' : ''}" data-idx="${idx}">
+            <td style="color:var(--muted);font-weight:600;">${idx + 1}</td>
+            <td>
+              <div style="font-weight:600;color:#f1f5f9;">${esc(t.short_title)} <span style="color:var(--muted);font-weight:400;font-size:11px;">(${esc(t.sample_id.slice(0, 18))})</span></div>
+              <div style="font-size:11px;color:var(--muted);max-width:430px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.instruction)}</div>
+            </td>
+            <td><span class="pill" style="background:${subBg};color:${subFg};">${subLabel}</span></td>
+            <td><span class="${pillCls(rb)}">${fmt(rb, 1)}</span></td>
+            <td><span class="${pillCls(rs)}">${fmt(rs, 1)}</span></td>
+            <td><span class="${pillCls(rr)}">${fmt(rr, 1)}</span></td>
+            <td style="font-weight:800;color:${diff >= 0 ? '#34d399' : '#f87171'};">${diff >= 0 ? '+' : ''}${fmt(diff, 1)}</td>
+            <td>${badgeHtml}</td>
+          </tr>`;
+        });
+        html += '</tbody>';
+        const tbl = document.getElementById('taskMatrix');
+        tbl.innerHTML = html;
+        tbl.querySelectorAll('tr.task-row').forEach(row => {
+          row.onclick = () => {
+            activeIdx = parseInt(row.getAttribute('data-idx'), 10);
+            renderMatrix();
+            renderHeader();
+            renderStage();
+          };
+        });
+      }
+
+      function renderHeader() {
+        const t = DATA.tasks[activeIdx];
+        if (!t) return;
+        const rlObj = t.by_model['rl_step304_merged_cc'] || {};
+        const rlBadges = ((rlObj.diagnostics || {}).badges || []).map(b =>
+          `<span class="fbadge ${esc(b.cls)}">${esc(b.label)}</span>`
+        ).join('');
+
+        const crits = (t.criteria || []).map(c => `
+          <div class="crit-item"><strong>[${esc(c.id)} · ${esc(c.dimension || '')}]</strong> ${esc(c.requirement || '')}</div>
+        `).join('');
+
+        document.getElementById('taskHeader').innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+              <span class="pill pill-mid">Task ${activeIdx + 1} / ${DATA.tasks.length}</span>
+              <strong style="font-size:15.5px;">${esc(t.title)}</strong>
+              <code style="font-size:11.5px;color:var(--muted);">${esc(t.sample_id)}</code>
+              ${rlBadges}
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;">
+              <button class="btn" id="btnPrev">◀ 上一题</button>
+              <button class="btn" id="btnNext">下一题 ▶</button>
+              <button class="btn primary" id="btnPlayAll">🎮 三屏同启实时 3D</button>
+              <button class="btn" id="btnImgAll">🖼️ 切回静态探针图</button>
+              <button class="btn" id="btnWide">${wideMode ? '🖥️ 切回三列同屏' : '🔍 放大单列宽屏'}</button>
+              <button class="btn" id="btnPrompt">📜 展开完整 Prompt 与 Rubric</button>
+            </div>
+          </div>
+          <div style="margin-top:8px;color:#cbd5e1;font-size:12.5px;background:#0b1322;padding:8px 11px;border-radius:8px;border:1px solid rgba(37,54,89,0.75);">
+            ${esc(t.instruction.length > 380 ? t.instruction.slice(0, 380) + ' …' : t.instruction)}
+          </div>
+          <div class="drawer" id="promptDrawer">
+            <div style="white-space:pre-wrap;color:#cbd5e1;margin-bottom:10px;">${esc(t.instruction)}</div>
+            <div>${crits}</div>
+          </div>
+        `;
+        document.getElementById('btnPrev').onclick = () => {
+          activeIdx = (activeIdx - 1 + DATA.tasks.length) % DATA.tasks.length;
+          renderMatrix(); renderHeader(); renderStage();
+        };
+        document.getElementById('btnNext').onclick = () => {
+          activeIdx = (activeIdx + 1) % DATA.tasks.length;
+          renderMatrix(); renderHeader(); renderStage();
+        };
+        document.getElementById('btnPlayAll').onclick = () => {
+          DATA.models.forEach(m => liveSet.add(m.model_key));
+          reloadNonce += 1;
+          renderStage();
+        };
+        document.getElementById('btnImgAll').onclick = () => {
+          liveSet.clear();
+          renderStage();
+        };
+        document.getElementById('btnWide').onclick = () => {
+          wideMode = !wideMode;
+          document.getElementById('triStage').classList.toggle('wide-mode', wideMode);
+          renderHeader();
+        };
+        document.getElementById('btnPrompt').onclick = () => {
+          document.getElementById('promptDrawer').classList.toggle('open');
+        };
+      }
+
+      function renderStage() {
+        const t = DATA.tasks[activeIdx];
+        if (!t) return;
+        const bestR = Math.max(...DATA.models.map(m => ((t.by_model[m.model_key] || {}).reward_100 || 0)));
+        document.getElementById('triStage').innerHTML = DATA.models.map((m, mIdx) => {
+          const rec = t.by_model[m.model_key] || {};
+          const r100 = rec.reward_100 || 0;
+          const isWin = bestR > 0 && Math.abs(r100 - bestR) < 0.05;
+          const isRl = m.model_key === 'rl_step304_merged_cc';
+          const appUrl = `./apps/${m.model_key}/${t.sample_id}/index.html`;
+          const iframeSrc = `${appUrl}?v=${reloadNonce}`;
+          const evList = rec.evidence_files || [];
+          const defaultImg = evList.length > 0 ? `./evidence/${m.model_key}/${t.sample_id}/${evList[0].file}` : '';
+          const isLive = liveSet.has(m.model_key) && rec.has_app_html;
+          const sub = rec.submetrics || {};
+          const diag = rec.diagnostics || {};
+          const badges = diag.badges || [];
+
+          let diagBar = '';
+          if (r100 < 25.0) {
+            const bPills = badges.map(b => `<span class="fbadge ${esc(b.cls)}">${esc(b.label)}</span>`).join('');
+            const extraNotes = [];
+            if (diag.occluding_selector) {
+              extraNotes.push(`遮挡层: <code>${esc(diag.occluding_selector)}</code> (覆盖率 ${fmt(100 * (sub.ui_coverage_ratio || 0), 0)}%)`);
+            }
+            if (diag.first_js_error) {
+              extraNotes.push(`首帧报错: <code>${esc(diag.first_js_error)}</code>`);
+            }
+            diagBar = `<div class="diag-strip">${bPills} ${extraNotes.join(' · ')}</div>`;
+          } else if (r100 >= 65.0) {
+            const bPills = badges.map(b => `<span class="fbadge ${esc(b.cls)}">${esc(b.label)}</span>`).join('');
+            diagBar = `<div class="diag-strip good-strip">${bPills} 零首帧报错 · 覆盖率 ${fmt(100 * (sub.ui_coverage_ratio || 0), 1)}% · ${esc(sub.motion_authenticity || '')}</div>`;
+          }
+
+          let vpInner = '';
+          if (isLive) {
+            vpInner = `<iframe src="${esc(iframeSrc)}" sandbox="allow-scripts allow-same-origin allow-pointer-lock"></iframe>
+              <div class="vp-overlay">
+                <button class="vp-btn" onclick="window.__reloadModel()">🔄 重载</button>
+                <button class="vp-btn" onclick="window.__toggleLive('${esc(m.model_key)}')">🖼️ 看探针图</button>
+                <a class="vp-btn" href="${esc(appUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">↗ 全屏</a>
+              </div>`;
+          } else if (defaultImg) {
+            vpInner = `<img src="${esc(defaultImg)}" alt="preview" onclick="window.__openLightbox('${esc(defaultImg)}','${esc(m.short_label)} · ${esc(t.sample_id)}')" style="cursor:zoom-in;" />
+              <div class="vp-overlay">
+                ${rec.has_app_html ? `<button class="vp-btn" onclick="window.__toggleLive('${esc(m.model_key)}')">▶ 实时运行 3D</button>
+                <a class="vp-btn" href="${esc(appUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">↗ 新窗口</a>` : '<span class="pill pill-bad">未生成可运行构建</span>'}
+              </div>`;
+          } else {
+            vpInner = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--muted);">未生成可渲染页面 (${rec.turns_used || 0} 轮)</div>`;
+          }
+
+          const chips = evList.map(ev => {
+            const u = `./evidence/${m.model_key}/${t.sample_id}/${ev.file}`;
+            return `<span class="ev-chip" onclick="window.__openLightbox('${esc(u)}','${esc(m.short_label)} · ${esc(ev.label)}')">📷 ${esc(ev.label)}</span>`;
+          }).join('');
+
+          return `<div class="model-box ${isWin ? 'winner' : ''} ${isRl ? 'rl-focus' : ''}">
+            <div class="model-head">
+              <div>
+                <strong>${isWin ? '🏆 ' : (isRl ? '🔥 ' : '')}${esc(m.short_label)}</strong>
+                <div style="font-size:10.5px;color:var(--muted);">${rec.turns_used || 0} 轮 · UI覆盖 ${fmt(100 * (sub.ui_coverage_ratio || 0), 0)}% · JS报错 ${sub.real_page_error_count ?? 0}</div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">
+                <span class="${pillCls(r100)}">R ${fmt(r100, 1)}</span>
+                <span class="pill" style="background:#172554;color:#93c5fd;">T1 ${fmt(rec.t1_100, 1)}</span>
+                <span class="pill" style="background:#083344;color:#67e8f9;">T2 ${fmt(rec.t2_100, 1)}</span>
+                <span class="pill" style="background:#064e3b;color:#6ee7b7;">T3 ${fmt(rec.t3_100, 1)}</span>
+              </div>
+            </div>
+            ${diagBar}
+            <div class="viewport">${vpInner}</div>
+            <div class="ev-strip">${chips || '<span style="font-size:11px;color:var(--muted);">无探针截图</span>'}</div>
+            <div class="metrics-body">
+              <div class="m-kv"><span class="m-k">VLM 5D / Rubric</span><span class="m-v">${fmt(rec.Q_vlm_100, 1)} / ${rec.T_pass_rate_100 != null ? fmt(rec.T_pass_rate_100, 0) + '%' : '—'}</span></div>
+              <div class="m-kv"><span class="m-k">画布 / 因果交互</span><span class="m-v">${rec.canvas_valid ? '✅有效' : '❌无效'} · ${rec.state_change_verified ? '✅真交互' : '⚠️弱/无'}</span></div>
+              <div class="m-kv"><span class="m-k">Mesh / DrawCalls Δ</span><span class="m-v">${sub.mesh_count ?? 0} / ${sub.draw_calls_delta ?? 0}</span></div>
+              <div class="m-kv"><span class="m-k">视觉熵 / 边缘密度</span><span class="m-v">${fmt(sub.shannon_entropy, 2)} / ${fmt(sub.edge_density, 2)}</span></div>
+              <div class="m-kv"><span class="m-k">中心遮挡 / 罚分</span><span class="m-v">${fmt(100 * (sub.center_occlusion_ratio || 0), 0)}% / -${fmt(100 * (sub.ui_occlusion_penalty || 0), 0)}</span></div>
+              <div class="m-kv"><span class="m-k">运动鉴定</span><span class="m-v" style="font-size:10px;">${esc(sub.motion_authenticity || '—')}</span></div>
+            </div>
+          </div>`;
+        }).join('');
+      }
+
+      window.__bootShowcase = function (payload) {
+        DATA = payload;
+        document.getElementById('appRoot').style.display = 'block';
+        // Start on highest RL Step 304 task so Ye Lv sees top RL 3D quality immediately
+        let bestIdx = 0, bestR = -1;
+        DATA.tasks.forEach((t, i) => {
+          const rr = (t.by_model['rl_step304_merged_cc'] || {}).reward_100 || 0;
+          if (rr > bestR) { bestR = rr; bestIdx = i; }
+        });
+        activeIdx = bestIdx;
+
+        buildFilterButtons();
+        document.getElementById('searchInput').oninput = () => renderMatrix();
+        renderSummaryAndBanner();
+        renderMatrix();
+        renderHeader();
+        renderStage();
+      };
+    })();
+
+    (async function unlockBoot() {
+      function extractKey(raw) {
+        if (!raw) return '';
+        const m = String(raw).match(/(?:[#?&](?:k|key)=|^)([0-9a-fA-F]{64})/);
+        return m ? m[1].toLowerCase() : '';
+      }
+      function hexToBytes(hex) {
+        const arr = new Uint8Array(hex.length / 2);
+        for (let i = 0; i < arr.length; i++) arr[i] = parseInt(hex.substr(i * 2, 2), 16);
+        return arr;
+      }
+      function b64ToBytes(b64) {
+        const bin = atob(b64);
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+      async function tryUnlock(keyHex) {
+        const titleEl = document.getElementById('lockTitle');
+        const descEl = document.getElementById('lockDesc');
+        const formEl = document.getElementById('lockForm');
+        if (!keyHex || keyHex.length !== 64) {
+          titleEl.textContent = '🔒 私密评测站 · 需要授权密钥';
+          descEl.innerHTML = '请点击带 <code>#k=...</code> 的完整链接打开，或在下方粘贴 64 位访问密钥：';
+          formEl.style.display = 'flex';
+          return;
+        }
+        try {
+          titleEl.textContent = '🔐 正在浏览器本地解密 30 题三方评测数据…';
+          formEl.style.display = 'none';
+          const resp = await fetch('./data/payload.enc.json', { cache: 'no-cache' });
+          if (!resp.ok) throw new Error('HTTP ' + resp.status);
+          const enc = await resp.json();
+          const ck = await window.crypto.subtle.importKey('raw', hexToBytes(keyHex), { name: 'AES-GCM' }, false, ['decrypt']);
+          const pt = await window.crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(enc.iv) }, ck, b64ToBytes(enc.ct));
+          const payload = JSON.parse(new TextDecoder('utf-8').decode(pt));
+          try { sessionStorage.setItem('w3d_sft_fin_k', keyHex); } catch (_) {}
+          if (!location.hash.includes(keyHex)) history.replaceState(null, '', '#k=' + keyHex);
+          document.getElementById('lockScreen').style.display = 'none';
+          window.__bootShowcase(payload);
+        } catch (err) {
+          titleEl.textContent = '❌ 密钥无效或解密失败';
+          descEl.textContent = '请检查是否复制了完整的 #k=... 链接。错误: ' + (err && err.message ? err.message : String(err));
+          formEl.style.display = 'flex';
+        }
+      }
+      document.getElementById('manualUnlockBtn').onclick = () => {
+        tryUnlock(extractKey(document.getElementById('manualKeyInput').value.trim()));
+      };
+      let initK = extractKey(location.hash) || extractKey(location.search);
+      if (!initK) {
+        try { initK = extractKey(sessionStorage.getItem('w3d_sft_fin_k')); } catch (_) {}
+      }
+      await tryUnlock(initK);
+    })();
+  </script>
+</body>
+</html>

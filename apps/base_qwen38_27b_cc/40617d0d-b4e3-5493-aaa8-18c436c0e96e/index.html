@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CentraLab S1 — Home Science Centrifuge</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%230e1622' stroke='%2338e0ff' stroke-width='6'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%2338e0ff'/%3E%3Ccircle cx='50' cy='18' r='9' fill='%23ff5c8a'/%3E%3Ccircle cx='78' cy='66' r='9' fill='%23ffd166'/%3E%3Ccircle cx='22' cy='66' r='9' fill='%2306d6a0'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#070b12; --panel:rgba(10,17,28,.72); --line:rgba(120,190,255,.16);
+    --txt:#d7e6f5; --dim:#7f97ad; --acc:#38e0ff; --warn:#ffb454; --ok:#3ddc97;
+    --font-mono: ui-monospace,'SF Mono','Cascadia Mono',Menlo,Consolas,monospace;
+    --font-ui: 'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%; overflow:hidden; background:var(--bg); font-family:var(--font-ui); color:var(--txt)}
+  #app{position:fixed; inset:0}
+  canvas{display:block}
+
+  .panel{
+    position:absolute; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+    box-shadow:0 10px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+
+  /* ---------- brand ---------- */
+  #brand{top:18px; left:18px; padding:14px 18px; display:flex; gap:13px; align-items:center}
+  #brand .mark{width:42px; height:42px; flex:0 0 auto}
+  #brand h1{font-size:15px; letter-spacing:.14em; font-weight:600; color:#eaf6ff}
+  #brand h1 b{color:var(--acc); font-weight:700}
+  #brand p{font-size:10.5px; color:var(--dim); letter-spacing:.08em; margin-top:3px; text-transform:uppercase}
+  #brand .chip{margin-left:10px; font-size:9px; letter-spacing:.12em; color:var(--ok);
+    border:1px solid rgba(61,220,151,.4); padding:2px 7px; border-radius:20px; vertical-align:2px}
+
+  /* ---------- readouts ---------- */
+  #readouts{top:18px; right:18px; width:238px; padding:14px 16px 12px}
+  #readouts .row{display:flex; justify-content:space-between; align-items:baseline; padding:4px 0}
+  #readouts .k{font-size:9.5px; letter-spacing:.16em; color:var(--dim); text-transform:uppercase}
+  #readouts .v{font-family:var(--font-mono); font-size:13px; color:#eaf6ff}
+  #readouts .v small{color:var(--dim); font-size:10px}
+  #rpmBig{font-family:var(--font-mono); font-size:34px; font-weight:700; color:var(--acc);
+    text-shadow:0 0 18px rgba(56,224,255,.45); line-height:1; letter-spacing:.02em}
+  #rpmBig small{font-size:11px; color:var(--dim); font-weight:400; letter-spacing:.14em}
+  #rpmWrap{display:flex; align-items:baseline; gap:8px; padding:6px 0 8px}
+  #status{display:inline-block; font-size:10px; letter-spacing:.14em; font-weight:700;
+    padding:3px 9px; border-radius:20px; border:1px solid; transition:all .3s}
+  #status.idle{color:var(--dim); border-color:rgba(127,151,173,.4)}
+  #status.spinning{color:var(--acc); border-color:rgba(56,224,255,.5); text-shadow:0 0 8px rgba(56,224,255,.6)}
+  #status.separated{color:var(--ok); border-color:rgba(61,220,151,.55); text-shadow:0 0 8px rgba(61,220,151,.6)}
+  #status.decelerating{color:var(--warn); border-color:rgba(255,180,84,.5)}
+  .bar{height:5px; border-radius:3px; background:rgba(120,190,255,.12); overflow:hidden; margin:2px 0 6px}
+  .bar i{display:block; height:100%; width:0%; border-radius:3px; transition:width .12s linear}
+  #sepFill{background:linear-gradient(90deg,#3ddc97,#a5f3c9); box-shadow:0 0 8px rgba(61,220,151,.5)}
+  #gFill{background:linear-gradient(90deg,#38e0ff,#8be9ff); box-shadow:0 0 8px rgba(56,224,255,.5)}
+  #loadout{display:flex; gap:5px; margin-top:8px}
+  #loadout .sw{flex:1; height:26px; border-radius:6px; position:relative; overflow:hidden;
+    border:1px solid rgba(255,255,255,.12); background:#0a1220}
+  #loadout .sw i{position:absolute; left:0; right:0; bottom:0; height:100%; transition:height .15s linear}
+  #loadout .sw span{position:absolute; top:2px; left:0; right:0; text-align:center;
+    font-size:8px; letter-spacing:.1em; color:rgba(255,255,255,.85); text-shadow:0 1px 2px #000}
+
+  /* ---------- console ---------- */
+  #console{bottom:18px; left:50%; transform:translateX(-50%); width:min(660px, calc(100vw - 36px));
+    padding:14px 18px 16px}
+  #speedRow{display:flex; align-items:center; gap:14px}
+  #speedRow label{font-size:9.5px; letter-spacing:.16em; color:var(--dim); text-transform:uppercase; white-space:nowrap}
+  input[type=range]{-webkit-appearance:none; appearance:none; flex:1; height:26px; background:transparent; cursor:pointer}
+  input[type=range]::-webkit-slider-runnable-track{height:6px; border-radius:3px;
+    background:linear-gradient(90deg, rgba(56,224,255,.55) var(--p,20%), rgba(120,190,255,.14) var(--p,20%))}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none; width:18px; height:18px; margin-top:-6px;
+    border-radius:50%; background:#eaf6ff; border:2px solid var(--acc);
+    box-shadow:0 0 12px rgba(56,224,255,.7); transition:transform .1s}
+  input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+  input[type=range]::-moz-range-track{height:6px; border-radius:3px; background:rgba(120,190,255,.14)}
+  input[type=range]::-moz-range-progress{height:6px; border-radius:3px; background:rgba(56,224,255,.55)}
+  input[type=range]::-moz-range-thumb{width:16px; height:16px; border-radius:50%; background:#eaf6ff;
+    border:2px solid var(--acc); box-shadow:0 0 12px rgba(56,224,255,.7)}
+  #rpmLabel{font-family:var(--font-mono); font-size:15px; color:var(--acc); min-width:86px; text-align:right}
+  #rpmLabel small{color:var(--dim); font-size:9px; letter-spacing:.1em}
+  #btnRow{display:flex; gap:10px; margin-top:12px; align-items:center}
+  button{font-family:var(--font-ui); font-size:11.5px; font-weight:600; letter-spacing:.1em;
+    padding:9px 16px; border-radius:9px; border:1px solid var(--line); background:rgba(120,190,255,.07);
+    color:var(--txt); cursor:pointer; transition:all .15s; text-transform:uppercase}
+  button:hover{background:rgba(120,190,255,.15); border-color:rgba(120,190,255,.35)}
+  button:active{transform:translateY(1px)}
+  #btnStart{background:linear-gradient(135deg, rgba(56,224,255,.22), rgba(56,224,255,.08));
+    border-color:rgba(56,224,255,.5); color:#dffaff; box-shadow:0 0 16px rgba(56,224,255,.18)}
+  #btnStart:hover{box-shadow:0 0 22px rgba(56,224,255,.35)}
+  #btnStart.running{background:linear-gradient(135deg, rgba(255,180,84,.22), rgba(255,180,84,.08));
+    border-color:rgba(255,180,84,.55); color:#ffe9cf; box-shadow:0 0 16px rgba(255,180,84,.2)}
+  .toggles{margin-left:auto; display:flex; gap:14px}
+  .toggles label{display:flex; gap:6px; align-items:center; font-size:10px; letter-spacing:.1em;
+    color:var(--dim); text-transform:uppercase; cursor:pointer; user-select:none}
+  .toggles input{accent-color:var(--acc); width:13px; height:13px; cursor:pointer}
+  #hint{margin-top:10px; font-size:10px; color:var(--dim); letter-spacing:.05em; text-align:center}
+  #hint b{color:#a9c6e0; font-weight:600}
+
+  #vignette{position:fixed; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%, transparent 55%, rgba(2,5,10,.55) 100%)}
+
+  @media (max-width:760px){
+    #readouts{width:190px}
+    #rpmBig{font-size:26px}
+    #brand p{display:none}
+  }
+</style>
+  <script type="module" crossorigin src="./assets/index-dM8z8y9r.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+
+<header id="brand" class="panel">
+  <svg class="mark" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="40" fill="none" stroke="#38e0ff" stroke-width="5" opacity=".9"/>
+    <circle cx="50" cy="50" r="7" fill="#38e0ff"/>
+    <circle cx="50" cy="20" r="10" fill="#ff5c8a"/>
+    <circle cx="76" cy="65" r="10" fill="#ffd166"/>
+    <circle cx="24" cy="65" r="10" fill="#06d6a0"/>
+  </svg>
+  <div>
+    <h1>CENTRA<b>LAB</b> S1 <span class="chip">HOME SERIES</span></h1>
+    <p>Micro-separation · 8 slots · 5 000 rpm max</p>
+  </div>
+</header>
+
+<aside id="readouts" class="panel">
+  <div id="rpmWrap">
+    <span id="rpmBig">0</span>
+    <span><small>RPM</small></span>
+    <span id="status" class="idle">IDLE</span>
+  </div>
+  <div class="row"><span class="k">Relative centrifugal force</span><span class="v" id="gVal">0 <small>× g</small></span></div>
+  <div class="bar"><i id="gFill"></i></div>
+  <div class="row"><span class="k">Separation progress</span><span class="v" id="sepVal">0<small>%</small></span></div>
+  <div class="bar"><i id="sepFill"></i></div>
+  <div class="row"><span class="k">Run time</span><span class="v" id="timeVal">00:00</span></div>
+  <div class="row"><span class="k">Rotor temp</span><span class="v" id="tempVal">21.0 <small>°C</small></span></div>
+  <div id="loadout"></div>
+</aside>
+
+<section id="console" class="panel">
+  <div id="speedRow">
+    <label for="speed">Spin speed</label>
+    <input id="speed" type="range" min="500" max="5000" step="50" value="1800" />
+    <span id="rpmLabel">1800 <small>RPM</small></span>
+  </div>
+  <div id="btnRow">
+    <button id="btnStart">▶ Start</button>
+    <button id="btnReset">Reset samples</button>
+    <button id="btnLid">Open lid</button>
+    <div class="toggles">
+      <label><input type="checkbox" id="tglAuto" checked /> Auto orbit</label>
+      <label><input type="checkbox" id="tglSound" /> Motor hum</label>
+    </div>
+  </div>
+  <div id="hint"><b>Drag</b> to orbit · <b>Scroll</b> to zoom · <b>Space</b> start/stop · <b>R</b> reset</div>
+</section>
+
+</body>
+</html>

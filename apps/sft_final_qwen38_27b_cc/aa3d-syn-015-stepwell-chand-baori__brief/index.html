@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a2529" />
+    <title>Chand Baori — Stepwell Descent</title>
+    <script type="module" crossorigin src="./assets/index-B6LEHypy.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B5cG8Fgz.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hud">
+      <div class="brand">
+        <h1>CHAND BAORI</h1>
+        <p>Stepwell of Rajasthan · 9th century</p>
+        <span class="badge">3,500 symmetrical steps</span>
+      </div>
+
+      <div class="season-panel">
+        <div class="panel-label">Monsoon season</div>
+        <div class="season-buttons">
+          <button data-season="dry">Dry</button>
+          <button data-season="monsoon" class="active">Monsoon</button>
+          <button data-season="after">After</button>
+        </div>
+        <div class="water-row">
+          <span>Pool level</span>
+          <span id="water-value">3.4 m</span>
+        </div>
+        <div class="gauge"><div id="water-fill"></div></div>
+      </div>
+
+      <div class="depth-panel">
+        <div class="panel-label">Descent</div>
+        <div class="depth-readout"><span id="depth-value">0</span><small>m</small></div>
+        <div class="depth-track"><div id="depth-fill"></div><div id="depth-dot"></div></div>
+        <div class="depth-max">24 m · 12 tiers</div>
+      </div>
+
+      <div class="controls-hint">
+        <span><b>WASD</b> walk</span>
+        <span><b>Drag</b> look</span>
+        <span><b>Click</b> interact</span>
+        <span><b>Shift</b> hurry</span>
+      </div>
+
+      <div class="actions">
+        <button id="sluice-btn" class="action">Open sluice gate</button>
+        <button id="shutter-btn" class="action">Swing shutters</button>
+        <button id="sound-btn" class="action icon">Sound: on</button>
+      </div>
+
+      <div id="tooltip" class="tooltip"></div>
+      <div class="crosshair"></div>
+      <div class="vignette"></div>
+      <div id="water-overlay" class="water-overlay"></div>
+
+      <div id="intro" class="intro">
+        <div class="intro-card">
+          <div class="intro-kicker">Rajasthan · India</div>
+          <h2>Descend into the<br/>Chand Baori</h2>
+          <p>Walk 3,500 symmetrical steps into a monsoon-fed stepwell. Feel the desert light cool as you go deeper. Open the sluice gate, swing the balcony shutters, and watch the water and air move.</p>
+          <button id="enter-btn">Begin the descent</button>
+          <div class="intro-note">WASD to walk · Drag to look · Click objects to interact</div>
+        </div>
+      </div>
+
+      <div id="loading" class="loading">Carving the stepwell…</div>
+    </div>
+  </body>
+</html>

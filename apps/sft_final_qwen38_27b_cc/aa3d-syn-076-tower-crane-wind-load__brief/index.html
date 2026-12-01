@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>GALE CRANE — High-Rise Hoist</title>
+  <script type="module" crossorigin src="./assets/index-OjWwLN7H.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CyvsXbMa.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <div id="vignette"></div>
+  <div id="damageFlash"></div>
+
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">▲</span>
+      <div>
+        <h1>GALE CRANE</h1>
+        <p>HIGH-RISE HOIST · SITE 07</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat wind-stat">
+        <label>WIND</label>
+        <div class="wind-row"><span id="windVal">12</span><span class="unit">m/s</span></div>
+        <div class="bar"><div id="windBar" class="bar-fill"></div></div>
+        <div id="gustWarn" class="gust-warn">GUST FRONT</div>
+      </div>
+      <div class="stat">
+        <label>DELIVERY</label>
+        <div class="big" id="deliveryVal">1 / 3</div>
+        <div id="bayName" class="sub">BAY 06-A · FRONT</div>
+      </div>
+      <div class="stat">
+        <label>SWAY</label>
+        <div class="big" id="swayVal">0.0°</div>
+        <div class="bar sway-bar"><div id="swayBar" class="bar-fill warn"></div></div>
+      </div>
+      <div class="stat">
+        <label>DAMAGE</label>
+        <div class="big" id="damageVal">0%</div>
+        <div class="bar dmg-bar"><div id="damageBar" class="bar-fill danger"></div></div>
+      </div>
+      <div class="stat">
+        <label>TIME</label>
+        <div class="big mono" id="timeVal">0:00</div>
+      </div>
+    </div>
+  </header>
+
+  <div id="targetCard">
+    <span class="tc-label">DROP TARGET</span>
+    <strong id="targetName">BAY 06-A</strong>
+    <span id="targetDist">-- m</span>
+  </div>
+
+  <div id="callout" class="callout"></div>
+
+  <section id="controls">
+    <div class="ctl-group">
+      <div class="ctl-label"><span>JOYSTICK</span><em>HOIST / SWAY</em></div>
+      <div id="joy" class="joy">
+        <div class="joy-ring"></div>
+        <div class="joy-cross x"></div>
+        <div class="joy-cross y"></div>
+        <div id="joyKnob" class="joy-knob"></div>
+      </div>
+      <div class="ctl-hint">push <b>up</b> to hoist · <b>down</b> to lower</div>
+    </div>
+    <div class="ctl-group">
+      <div class="ctl-label"><span>LUFF</span><em>ANGLE</em></div>
+      <div class="slider-wrap">
+        <input id="luff" type="range" min="-35" max="35" value="0" step="1" />
+        <div class="slider-ticks"><span>-35°</span><span>0°</span><span>+35°</span></div>
+      </div>
+      <div class="ctl-hint">counter-swing the jib</div>
+    </div>
+    <div class="ctl-group">
+      <div class="ctl-label"><span>SLEW</span><em>ROTATE</em></div>
+      <div class="slider-wrap">
+        <input id="slew" type="range" min="-1" max="1" value="0" step="0.01" />
+        <div class="slider-ticks"><span>A</span><span>0</span><span>B</span></div>
+      </div>
+      <div class="ctl-hint">swing the whole crane</div>
+    </div>
+    <div class="ctl-group">
+      <div class="ctl-label"><span>BRAKE</span><em>LOAD DAMPING</em></div>
+      <button id="brake" class="brake-btn" type="button"><span class="led"></span>HOLD TO DAMPEN</button>
+      <div class="ctl-hint">counteracts wind on the load</div>
+    </div>
+    <div class="ctl-group">
+      <button id="dropBtn" class="drop-btn" type="button">DROP BEAM</button>
+      <div class="ctl-hint">space · only near target</div>
+    </div>
+  </section>
+
+  <div id="help">
+    <b>Goal:</b> hoist the steel beam onto the glowing bay. Keep sway under control — a slam damages the frame and costs time.
+    <span class="keys"><kbd>WASD</kbd>/<kbd>Arrows</kbd> slew &amp; luff · <kbd>Space</kbd> drop · <kbd>Shift</kbd> brake</span>
+  </div>
+
+  <div id="startScreen" class="overlay">
+    <div class="panel">
+      <div class="panel-kicker">SITE 07 · WIND LOAD TEST</div>
+      <h2>GALE CRANE</h2>
+      <p class="lede">A gust front is crossing the high-rise. Swing the luffing jib, hoist the steel beam, and land it on the bay before the pendulum slams into the frame.</p>
+      <div class="rules">
+        <div><b>01</b><span>Push the joystick <em>up</em> to hoist, <em>down</em> to lower.</span></div>
+        <div><b>02</b><span>Luff the jib to counter the wind's pendulum sway.</span></div>
+        <div><b>03</b><span>Hold the brake to damp the load. Drop when aligned.</span></div>
+      </div>
+      <button id="startBtn" class="primary" type="button">START SHIFT</button>
+      <div class="panel-foot">3 beams · 1 frame · survive the gusts</div>
+    </div>
+  </div>
+
+  <div id="endScreen" class="overlay hidden">
+    <div class="panel end-panel">
+      <div class="panel-kicker" id="endKicker">SHIFT COMPLETE</div>
+      <h2 id="endTitle">FRAME SECURED</h2>
+      <p class="lede" id="endText"></p>
+      <div class="end-stats">
+        <div><label>TIME</label><b id="endTime">0:00</b></div>
+        <div><label>DAMAGE</label><b id="endDamage">0%</b></div>
+        <div><label>MAX SWAY</label><b id="endSway">0°</b></div>
+        <div><label>BEAMS</label><b id="endBeams">3/3</b></div>
+      </div>
+      <button id="restartBtn" class="primary" type="button">RUN AGAIN</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

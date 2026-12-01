@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SEED-7 — Field Guide to a Kinetic Civilization</title>
+<style>
+  :root{
+    --bg:#06121b; --panel:#0a1c29; --panel2:#0d2436; --line:#1d4258; --line2:#2c5d7a;
+    --ink:#eaf6ff; --dim:#8fb3c9; --faint:#54788f;
+    --cyan:#3fe0ff; --amber:#ffb454; --mint:#4dffc3; --violet:#b48cff; --coral:#ff7a59;
+    --mono:ui-monospace,'Cascadia Code','JetBrains Mono','SF Mono',Menlo,Consolas,monospace;
+    --sans:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+  #app{display:grid;grid-template-columns:1fr 400px;height:100vh;width:100vw}
+  #stage{position:relative;overflow:hidden}
+  #stage canvas{display:block}
+
+  /* ---------- stage chrome ---------- */
+  .corner{position:absolute;width:26px;height:26px;border:2px solid rgba(63,224,255,.45);pointer-events:none;z-index:5}
+  .corner.tl{top:10px;left:10px;border-right:none;border-bottom:none}
+  .corner.tr{top:10px;right:10px;border-left:none;border-bottom:none}
+  .corner.bl{bottom:10px;left:10px;border-right:none;border-top:none}
+  .corner.br{bottom:10px;right:10px;border-left:none;border-top:none}
+  .scanline{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(63,224,255,.18),transparent);animation:scan 9s linear infinite;pointer-events:none;z-index:4}
+  @keyframes scan{0%{top:0}100%{top:100%}}
+  .hud{position:absolute;z-index:6;font-family:var(--mono);pointer-events:none}
+  #hudTop{top:20px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:flex-start}
+  #hudTitle h1{font-size:15px;letter-spacing:.22em;font-weight:700;color:var(--ink)}
+  #hudTitle h1 b{color:var(--cyan)}
+  #hudTitle p{font-size:10px;letter-spacing:.14em;color:var(--dim);margin-top:4px}
+  #hudLive{font-size:10px;letter-spacing:.18em;color:var(--mint);text-align:right}
+  #hudLive .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mint);margin-right:6px;box-shadow:0 0 8px var(--mint);animation:blink 1.6s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.25}}
+  #hudBottom{bottom:20px;left:34px;right:34px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+  #telemetry{display:flex;gap:10px;flex-wrap:wrap}
+  .tele{background:rgba(10,28,41,.72);border:1px solid var(--line);padding:7px 10px;min-width:86px;backdrop-filter:blur(3px)}
+  .tele .k{font-size:8.5px;letter-spacing:.18em;color:var(--faint)}
+  .tele .v{font-size:13px;color:var(--cyan);margin-top:2px;font-variant-numeric:tabular-nums}
+  #hint{font-size:9.5px;letter-spacing:.14em;color:var(--faint);text-align:right;line-height:1.7}
+
+  /* ---------- side panel ---------- */
+  #panel{border-left:1px solid var(--line);background:linear-gradient(180deg,var(--panel) 0%,#081722 100%);display:flex;flex-direction:column;overflow:hidden}
+  #panelHead{padding:18px 22px 14px;border-bottom:1px solid var(--line);position:relative}
+  #panelHead::after{content:"";position:absolute;left:0;bottom:-1px;width:120px;height:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+  .kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.3em;color:var(--amber)}
+  #panelHead h2{font-size:21px;font-weight:800;letter-spacing:.04em;margin-top:6px}
+  #panelHead h2 span{color:var(--cyan)}
+  #panelHead p{font-size:11.5px;color:var(--dim);margin-top:6px;line-height:1.55}
+
+  #chapters{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+  #chapters::-webkit-scrollbar{width:8px}
+  #chapters::-webkit-scrollbar-thumb{background:var(--line2);border-radius:4px}
+  .chap{position:relative;border:1px solid var(--line);background:rgba(13,36,54,.5);padding:13px 14px 13px 16px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s;overflow:hidden}
+  .chap::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--faint);transition:background .2s,box-shadow .2s}
+  .chap:hover{border-color:var(--line2);background:rgba(19,48,71,.65);transform:translateX(2px)}
+  .chap.active{border-color:var(--cc,#3fe0ff);background:rgba(19,48,71,.85)}
+  .chap.active::before{background:var(--cc,#3fe0ff);box-shadow:0 0 12px var(--cc,#3fe0ff)}
+  .chap .row{display:flex;align-items:baseline;gap:10px}
+  .chap .num{font-family:var(--mono);font-size:11px;color:var(--cc,#8fb3c9);letter-spacing:.1em}
+  .chap .name{font-size:14.5px;font-weight:700;letter-spacing:.02em}
+  .chap .sub{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--faint);margin-top:3px}
+  .chap .desc{font-size:11px;color:var(--dim);line-height:1.55;margin-top:7px;display:none}
+  .chap.active .desc{display:block}
+  .chap .diagram{margin-top:10px;display:none;border:1px dashed var(--line);background:rgba(6,18,27,.6);padding:8px}
+  .chap.active .diagram{display:block}
+  .chap .diagram svg{display:block;width:100%;height:auto}
+  .chap .diagram .cap{font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:var(--faint);margin-top:6px;text-align:center}
+  .chap .go{position:absolute;top:12px;right:12px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--cc,#3fe0ff);opacity:0;transition:opacity .2s}
+  .chap.active .go{opacity:1}
+
+  #panelFoot{border-top:1px solid var(--line);padding:14px 18px}
+  #timeline{position:relative;height:44px;margin-bottom:10px}
+  #tlTrack{position:absolute;left:0;right:0;top:20px;height:4px;background:var(--line);border-radius:2px;cursor:pointer}
+  #tlFill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--cyan),var(--mint));border-radius:2px;width:0%;box-shadow:0 0 8px rgba(63,224,255,.5)}
+  #tlKnob{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:#eaf6ff;border:2px solid var(--cyan);transform:translate(-50%,-50%);left:0%;box-shadow:0 0 10px var(--cyan)}
+  .tlTick{position:absolute;top:14px;width:2px;height:16px;background:var(--line2);transform:translateX(-50%)}
+  .tlTick span{position:absolute;top:19px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:8px;color:var(--faint);letter-spacing:.05em}
+  .tlTick.on{background:var(--cyan)}
+  .tlTick.on span{color:var(--cyan)}
+  #controls{display:flex;gap:8px}
+  .btn{flex:1;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;padding:9px 0;background:transparent;color:var(--ink);border:1px solid var(--line2);cursor:pointer;transition:all .15s;text-align:center}
+  .btn:hover{border-color:var(--cyan);color:var(--cyan);background:rgba(63,224,255,.07)}
+  .btn.primary{border-color:var(--cyan);color:var(--cyan);background:rgba(63,224,255,.1)}
+  .btn.primary:hover{background:rgba(63,224,255,.2)}
+  #speed{display:flex;align-items:center;gap:10px;margin-top:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--faint)}
+  #speed input{flex:1;appearance:none;height:3px;background:var(--line);outline:none;cursor:pointer}
+  #speed input::-webkit-slider-thumb{appearance:none;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+  #speed .val{color:var(--cyan);min-width:34px;text-align:right}
+
+  @media (max-width:900px){
+    #app{grid-template-columns:1fr;grid-template-rows:52vh 48vh}
+    #panel{border-left:none;border-top:1px solid var(--line)}
+  }
+</style>
+  <script type="module" crossorigin src="./assets/index-Chrwj5Cj.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div class="corner tl"></div><div class="corner tr"></div>
+    <div class="corner bl"></div><div class="corner br"></div>
+    <div class="scanline"></div>
+    <div class="hud" id="hudTop">
+      <div id="hudTitle">
+        <h1>SEED-7 <b>/</b> KINETIC CIVILIZATION OBSERVATORY</h1>
+        <p>LIVE FIELD GUIDE &middot; SPECIMEN GROWN FROM A SINGLE KINETIC SEED &middot; SCALE 1:40,000</p>
+      </div>
+      <div id="hudLive"><span class="dot"></span>TELEMETRY LIVE<br/><span id="clock" style="color:var(--dim)">T+00:00.0</span></div>
+    </div>
+    <div class="hud" id="hudBottom">
+      <div id="telemetry">
+        <div class="tele"><div class="k">AGE</div><div class="v" id="tAge">0.00 yr</div></div>
+        <div class="tele"><div class="k">NODES</div><div class="v" id="tNodes">0</div></div>
+        <div class="tele"><div class="k">LINKS</div><div class="v" id="tLinks">0</div></div>
+        <div class="tele"><div class="k">HUBS</div><div class="v" id="tHubs">0</div></div>
+        <div class="tele"><div class="k">STAGE</div><div class="v" id="tStage">00</div></div>
+      </div>
+      <div id="hint">DRAG&nbsp;&middot;ORBIT&nbsp;&nbsp;SCROLL&nbsp;&middot;ZOOM<br/>CLICK&nbsp;CHAPTER&nbsp;&middot;JUMP TO MOMENT</div>
+    </div>
+  </div>
+
+  <div id="panel">
+    <div id="panelHead">
+      <div class="kicker">FIELD GUIDE &middot; VOL. 07</div>
+      <h2>ANATOMY OF A <span>GROWN CITY</span></h2>
+      <p>One seed. No blueprint. Watch how a single kinetic node unfolds into a lattice civilization — corridors of light, pulsing hubs, and a skyline that assembles itself.</p>
+    </div>
+    <div id="chapters"></div>
+    <div id="panelFoot">
+      <div id="timeline">
+        <div id="tlTrack"><div id="tlFill"></div><div id="tlKnob"></div></div>
+      </div>
+      <div id="controls">
+        <div class="btn primary" id="btnPlay">&#10074;&#10074; PAUSE</div>
+        <div class="btn" id="btnReset">&#8635; RESEED</div>
+        <div class="btn" id="btnAuto">&#10227; AUTO-ORBIT</div>
+      </div>
+      <div id="speed">
+        <span>GROWTH RATE</span>
+        <input type="range" id="speedSlider" min="0.25" max="3" step="0.05" value="1" />
+        <span class="val" id="speedVal">1.00&times;</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

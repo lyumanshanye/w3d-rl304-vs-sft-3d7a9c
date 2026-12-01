@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%B4%3C/text%3E%3C/svg%3E" />
+<title>Fossil Frenzy — Dig &amp; Drift</title>
+<style>
+  :root {
+    --orange: #ff7a1a;
+    --orange-hi: #ffb25e;
+    --teal: #19d3c5;
+    --teal-dim: #0e8a80;
+    --sand: #e8c98f;
+    --ink: #241407;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #d9b070; }
+  body { font-family: "Arial Black", "Segoe UI", Arial, sans-serif; color: var(--ink); }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; }
+
+  .panel {
+    position: absolute;
+    background: rgba(36, 20, 7, 0.82);
+    border: 3px solid var(--orange);
+    border-radius: 10px;
+    box-shadow: 0 6px 0 rgba(0,0,0,0.35), inset 0 0 18px rgba(255,122,26,0.15);
+    color: #fff;
+  }
+
+  /* ---- HUD ---- */
+  #hud { position: absolute; inset: 0; pointer-events: none; display: none; }
+  #hud.on { display: block; }
+
+  #topbar {
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 12px; align-items: stretch;
+  }
+  .stat {
+    padding: 8px 16px; text-align: center; min-width: 118px;
+  }
+  .stat .lbl { font-size: 11px; letter-spacing: 2px; color: var(--orange-hi); }
+  .stat .val { font-size: 26px; line-height: 1.05; font-weight: 900; }
+  #timer .val { color: var(--teal); }
+  #timer.low .val { color: #ff4040; animation: pulse 0.5s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+  #speedo {
+    position: absolute; right: 18px; bottom: 18px; width: 150px; padding: 10px 12px; text-align: center;
+  }
+  #speedo .val { font-size: 34px; color: var(--teal); }
+  #speedo .lbl { font-size: 11px; letter-spacing: 2px; color: var(--orange-hi); }
+  #boostbar { height: 10px; margin-top: 6px; background: #3a2410; border-radius: 5px; overflow: hidden; border: 1px solid #000; }
+  #boostfill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--teal), #7dfff4); transition: width 0.1s linear; }
+
+  #fragbar {
+    position: absolute; left: 18px; bottom: 18px; width: 250px; padding: 10px 14px;
+  }
+  #fragbar .lbl { font-size: 12px; letter-spacing: 2px; color: var(--orange-hi); }
+  #fragtrack { position: relative; height: 34px; margin-top: 6px; background: #3a2410; border-radius: 6px; border: 2px solid #000; overflow: hidden; }
+  #fragfill { position: absolute; inset: 0; width: 0%; background: linear-gradient(90deg, #ff7a1a, #ffb25e); transition: width 0.25s ease; }
+  #fragtext { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: #fff; text-shadow: 0 2px 3px #000; }
+  #boneicons { display: flex; gap: 6px; margin-top: 8px; font-size: 18px; }
+  .bone { opacity: 0.25; filter: grayscale(1); transition: all 0.3s; }
+  .bone.got { opacity: 1; filter: none; transform: scale(1.15); }
+
+  /* ---- toasts ---- */
+  #toasts { position: absolute; top: 84px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 6px; align-items: center; pointer-events: none; }
+  .toast {
+    padding: 8px 22px; font-size: 20px; font-weight: 900; color: #fff;
+    background: rgba(25, 211, 197, 0.92); border: 3px solid #fff; border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    animation: toastin 0.25s ease-out, toastout 0.4s ease-in 1.6s forwards;
+  }
+  .toast.warn { background: rgba(255, 122, 26, 0.92); }
+  @keyframes toastin { from { transform: translateY(-18px) scale(0.7); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes toastout { to { transform: translateY(-14px) scale(0.85); opacity: 0; } }
+
+  /* ---- skeleton progress strip ---- */
+  #skelstrip {
+    position: absolute; top: 14px; left: 14px; padding: 8px 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  #skelstrip .lbl { font-size: 10px; letter-spacing: 2px; color: var(--orange-hi); writing-mode: vertical-rl; transform: rotate(180deg); }
+  #skelmini { display: flex; gap: 4px; }
+  #skelmini span { width: 16px; height: 16px; border-radius: 4px; background: #3a2410; border: 2px solid #000; }
+  #skelmini span.got { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
+
+  /* ---- overlays ---- */
+  .overlay {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at center, rgba(36,20,7,0.55) 0%, rgba(36,20,7,0.88) 100%);
+    z-index: 10;
+  }
+  .overlay.on { display: flex; }
+  .card {
+    max-width: 640px; width: calc(100% - 40px);
+    background: #f6e3bd;
+    border: 5px solid var(--orange);
+    border-radius: 18px;
+    box-shadow: 0 14px 0 rgba(0,0,0,0.45), 0 0 60px rgba(255,122,26,0.35);
+    padding: 30px 36px; text-align: center; color: var(--ink);
+  }
+  .card h1 {
+    font-size: 52px; line-height: 1; letter-spacing: 1px;
+    color: var(--orange);
+    text-shadow: 3px 3px 0 #fff, 6px 6px 0 rgba(25,211,197,0.55);
+    transform: rotate(-2deg);
+  }
+  .card h1 small { display: block; font-size: 20px; color: var(--teal-dim); letter-spacing: 6px; margin-top: 8px; text-shadow: none; }
+  .card p { margin: 16px 0; font-size: 15px; font-weight: 700; line-height: 1.5; }
+  .keys { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 18px 0; }
+  .key { text-align: center; font-size: 12px; font-weight: 900; }
+  .key .k {
+    display: inline-block; min-width: 34px; padding: 7px 9px; margin-bottom: 4px;
+    background: #241407; color: var(--teal); border-radius: 7px; border: 2px solid #000;
+    box-shadow: 0 3px 0 #000; font-size: 14px;
+  }
+  .btn {
+    pointer-events: auto; cursor: pointer;
+    font-family: inherit; font-size: 22px; font-weight: 900; letter-spacing: 1px;
+    color: #fff; background: linear-gradient(180deg, var(--orange-hi), var(--orange));
+    border: 4px solid #fff; border-radius: 999px; padding: 14px 44px;
+    box-shadow: 0 7px 0 #b34e00, 0 12px 18px rgba(0,0,0,0.4);
+    transition: transform 0.08s, box-shadow 0.08s;
+    margin-top: 10px;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(3px); box-shadow: 0 3px 0 #b34e00; }
+  .btn.teal { background: linear-gradient(180deg, #7dfff4, var(--teal)); box-shadow: 0 7px 0 #0a6e64, 0 12px 18px rgba(0,0,0,0.4); color: #06251f; }
+  #endstats { display: flex; justify-content: center; gap: 26px; margin: 14px 0 4px; }
+  #endstats div { font-size: 14px; font-weight: 900; }
+  #endstats b { display: block; font-size: 30px; color: var(--teal-dim); }
+  #endstats b.orange { color: var(--orange); }
+  #mutebtn {
+    position: absolute; top: 14px; right: 14px; z-index: 20;
+    pointer-events: auto; cursor: pointer;
+    width: 46px; height: 46px; font-size: 20px;
+    background: rgba(36,20,7,0.85); color: #fff; border: 3px solid var(--teal); border-radius: 10px;
+  }
+  .tag { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 11px; letter-spacing: 1px; background: var(--teal); color: #06251f; font-weight: 900; }
+</style>
+  <script type="module" crossorigin src="./assets/index-Dyxf6YS0.js"></script>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="hud">
+  <div id="topbar">
+    <div class="stat panel" id="timer"><div class="lbl">TIME</div><div class="val">90</div></div>
+    <div class="stat panel" id="score"><div class="lbl">SCORE</div><div class="val">0</div></div>
+    <div class="stat panel" id="combo"><div class="lbl">COMBO</div><div class="val">x1</div></div>
+  </div>
+  <div id="skelstrip" class="panel"><div class="lbl">SKELETON</div><div id="skelmini"></div></div>
+  <div id="speedo" class="panel"><div class="val">0</div><div class="lbl">KM/H</div><div id="boostbar"><div id="boostfill"></div></div></div>
+  <div id="fragbar" class="panel">
+    <div class="lbl">FRAGMENTS <span id="fragcount">0/12</span></div>
+    <div id="fragtrack"><div id="fragfill"></div><div id="fragtext">0%</div></div>
+    <div id="boneicons"></div>
+  </div>
+  <div id="toasts"></div>
+</div>
+
+<button id="mutebtn" title="Mute (M)">🔊</button>
+
+<div id="startov" class="overlay on">
+  <div class="card">
+    <h1>FOSSIL FRENZY<small>DIG &amp; DRIFT</small></h1>
+    <p>The dig site is open and the clock is <span class="tag">90 SECONDS</span>.
+       Blast your digger across the desert, <b>drift</b> through dust clouds to expose
+       buried fossils, and <b>smash</b> the rocks guarding the rest.
+       Collect all <b>12 fragments</b> to assemble the complete skeleton!</p>
+    <div class="keys">
+      <div class="key"><span class="k">W</span><span class="k">↑</span><br>THROTTLE</div>
+      <div class="key"><span class="k">A</span><span class="k">D</span><br>STEER</div>
+      <div class="key"><span class="k">S</span><span class="k">↓</span><br>BRAKE</div>
+      <div class="key"><span class="k">SHIFT</span><br>BOOST</div>
+      <div class="key"><span class="k">SPACE</span><br>HANDBRAKE DRIFT</div>
+    </div>
+    <button class="btn" id="startbtn">START ENGINE</button>
+  </div>
+</div>
+
+<div id="endov" class="overlay">
+  <div class="card">
+    <h1 id="endtitle">TIME'S UP</h1>
+    <p id="endmsg"></p>
+    <div id="endstats">
+      <div>FRAGMENTS<b id="endfrags">0/12</b></div>
+      <div>SCORE<b id="endscore" class="orange">0</b></div>
+      <div>TOP SPEED<b id="endspeed">0</b></div>
+    </div>
+    <button class="btn teal" id="againbtn">DIG AGAIN</button>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulsar — Cosmic Lighthouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <style>
+    :root {
+      --panel-bg: rgba(8, 12, 24, 0.62);
+      --panel-border: rgba(120, 170, 255, 0.22);
+      --accent: #6fd3ff;
+      --accent-dim: #3a7fb8;
+      --text: #cfe3ff;
+      --text-dim: #7d93b8;
+      --warn: #ffb35c;
+      --font-mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #02030a; }
+    body { font-family: var(--font-mono); color: var(--text); }
+    #app { position: fixed; inset: 0; }
+    #app canvas { display: block; }
+
+    .panel {
+      position: fixed;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), inset 0 0 24px rgba(80, 140, 255, 0.05);
+      user-select: none;
+      z-index: 10;
+    }
+
+    /* ---------- control panel ---------- */
+    #controls {
+      top: 16px; left: 16px;
+      width: 268px;
+      padding: 14px 16px 12px;
+    }
+    #controls h1 {
+      font-size: 13px;
+      letter-spacing: 3px;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+    #controls .sub {
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+    .ctl { margin-bottom: 12px; }
+    .ctl .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+    }
+    .ctl label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-dim); }
+    .ctl .val { font-size: 12px; color: var(--text); }
+    .ctl .val b { color: var(--accent); font-weight: 600; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--accent) var(--fill, 50%), rgba(120,170,255,0.18) var(--fill, 50%));
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: #eaf6ff;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 8px rgba(111, 211, 255, 0.8);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+      background: #eaf6ff;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 8px rgba(111, 211, 255, 0.8);
+      cursor: pointer;
+    }
+
+    .btnrow { display: flex; gap: 8px; margin-top: 4px; }
+    .btn {
+      flex: 1;
+      padding: 8px 6px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text);
+      background: rgba(90, 140, 220, 0.10);
+      border: 1px solid rgba(120, 170, 255, 0.30);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: rgba(111, 211, 255, 0.18); border-color: var(--accent); color: #fff; }
+    .btn.active {
+      background: rgba(111, 211, 255, 0.22);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(111, 211, 255, 0.35), inset 0 0 10px rgba(111, 211, 255, 0.15);
+    }
+    .btn.ride.active {
+      background: rgba(255, 179, 92, 0.20);
+      border-color: var(--warn);
+      box-shadow: 0 0 12px rgba(255, 179, 92, 0.4), inset 0 0 10px rgba(255, 179, 92, 0.15);
+    }
+
+    /* ---------- readout ---------- */
+    #readout {
+      top: 16px; right: 16px;
+      width: 208px;
+      padding: 12px 14px;
+      font-size: 11px;
+    }
+    #readout .rrow {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 1px dashed rgba(120, 170, 255, 0.12);
+    }
+    #readout .rrow:last-child { border-bottom: none; }
+    #readout .k { color: var(--text-dim); letter-spacing: 1px; font-size: 10px; }
+    #readout .v { color: var(--text); }
+    #readout .v.hot { color: var(--accent); }
+
+    /* ---------- lightcurve ---------- */
+    #curve-panel {
+      bottom: 16px; left: 16px;
+      width: 300px;
+      padding: 10px 12px 10px;
+    }
+    #curve-panel .ctitle {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    #curve-panel .ctitle span:last-child { color: var(--accent); }
+    #curve { width: 100%; height: 74px; display: block; }
+
+    /* ---------- hints ---------- */
+    #hints {
+      bottom: 16px; right: 16px;
+      padding: 10px 14px;
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.5px;
+      line-height: 1.8;
+      text-align: right;
+    }
+    #hints b { color: var(--text); font-weight: 600; }
+
+    /* ---------- flash overlay ---------- */
+    #flash {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0;
+      background: radial-gradient(ellipse at center,
+        rgba(200, 235, 255, 0.95) 0%,
+        rgba(140, 200, 255, 0.55) 30%,
+        rgba(90, 150, 255, 0.18) 60%,
+        rgba(0, 0, 0, 0) 80%);
+    }
+
+    /* ---------- title card ---------- */
+    #titlecard {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at center, rgba(4, 8, 20, 0.55) 0%, rgba(2, 3, 10, 0.88) 100%);
+      backdrop-filter: blur(2px);
+      transition: opacity 0.9s ease;
+      pointer-events: none;
+    }
+    #titlecard.hidden { opacity: 0; }
+    #titlecard h1 {
+      font-size: 42px;
+      font-weight: 200;
+      letter-spacing: 14px;
+      text-indent: 14px;
+      color: #eaf4ff;
+      text-shadow: 0 0 30px rgba(111, 211, 255, 0.8), 0 0 80px rgba(111, 211, 255, 0.4);
+      animation: pulse-glow 2.6s ease-in-out infinite;
+    }
+    #titlecard p {
+      margin-top: 14px;
+      font-size: 12px;
+      letter-spacing: 4px;
+      text-indent: 4px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+    @keyframes pulse-glow {
+      0%, 100% { text-shadow: 0 0 30px rgba(111, 211, 255, 0.8), 0 0 80px rgba(111, 211, 255, 0.4); }
+      50% { text-shadow: 0 0 44px rgba(160, 225, 255, 1), 0 0 120px rgba(111, 211, 255, 0.65); }
+    }
+
+    @media (max-width: 760px) {
+      #controls { width: 220px; }
+      #readout { display: none; }
+      #curve-panel { width: 220px; }
+      #hints { display: none; }
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-IGj_mEpD.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="flash"></div>
+
+  <div id="titlecard">
+    <h1>PULSAR</h1>
+    <p>cosmic lighthouse &middot; PSR J0537&ndash;691</p>
+  </div>
+
+  <div class="panel" id="controls">
+    <h1>Pulsar Controls</h1>
+    <div class="sub">neutron star &middot; lighthouse model</div>
+
+    <div class="ctl">
+      <div class="row">
+        <label for="spin">Spin rate</label>
+        <div class="val"><b id="spin-val">1.00</b> Hz</div>
+      </div>
+      <input type="range" id="spin" min="0.05" max="4" step="0.01" value="1" />
+    </div>
+
+    <div class="ctl">
+      <div class="row">
+        <label for="tilt">Beam tilt</label>
+        <div class="val"><b id="tilt-val">30</b>&deg;</div>
+      </div>
+      <input type="range" id="tilt" min="0" max="90" step="1" value="30" />
+    </div>
+
+    <div class="ctl">
+      <div class="row">
+        <label for="beam">Beam strength</label>
+        <div class="val"><b id="beam-val">1.0</b>&times;</div>
+      </div>
+      <input type="range" id="beam" min="0" max="2" step="0.05" value="1" />
+    </div>
+
+    <div class="btnrow">
+      <button class="btn active" id="btn-free">Free orbit</button>
+      <button class="btn ride" id="btn-ride">Ride beam</button>
+    </div>
+  </div>
+
+  <div class="panel" id="readout">
+    <div class="rrow"><span class="k">PERIOD</span><span class="v" id="r-period">1.000 s</span></div>
+    <div class="rrow"><span class="k">PHASE</span><span class="v" id="r-phase">0.00</span></div>
+    <div class="rrow"><span class="k">FLUX</span><span class="v hot" id="r-flux">0%</span></div>
+    <div class="rrow"><span class="k">TILT</span><span class="v" id="r-tilt">30&deg;</span></div>
+    <div class="rrow"><span class="k">MODE</span><span class="v" id="r-mode">FREE ORBIT</span></div>
+  </div>
+
+  <div class="panel" id="curve-panel">
+    <div class="ctitle"><span>Pulsar light curve</span><span>detected flux vs phase</span></div>
+    <canvas id="curve" width="300" height="74"></canvas>
+  </div>
+
+  <div class="panel" id="hints">
+    <b>drag</b> orbit &nbsp;&middot;&nbsp; <b>scroll</b> zoom<br/>
+    <b>R</b> ride beam &nbsp;&middot;&nbsp; <b>Space</b> pause &nbsp;&middot;&nbsp; <b>T</b> tilt &nbsp;&middot;&nbsp; <b>1&ndash;4</b> spin presets
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inside the mitochondrion — Cytoscope</title>
+<style>
+  :root{
+    --mint:#7df0c8; --mint-dim:rgba(125,240,200,.45); --ink:#04070a;
+    --panel:rgba(7,13,16,.82); --line:rgba(125,240,200,.18); --text:#d9efe8; --sub:#7fa39a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:var(--text)}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  .hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+  .hud *{pointer-events:auto}
+  /* ---------- top bar ---------- */
+  #topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;
+    align-items:flex-start;padding:18px 22px;pointer-events:none}
+  #brand{pointer-events:none}
+  #brand .kicker{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--mint);opacity:.9}
+  #brand h1{font-size:22px;font-weight:600;letter-spacing:.02em;margin-top:4px;color:#eafff7}
+  #brand h1 em{font-style:normal;color:var(--mint)}
+  #stationChip{display:flex;align-items:center;gap:10px;background:var(--panel);
+    border:1px solid var(--line);border-radius:10px;padding:9px 14px;backdrop-filter:blur(8px)}
+  #stationChip .idx{font-size:10px;color:var(--sub);letter-spacing:.18em}
+  #stationChip .name{font-size:13px;font-weight:600;color:var(--mint);letter-spacing:.04em;min-width:150px}
+  #locBtn{background:transparent;border:1px solid var(--mint-dim);color:var(--text);
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:7px;
+    cursor:pointer;transition:all .15s}
+  #locBtn:hover{background:rgba(125,240,200,.12);border-color:var(--mint);color:var(--mint)}
+  #locBtn:active{transform:scale(.96)}
+  /* ---------- progress rail ---------- */
+  #rail{position:absolute;left:22px;top:50%;transform:translateY(-50%);display:flex;
+    flex-direction:column;gap:14px}
+  .railDot{width:9px;height:9px;border-radius:50%;border:1px solid var(--mint-dim);
+    background:transparent;cursor:pointer;transition:all .2s;padding:0}
+  .railDot:hover{border-color:var(--mint)}
+  .railDot.on{background:var(--mint);box-shadow:0 0 10px var(--mint-dim);border-color:var(--mint)}
+  /* ---------- bottom dock ---------- */
+  #dock{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;
+    align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:10px 16px;backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,.5)}
+  .seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg button{background:transparent;border:0;color:var(--sub);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;padding:8px 13px;cursor:pointer;transition:all .15s}
+  .seg button.on{background:rgba(125,240,200,.14);color:var(--mint)}
+  .seg button:active{transform:scale(.95)}
+  .iconBtn{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:transparent;
+    color:var(--mint);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:all .15s}
+  .iconBtn:hover{background:rgba(125,240,200,.12);border-color:var(--mint)}
+  .iconBtn:active{transform:scale(.92)}
+  .sliderWrap{display:flex;align-items:center;gap:9px}
+  .sliderWrap label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sub)}
+  input[type=range]{-webkit-appearance:none;width:110px;height:3px;border-radius:2px;
+    background:linear-gradient(90deg,var(--mint) var(--fill,40%),rgba(125,240,200,.18) var(--fill,40%));
+    outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;
+    background:var(--mint);box-shadow:0 0 8px var(--mint-dim);cursor:pointer;transition:transform .1s}
+  input[type=range]::-webkit-slider-thumb:active{transform:scale(1.25)}
+  .toggle{display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none}
+  .toggle input{display:none}
+  .toggle .pill{width:34px;height:18px;border-radius:9px;background:rgba(125,240,200,.15);
+    border:1px solid var(--line);position:relative;transition:all .18s}
+  .toggle .pill::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;
+    background:var(--sub);transition:all .18s}
+  .toggle input:checked + .pill{background:rgba(125,240,200,.3);border-color:var(--mint)}
+  .toggle input:checked + .pill::after{left:18px;background:var(--mint);box-shadow:0 0 8px var(--mint)}
+  .toggle .lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sub)}
+  .toggle input:checked ~ .lbl{color:var(--mint)}
+  /* ---------- field guide modal ---------- */
+  #guide{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+    background:rgba(2,5,7,.6);backdrop-filter:blur(4px)}
+  #guide.open{display:flex}
+  #guideCard{width:min(680px,92vw);max-height:82vh;overflow:auto;background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;padding:26px 28px;backdrop-filter:blur(14px)}
+  #guideCard h2{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);
+    display:flex;justify-content:space-between;align-items:center}
+  #guideClose{background:none;border:0;color:var(--sub);font-size:20px;cursor:pointer}
+  #guideClose:hover{color:var(--mint)}
+  #guideCard h3{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sub);margin:18px 0 8px}
+  .gRow{display:flex;gap:12px;padding:9px 10px;border-radius:9px;cursor:pointer;transition:background .15s;align-items:baseline}
+  .gRow:hover{background:rgba(125,240,200,.08)}
+  .gRow .n{font-size:10px;color:var(--mint);letter-spacing:.1em;min-width:26px}
+  .gRow .t{font-size:13px;font-weight:600;color:var(--text);min-width:190px}
+  .gRow .d{font-size:11.5px;color:var(--sub);line-height:1.45}
+  .keyRow{display:flex;align-items:center;gap:10px;padding:6px 10px;font-size:12px;color:var(--text)}
+  .swatch{width:12px;height:12px;border-radius:3px;flex:none;box-shadow:0 0 6px rgba(0,0,0,.4)}
+  .keyRow .kd{color:var(--sub);font-size:11px}
+  #guideCard .hints{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:11px;color:var(--sub);line-height:1.8}
+  #guideCard .hints b{color:var(--mint);font-weight:600}
+  /* ---------- toast + caption ---------- */
+  #toast{position:absolute;top:76px;left:50%;transform:translate(-50%,-8px);background:var(--panel);
+    border:1px solid var(--mint-dim);color:var(--mint);font-size:12px;letter-spacing:.1em;
+    padding:8px 18px;border-radius:9px;opacity:0;transition:all .25s;pointer-events:none}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #caption{position:absolute;right:22px;bottom:86px;max-width:300px;text-align:right;
+    font-size:11.5px;line-height:1.55;color:var(--sub);pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(4,7,10,.75) 30%);padding:10px 14px;
+    border-right:2px solid var(--mint-dim);transition:opacity .4s}
+  #caption b{color:var(--text);font-size:12.5px;display:block;margin-bottom:3px}
+  #vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 55%,rgba(2,4,6,.55) 100%)}
+  #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:var(--ink);z-index:50;transition:opacity .6s}
+  #loading .ring{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);
+    border-top-color:var(--mint);animation:spin 1s linear infinite}
+  #loading p{position:absolute;margin-top:120px;font-size:10px;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--sub)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .flash{animation:flash .35s ease}
+  @keyframes flash{0%{box-shadow:0 0 0 0 rgba(125,240,200,.6)}100%{box-shadow:0 0 0 14px rgba(125,240,200,0)}}
+</style>
+  <script type="module" crossorigin src="./assets/index-CPvEf8iS.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud">
+  <div id="vignette"></div>
+  <div id="topbar">
+    <div id="brand">
+      <div class="kicker">Cytoscope · Guided Descent</div>
+      <h1>Inside the <em>mitochondrion</em></h1>
+    </div>
+    <div id="stationChip">
+      <span class="idx" id="stIdx">01 / 05</span>
+      <span class="name" id="stName">Cell exterior</span>
+      <button id="locBtn">Location</button>
+    </div>
+  </div>
+  <div id="rail"></div>
+  <div id="caption"><b id="capTitle"></b><span id="capBody"></span></div>
+  <div id="dock">
+    <div class="seg" id="modeSeg">
+      <button data-mode="guided" class="on">Guided</button>
+      <button data-mode="explore">Explore</button>
+    </div>
+    <button class="iconBtn" id="playBtn" title="Play / Pause (Space)">❚❚</button>
+    <button class="iconBtn" id="resetBtn" title="Reset view (R)">⟲</button>
+    <div class="sliderWrap">
+      <label for="pace">Pace</label>
+      <input type="range" id="pace" min="25" max="250" value="100" />
+      <span id="paceVal" style="font-size:10px;color:var(--mint);min-width:34px">1.0×</span>
+    </div>
+    <label class="toggle" title="Oxygen supply — drives the electron transport chain">
+      <input type="checkbox" id="o2" checked />
+      <span class="pill"></span><span class="lbl">O₂</span>
+    </label>
+    <button class="iconBtn" id="guideBtn" title="Field Guide">✦</button>
+  </div>
+  <div id="toast"></div>
+  <div id="guide">
+    <div id="guideCard">
+      <h2>Field Guide <button id="guideClose" title="Close">✕</button></h2>
+      <h3>Stations</h3>
+      <div id="guideStations"></div>
+      <h3>Molecular keys</h3>
+      <div id="guideKeys"></div>
+      <div class="hints">
+        <b>Space</b> play / pause &nbsp;·&nbsp; <b>← →</b> step stations &nbsp;·&nbsp; <b>R</b> reset view<br/>
+        <b>Drag</b> orbit (Explore) &nbsp;·&nbsp; <b>Scroll</b> dolly &nbsp;·&nbsp; <b>G</b> field guide
+      </div>
+    </div>
+  </div>
+  <div id="loading"><div class="ring"></div><p>Assembling cell</p></div>
+</div>
+</body>
+</html>

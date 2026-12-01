@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#07000f" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%2300f0ff'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23ff2bd6'/%3E%3C/svg%3E" />
+    <title>NEON RUSH — Rhythm Race</title>
+    <script type="module" crossorigin src="./assets/index-kVaAb4IV.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ceF1kq3Y.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="hud">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-kicker">CHUTE // 01</span>
+          <h1>NEON<span>RUSH</span></h1>
+        </div>
+        <div class="stats">
+          <div class="stat"><label>SCORE</label><strong id="score">000000</strong></div>
+          <div class="stat"><label>SPEED</label><strong id="speed">000</strong><small>KM/H</small></div>
+          <div class="stat"><label>LAP</label><strong id="lap">1</strong></div>
+        </div>
+      </header>
+      <div class="beat-panel">
+        <span class="beat-label">BEAT SYNC</span>
+        <div id="beat-bars" class="beat-bars"></div>
+        <span id="combo" class="combo">CHAIN ×1</span>
+      </div>
+      <aside class="leaderboard">
+        <span class="panel-label">RUNNERS</span>
+        <ol id="ranking"></ol>
+      </aside>
+      <div class="position-tag"><span id="position">1</span><small>ST</small></div>
+      <div class="toast" id="toast"></div>
+      <footer class="controls">
+        <div class="control-group"><kbd>A</kbd><kbd>D</kbd><span>STEER</span></div>
+        <div class="control-group"><kbd>SPACE</kbd><span>PULSE ON BEAT</span></div>
+        <button id="sound-btn" class="sound-btn" aria-label="Toggle sound">SOUND ON</button>
+      </footer>
+      <div class="touch-controls" id="touch-controls">
+        <button id="touch-left" aria-label="Steer left">◀</button>
+        <button id="touch-pulse" aria-label="Pulse">PULSE</button>
+        <button id="touch-right" aria-label="Steer right">▶</button>
+      </div>
+    </div>
+    <div id="start-screen" class="start-screen">
+      <div class="start-card">
+        <span class="eyebrow">128 BPM // ENDLESS CHUTE</span>
+        <h2>RIDE THE<br /><em>GLOW.</em></h2>
+        <p>Outrun the pack. Thread the splits. Hit the pulse on every beat.</p>
+        <button id="start-btn" class="start-btn">DROP IN <span>▶</span></button>
+        <div class="start-hint">A / D or ← → to steer · SPACE to pulse</div>
+      </div>
+    </div>
+    <div id="flash" class="flash"></div>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#1b1712" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b1712'/%3E%3Cpath d='M8 22h16M10 18h12M12 14h8M14 10h4' stroke='%23e8b06a' stroke-width='2'/%3E%3C/svg%3E" />
+    <title>Chand Baori — Descent into the Monsoon</title>
+    <meta name="description" content="An interactive 3D descent through Chand Baori, Rajasthan's ancient stepwell." />
+    <script type="module" crossorigin src="./assets/index-DzHZqmAj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-COu1G6cw.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D Chand Baori stepwell"></canvas>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+
+      <header class="masthead">
+        <p class="eyebrow">Rajasthan, India · 9th century</p>
+        <h1>Chand Baori</h1>
+        <p class="subtitle">A descent through 3,500 steps into the monsoon.</p>
+      </header>
+
+      <aside class="depth-meter" aria-label="Descent depth">
+        <div class="depth-label">Depth</div>
+        <div class="depth-track">
+          <div class="depth-fill" id="depth-fill"></div>
+          <div class="depth-marker" id="depth-marker"></div>
+        </div>
+        <div class="depth-value"><span id="depth-number">0</span><small>m</small></div>
+        <div class="tier-value" id="tier-value">Upper terrace</div>
+      </aside>
+
+      <section class="season-panel" aria-label="Season control">
+        <div class="panel-heading">
+          <span>Monsoon cycle</span>
+          <span id="season-label">Dry season</span>
+        </div>
+        <input id="season" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="Season water level" />
+        <div class="season-ends"><span>Dry</span><span>Monsoon</span></div>
+        <div class="water-readout">Pool level <span id="water-level">—</span></div>
+      </section>
+
+      <section class="controls" aria-label="Stepwell controls">
+        <button id="gate-button" class="control-button" type="button">
+          <span class="control-icon">◫</span>
+          <span><strong>Sluice gate</strong><small id="gate-status">Closed</small></span>
+        </button>
+        <button id="shutter-button" class="control-button" type="button">
+          <span class="control-icon">▤</span>
+          <span><strong>Balcony shutters</strong><small id="shutter-status">Closed</small></span>
+        </button>
+        <button id="sound-button" class="sound-button" type="button" aria-label="Toggle sound" aria-pressed="false">
+          <span id="sound-icon">♪</span><span id="sound-label">Sound off</span>
+        </button>
+      </section>
+
+      <div class="hint" id="hint">
+        <span class="scroll-symbol">↓</span>
+        <span>Scroll or use W / S to descend · Click the gate and shutters</span>
+      </div>
+
+      <div class="intro" id="intro">
+        <div class="intro-card">
+          <p class="intro-kicker">An interactive field study</p>
+          <h2>Chand Baori</h2>
+          <p class="intro-text">Walk the symmetrical steps of Rajasthan's great stepwell. Descend from the harsh desert sun into the cool, monsoon-fed pool below. Open the old sluice gate. Swing the balcony shutters. Feel the water and air move.</p>
+          <button id="enter-button" class="enter-button" type="button">Begin the descent</button>
+          <p class="intro-note">Headphones recommended · Scroll, W/S, or touch to descend</p>
+        </div>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading-mark">◈</div>
+        <p>Carving the stepwell…</p>
+      </div>
+
+      <div class="fallback" id="fallback" hidden>
+        <p>This experience needs WebGL. Please try a browser with hardware acceleration enabled.</p>
+      </div>
+    </div>
+  </body>
+</html>

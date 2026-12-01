@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#1a120c" />
+    <title>DIG RUSH — Fossil Freerun</title>
+    <script type="module" crossorigin src="./assets/index-BaEWKDIR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BjFNPKC6.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <div id="vignette"></div>
+      <div id="speedlines"></div>
+      <div id="flash"></div>
+
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="hud-block fossils">
+            <span class="label">FOSSIL FRAGMENTS</span>
+            <strong id="fossil-count">0</strong><span class="dim">/ 14</span>
+          </div>
+          <div class="hud-block timer-wrap">
+            <span class="label">DIG CLOCK</span>
+            <strong id="timer">75.0</strong>
+          </div>
+          <div class="hud-block speed">
+            <span class="label">GROUND SPEED</span>
+            <strong id="speed">0</strong><span class="dim">KM/H</span>
+          </div>
+        </div>
+
+        <div id="skeleton-panel" class="hud-block">
+          <span class="label">SKELETON ASSEMBLY</span>
+          <div id="skeleton-diagram" class="skeleton-diagram">
+            <svg viewBox="0 0 220 120" aria-hidden="true">
+              <g class="bone-slot" data-part="skull"><circle cx="40" cy="30" r="12"/><path d="M52 30 L80 34"/></g>
+              <g class="bone-slot" data-part="spine1"><path d="M80 34 L110 40"/><circle cx="110" cy="40" r="5"/></g>
+              <g class="bone-slot" data-part="spine2"><path d="M110 40 L140 46"/><circle cx="140" cy="46" r="5"/></g>
+              <g class="bone-slot" data-part="spine3"><path d="M140 46 L168 54"/><circle cx="168" cy="54" r="5"/></g>
+              <g class="bone-slot" data-part="rib1"><path d="M96 38 Q80 60 96 78"/><path d="M104 39 Q88 60 104 76"/></g>
+              <g class="bone-slot" data-part="rib2"><path d="M116 42 Q100 64 116 82"/><path d="M124 43 Q108 64 124 80"/></g>
+              <g class="bone-slot" data-part="rib3"><path d="M136 46 Q120 68 136 86"/><path d="M144 47 Q128 68 144 84"/></g>
+              <g class="bone-slot" data-part="tail1"><path d="M168 54 L196 66"/><circle cx="196" cy="66" r="4"/></g>
+              <g class="bone-slot" data-part="tail2"><path d="M196 66 L214 80"/><circle cx="214" cy="80" r="3"/></g>
+              <g class="bone-slot" data-part="leg1"><path d="M100 78 L88 104"/><circle cx="88" cy="104" r="5"/></g>
+              <g class="bone-slot" data-part="leg2"><path d="M120 80 L112 106"/><circle cx="112" cy="106" r="5"/></g>
+              <g class="bone-slot" data-part="arm1"><path d="M88 36 L74 52"/><circle cx="74" cy="52" r="4"/></g>
+              <g class="bone-slot" data-part="arm2"><path d="M108 40 L98 58"/><circle cx="98" cy="58" r="4"/></g>
+              <g class="bone-slot" data-part="claw"><path d="M88 104 L78 112"/><path d="M112 106 L104 114"/></g>
+            </svg>
+          </div>
+          <div id="assembly-bar"><div id="assembly-fill"></div></div>
+          <span id="assembly-status" class="dim">SCATTERED FRAGMENTS</span>
+        </div>
+
+        <div id="minimap-wrap" class="hud-block">
+          <span class="label">DIG SITE MAP</span>
+          <canvas id="minimap" width="180" height="180"></canvas>
+        </div>
+
+        <div id="drift-indicator" class="hidden">DRIFT!</div>
+        <div id="boost-indicator" class="hidden">BOOST!</div>
+        <div id="pickup-popup" class="hidden"></div>
+        <div id="controls-hint">
+          <span><b>WASD</b> DRIVE</span><span><b>SPACE</b> HANDBRAKE</span><span><b>R</b> RESET</span>
+        </div>
+      </div>
+
+      <div id="menu" class="overlay">
+        <div class="menu-card">
+          <div class="eyebrow">HIGH-SPEED PALEONTOLOGY</div>
+          <h1>DIG<span>RUSH</span></h1>
+          <p class="tagline">Drift the dig site. Smash the rocks.<br/>Assemble the skeleton before the clock runs out.</p>
+          <div class="controls-grid">
+            <div><b>W / ↑</b><span>THROTTLE</span></div>
+            <div><b>S / ↓</b><span>BRAKE / REVERSE</span></div>
+            <div><b>A / D</b><span>STEER</span></div>
+            <div><b>SPACE</b><span>HANDBRAKE DRIFT</span></div>
+            <div><b>R</b><span>RESET VEHICLE</span></div>
+            <div><b>M</b><span>MUTE AUDIO</span></div>
+          </div>
+          <button id="start-btn" class="cta">START THE DIG <span>→</span></button>
+          <p class="goal">COLLECT <b>14</b> FRAGMENTS · <b>75</b> SECONDS · FIND THE BURIED BONES</p>
+        </div>
+        <div class="menu-side">
+          <div class="badge">SITE 07</div>
+          <div class="badge">T-REX</div>
+          <div class="badge">DESERT</div>
+        </div>
+      </div>
+
+      <div id="countdown" class="overlay hidden">
+        <div id="countdown-num">3</div>
+        <div id="countdown-label">GET THE ENGINE HOT</div>
+      </div>
+
+      <div id="result" class="overlay hidden">
+        <div class="result-card">
+          <div id="result-eyebrow" class="eyebrow"></div>
+          <h2 id="result-title"></h2>
+          <p id="result-text"></p>
+          <div class="result-stats">
+            <div><strong id="stat-fossils">0</strong><span>FOSSILS</span></div>
+            <div><strong id="stat-time">0</strong><span>SECONDS</span></div>
+            <div><strong id="stat-rocks">0</strong><span>ROCKS SMASHED</span></div>
+            <div><strong id="stat-top">0</strong><span>TOP KM/H</span></div>
+          </div>
+          <button id="restart-btn" class="cta">DIG AGAIN <span>↻</span></button>
+        </div>
+      </div>
+
+      <div id="mute-btn" class="mute-btn" title="Toggle audio (M)">🔊</div>
+
+      <div id="touch-controls" class="hidden">
+        <div class="touch-left">
+          <button data-input="left">◀</button>
+          <button data-input="right">▶</button>
+        </div>
+        <div class="touch-right">
+          <button data-input="handbrake">DRIFT</button>
+          <button data-input="brake">▼</button>
+          <button data-input="accel">▲</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

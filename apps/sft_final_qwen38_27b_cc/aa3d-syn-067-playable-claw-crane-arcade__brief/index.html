@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090418" />
+    <meta name="description" content="A neon Japanese UFO plush catcher arcade game." />
+    <title>NEON PLUSH PATROL — UFO Claw</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23090418'/%3E%3Cpath d='M10 38c0-12 10-20 22-20s22 8 22 20' fill='none' stroke='%23ff3d9a' stroke-width='4'/%3E%3Ccircle cx='32' cy='26' r='6' fill='%2343f4ff'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-DP-LUUSc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DyyC8n0D.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D neon UFO plush catcher"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="scanlines" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Neon Plush Patrol home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M5 30c0-10 7-17 19-17s19 7 19 17" />
+              <circle cx="24" cy="19" r="5" />
+              <path d="M15 32h18M18 37h12" />
+            </svg>
+          </span>
+          <span>NEON PLUSH<br /><b>PATROL</b></span>
+        </a>
+        <div class="top-status">
+          <span class="live-dot"></span>
+          <span>ARCADE 07</span>
+          <span class="separator">/</span>
+          <span>TOKYO NIGHTS</span>
+        </div>
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true">
+          <span class="sound-icon">♪</span>
+          <span class="sound-label">SOUND ON</span>
+        </button>
+      </header>
+
+      <aside class="side-rail" aria-hidden="true">
+        <span>星</span><i></i><span>抓</span><i></i><span>星</span>
+      </aside>
+
+      <section class="score-panel" aria-label="Game score">
+        <div class="score-row">
+          <span class="score-label">CREDITS</span>
+          <span class="score-value" id="credits">03</span>
+        </div>
+        <div class="score-row">
+          <span class="score-label">PRIZES</span>
+          <span class="score-value prize-value" id="prizes">00</span>
+        </div>
+        <div class="combo" id="combo" aria-live="polite">
+          <span>COMBO</span>
+          <b id="comboValue">x1</b>
+        </div>
+      </section>
+
+      <section class="prize-panel" aria-label="Prize collection">
+        <div class="panel-heading">
+          <span>PRIZE LOCKER</span>
+          <span id="prizeCount">0 / 12</span>
+        </div>
+        <div class="prize-slots" id="prizeSlots"></div>
+      </section>
+
+      <section class="game-status" id="gameStatus" aria-live="polite">
+        <span class="status-kicker">NOW SERVING</span>
+        <span class="status-main" id="statusText">READY TO GRAB</span>
+      </section>
+
+      <div class="crosshair" id="crosshair" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <section class="controls" aria-label="Game controls">
+        <div class="control-copy">
+          <span class="control-kicker">HOW TO PLAY</span>
+          <p><b>Slide</b> the claw over a plush.<br /><b>Drop</b> when it's centered.</p>
+        </div>
+        <div class="control-keys">
+          <div class="key-group">
+            <span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span>
+            <small>or drag</small>
+          </div>
+          <span class="control-divider"></span>
+          <button class="drop-key" id="dropButton" type="button">
+            <span class="drop-ring"></span>
+            <span>DROP</span>
+            <small>SPACE</small>
+          </button>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div class="intro" id="intro">
+        <div class="intro-card">
+          <div class="intro-eyebrow"><span></span> TOKYO ARCADE PRESENTS <span></span></div>
+          <h1>NEON<br /><em>PLUSH</em> PATROL</h1>
+          <p class="intro-jp">星のぬいぐるみ捕獲機</p>
+          <p class="intro-copy">Slide the UFO claw. Catch the cutest capsule.<br />Three prongs. One perfect drop.</p>
+          <button class="start-button" id="startButton" type="button">
+            <span>INSERT COIN</span>
+            <i>▶</i>
+          </button>
+          <p class="intro-hint">WASD / ARROWS TO MOVE · SPACE TO DROP</p>
+        </div>
+      </div>
+
+      <div class="game-over" id="gameOver" aria-hidden="true">
+        <div class="game-over-card">
+          <span class="game-over-kicker">GAME OVER</span>
+          <h2>THAT'S A WRAP!</h2>
+          <p>You collected <b id="finalPrizes">0</b> plush prizes.</p>
+          <button id="restartButton" type="button">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

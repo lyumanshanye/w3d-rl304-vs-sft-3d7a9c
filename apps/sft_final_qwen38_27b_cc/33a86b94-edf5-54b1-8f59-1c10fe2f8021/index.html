@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KILN LINE — Subterranean People-Mover</title>
+  <meta name="description" content="A guided descent through a hollowed mountain: branching tunnels, platform caverns, and capsule trains." />
+  <script type="module" crossorigin src="./assets/index-CfKHQPOd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DRqdJ8Px.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">K</span>
+      <div class="brand-text">
+        <strong>KILN LINE</strong>
+        <span>SUBTERRANEAN PEOPLE-MOVER · MOUNT HOLLOW</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="status-chip" id="statusChip"><i></i><span id="statusText">SURFACE · ELEV. 1240 M</span></div>
+      <button class="sound-btn" id="soundBtn" aria-pressed="false">SOUND: OFF</button>
+    </div>
+  </header>
+
+  <aside class="stop-card" id="stopCard">
+    <div class="stop-index" id="stopIndex">01</div>
+    <div class="stop-body">
+      <div class="stop-line" id="stopLine">LINE K · ACCESS</div>
+      <h1 id="stopName">PORTAL 01</h1>
+      <p id="stopDesc">A station cut into the base of Mount Hollow. Above: wind, cold, and the long shadow of the mountain.</p>
+      <div class="stop-meta" id="stopMeta">ELEV. 1,240 M · SURFACE</div>
+    </div>
+  </aside>
+
+  <div class="depth-gauge" id="depthGauge">
+    <span class="depth-label">DEPTH</span>
+    <div class="depth-track"><div class="depth-fill" id="depthFill"></div><div class="depth-ticks"></div></div>
+    <span class="depth-value" id="depthValue">000 M</span>
+  </div>
+
+  <div class="transit" id="transit">
+    <span class="transit-label">IN TRANSIT</span>
+    <div class="transit-bar"><div class="transit-fill" id="transitFill"></div></div>
+    <span class="transit-route" id="transitRoute">01 → 02</span>
+  </div>
+
+  <nav class="line-rail" id="lineRail" aria-label="Journey stops">
+    <button class="rail-prev" id="prevBtn" aria-label="Previous stop">&larr;</button>
+    <div class="rail-line" id="railLine"></div>
+    <button class="rail-next" id="nextBtn" aria-label="Next stop">&rarr;</button>
+  </nav>
+
+  <div class="hint" id="hint">SCROLL · &larr; &rarr; KEYS · TAP A STOP</div>
+
+  <div class="intro" id="intro">
+    <div class="intro-inner">
+      <div class="intro-kicker">MOUNT HOLLOW TRANSIT AUTHORITY · LINE K</div>
+      <h2>KILN<br/>LINE</h2>
+      <p>Descend into a mountain hollowed out for a people-mover network. Three lines, eleven stops, one very small train.</p>
+      <button class="begin-btn" id="beginBtn">BEGIN DESCENT &darr;</button>
+      <div class="intro-foot">GUIDED JOURNEY · 6 STOPS · NO ORBIT</div>
+    </div>
+  </div>
+
+  <div class="vignette"></div>
+</body>
+</html>

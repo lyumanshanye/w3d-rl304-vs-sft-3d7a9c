@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windward Archery — 30m Range</title>
+  <meta name="description" content="Tune your draw weight, aim angle, and arrow stiffness. Release into the wind and hit the bullseye." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c4502f'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23fff6e6' font-family='Georgia'%3EW%3C/text%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-CoK6FOtW.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BdlOLJe6.css">
+</head>
+<body>
+  <canvas id="scene"></canvas>
+  <div id="hud">
+    <header class="brand">
+      <div class="brand-mark">W</div>
+      <div>
+        <h1>Windward Archery</h1>
+        <p>Range 04 · 30 meters · Open field</p>
+      </div>
+    </header>
+
+    <div class="wind-widget" id="wind-widget">
+      <div class="wind-head">
+        <span class="wind-label">Wind</span>
+        <span class="wind-speed"><span id="wind-speed">4.2</span> m/s</span>
+      </div>
+      <div class="wind-dir">
+        <span class="wind-arrow" id="wind-arrow">→</span>
+        <span id="wind-dir-text">Left to right</span>
+      </div>
+      <div class="wind-bar"><div class="wind-fill" id="wind-fill"></div></div>
+      <div class="wind-gust">Gust <span id="wind-gust">6.1</span> m/s</div>
+    </div>
+
+    <aside class="control-panel">
+      <div class="panel-title">
+        <h2>Tune your shot</h2>
+        <span class="panel-sub">Find your form</span>
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label for="draw-weight">Draw weight</label>
+          <output id="draw-weight-value">35 lb</output>
+        </div>
+        <input type="range" id="draw-weight" min="20" max="50" step="1" value="35" />
+        <div class="control-scale"><span>20</span><span>50 lb</span></div>
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label for="aim-angle">Aim angle</label>
+          <output id="aim-angle-value">4.0°</output>
+        </div>
+        <input type="range" id="aim-angle" min="-2" max="12" step="0.5" value="4" />
+        <div class="control-scale"><span>-2°</span><span>12°</span></div>
+      </div>
+
+      <div class="control">
+        <div class="control-head">
+          <label for="stiffness">Arrow stiffness</label>
+          <output id="stiffness-value">700</output>
+        </div>
+        <input type="range" id="stiffness" min="350" max="1100" step="10" value="700" />
+        <div class="control-scale"><span>350 · soft</span><span>1100 · stiff</span></div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat"><span>Speed</span><strong id="stat-speed">49.3</strong><small>m/s</small></div>
+        <div class="stat"><span>Drift</span><strong id="stat-drift">0.18</strong><small>m</small></div>
+        <div class="stat"><span>Impact</span><strong id="stat-impact">+0.12</strong><small>m</small></div>
+      </div>
+
+      <div class="button-row">
+        <button id="release-btn" class="btn-release">Release arrow</button>
+        <button id="reset-btn" class="btn-reset" title="Reset range">Reset</button>
+      </div>
+      <p class="tip" id="tip">Higher draw weight adds speed. Stiffer arrows resist flex and wind drift.</p>
+    </aside>
+
+    <aside class="score-panel">
+      <div class="score-head">
+        <h2>Scorecard</h2>
+        <span class="shot-count" id="shot-count">0 shots</span>
+      </div>
+      <div class="score-main">
+        <span class="score-label">Last shot</span>
+        <strong id="last-score">—</strong>
+        <span id="last-ring">Awaiting release</span>
+      </div>
+      <div class="score-best">Best <strong id="best-score">—</strong></div>
+      <ul class="score-list" id="score-list"></ul>
+    </aside>
+
+    <div id="result-toast" class="result-toast" role="status" aria-live="polite">
+      <div class="result-score" id="result-score">10</div>
+      <div class="result-name" id="result-name">Bullseye!</div>
+      <div class="result-detail" id="result-detail">Dead center</div>
+    </div>
+
+    <div class="hint">Move mouse to look around · Tune, then release</div>
+  </div>
+</body>
+</html>

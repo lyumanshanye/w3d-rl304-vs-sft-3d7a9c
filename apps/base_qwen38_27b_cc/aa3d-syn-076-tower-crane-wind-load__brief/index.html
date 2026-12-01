@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%3E%3Ctext y=%2713%27 font-size=%2713%27%3E🏗️%3C/text%3E%3C/svg%3E" />
+<title>High-Rise Hoist — Tower Crane Operator</title>
+  <script type="module" crossorigin src="./assets/index-BhQlhPcV.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DwJzOobZ.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+
+  <!-- Top-left: wind -->
+  <div class="panel" id="windPanel">
+    <div class="panel-title">WIND</div>
+    <div class="wind-row">
+      <div id="windArrow" class="wind-arrow">➤</div>
+      <div>
+        <div id="windSpeed" class="big">0.0 <span class="unit">m/s</span></div>
+        <div id="windGust" class="small">gust 0.0 m/s</div>
+      </div>
+    </div>
+    <div id="windState" class="small dim">calm</div>
+  </div>
+
+  <!-- Top-center: mission -->
+  <div class="panel" id="missionPanel">
+    <div class="panel-title">MISSION</div>
+    <div id="missionText" class="big">BEAM 1 / 8</div>
+    <div id="targetInfo" class="small dim">floor 2 · bay A</div>
+    <div id="distInfo" class="small">dist 0.0 m</div>
+  </div>
+
+  <!-- Top-right: score + sway -->
+  <div class="panel" id="scorePanel">
+    <div class="panel-title">OPERATOR</div>
+    <div id="scoreText" class="big">0</div>
+    <div class="sway-wrap">
+      <div class="small dim">SWAY</div>
+      <div class="sway-bar"><div id="swayFill" class="sway-fill"></div></div>
+      <div id="swayText" class="small">0°</div>
+    </div>
+    <div id="hoistInfo" class="small dim">hoist 0.0 m</div>
+  </div>
+
+  <!-- Bottom-left: joystick -->
+  <div id="joyWrap" class="joy-wrap">
+    <div id="joyBase" class="joy-base">
+      <div id="joyKnob" class="joy-knob"></div>
+    </div>
+    <div class="joy-label">SLEW / LUFF&nbsp;&nbsp;(A D / W S)</div>
+  </div>
+
+  <!-- Bottom-right: hoist buttons -->
+  <div id="btnCol" class="btn-col">
+    <button id="btnUp" class="ctl-btn">▲ HOIST</button>
+    <button id="btnDown" class="ctl-btn">▼ LOWER</button>
+    <div class="small dim">Q / E</div>
+  </div>
+
+  <!-- Center message -->
+  <div id="msg" class="msg hidden"></div>
+
+  <!-- Help -->
+  <div class="panel help" id="helpPanel">
+    <div class="panel-title">CONTROLS</div>
+    <div class="small">A/D or ◄ ► — slew crane</div>
+    <div class="small">W/S or ▲ ▼ — luff jib</div>
+    <div class="small">Q / E — hoist up / down</div>
+    <div class="small">Drag joystick — slew + luff</div>
+    <div class="small">R — reset &nbsp;·&nbsp; M — mute</div>
+  </div>
+
+  <div id="vignette"></div>
+</div>
+</body>
+</html>

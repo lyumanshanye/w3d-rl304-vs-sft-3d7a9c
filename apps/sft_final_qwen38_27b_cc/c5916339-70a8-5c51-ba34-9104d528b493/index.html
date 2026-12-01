@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0908" />
+    <title>Riftwar — Tabletop Skirmish</title>
+    <script type="module" crossorigin src="./assets/index-CHsH-A9g.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CTDS_2n1.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Three-dimensional tabletop skirmish across a volcanic rift"></canvas>
+      <div class="vignette"></div>
+      <div class="grain"></div>
+
+      <header class="masthead">
+        <div class="eyebrow"><span class="sigil">◆</span> TABLETOP SKIRMISH <span class="sep">//</span> SECTOR 07</div>
+        <h1>RIFT<span>WAR</span></h1>
+        <p class="tagline">Two warbands. One broken plain.</p>
+      </header>
+
+      <div class="live-status">
+        <span class="live-dot"></span>
+        <span id="battle-state">BATTLE LIVE</span>
+        <span class="clock" id="battle-clock">00:00</span>
+      </div>
+
+      <section class="faction faction-cinder" aria-label="Cinder Pact status">
+        <div class="faction-head">
+          <span class="faction-mark">▲</span>
+          <div>
+            <h2>Cinder Pact</h2>
+            <p>Ember-born vanguard</p>
+          </div>
+          <span class="count" id="cinder-count">14</span>
+        </div>
+        <div class="meter"><div class="meter-fill" id="cinder-morale"></div></div>
+        <div class="faction-foot"><span>MORALE</span><span id="cinder-morale-label">100%</span></div>
+      </section>
+
+      <section class="faction faction-basalt" aria-label="Basalt Horde status">
+        <div class="faction-head">
+          <span class="faction-mark">▼</span>
+          <div>
+            <h2>Basalt Horde</h2>
+            <p>Stone-forged reavers</p>
+          </div>
+          <span class="count" id="basalt-count">14</span>
+        </div>
+        <div class="meter"><div class="meter-fill" id="basalt-morale"></div></div>
+        <div class="faction-foot"><span>MORALE</span><span id="basalt-morale-label">100%</span></div>
+      </section>
+
+      <div class="event-feed" id="event-feed" aria-live="polite">
+        <span class="event-prefix">&gt;</span>
+        <span id="event-text">The rift stirs. Both warbands advance.</span>
+      </div>
+
+      <section class="rift-meter" aria-label="Rift surge intensity">
+        <div class="rift-label"><span>RIFT SURGE</span><span id="surge-label">SIMMERING</span></div>
+        <div class="rift-bar"><div class="rift-fill" id="surge-fill"></div><div class="rift-ticks"></div></div>
+      </section>
+
+      <div class="controls-hint">
+        <span class="mouse-icon"></span>
+        DRAG TO ORBIT <span class="sep">//</span> SCROLL TO ZOOM
+      </div>
+
+      <div class="actions">
+        <button id="charge-btn" class="btn btn-primary"><span class="btn-icon">⚡</span> CHARGE</button>
+        <button id="reset-btn" class="btn btn-ghost">REKINDLE</button>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="loading-inner">
+          <div class="loading-sigil">◆</div>
+          <div class="loading-title">KINDLING THE RIFT</div>
+          <div class="loading-bar"><span></span></div>
+        </div>
+      </div>
+
+      <div class="victory" id="victory" aria-live="assertive">
+        <div class="victory-kicker">THE PLAIN FALLS SILENT</div>
+        <div class="victory-title" id="victory-title">CINDER PACT PREVAILS</div>
+        <div class="victory-sub">Rekindling the warband in a moment…</div>
+      </div>
+    </div>
+  </body>
+</html>

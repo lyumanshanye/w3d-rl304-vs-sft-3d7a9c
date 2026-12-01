@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Festival of Flags — Kinetic Street</title>
+  <style>
+    :root{
+      --ink:#170a26;
+      --paper:#fff4e6;
+      --pink:#ff2e88;
+      --orange:#ff7a1a;
+      --yellow:#ffd400;
+      --cyan:#00c8ff;
+      --lime:#8aff2e;
+      --violet:#7a3cff;
+    }
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    html,body{ width:100%; height:100%; overflow:hidden; background:var(--ink); }
+    body{ font-family:'Segoe UI', system-ui, -apple-system, Arial, sans-serif; color:var(--paper); }
+    #app{ position:fixed; inset:0; }
+    #app canvas{ display:block; width:100%; height:100%; }
+
+    /* ---------- HUD ---------- */
+    #hud{ position:fixed; inset:0; pointer-events:none; z-index:5; }
+    #hud > *{ pointer-events:auto; }
+
+    #title{
+      position:absolute; top:22px; left:26px; user-select:none;
+      text-shadow:0 3px 0 rgba(0,0,0,.35);
+    }
+    #title h1{
+      font-family:'Arial Black','Segoe UI',system-ui,sans-serif;
+      font-size:clamp(22px, 3.2vw, 40px); line-height:.95; letter-spacing:.5px;
+      color:var(--yellow);
+      transform:rotate(-2deg);
+    }
+    #title h1 span{ color:var(--pink); }
+    #title p{
+      margin-top:6px; font-size:12px; font-weight:700; letter-spacing:.22em;
+      text-transform:uppercase; color:#ffd9f0; opacity:.9;
+    }
+
+    /* ---------- Control panel ---------- */
+    #panel{
+      position:absolute; left:26px; bottom:26px; width:330px;
+      background:rgba(23,10,38,.82);
+      border:2px solid rgba(255,212,0,.85);
+      border-radius:16px;
+      backdrop-filter:blur(8px);
+      padding:16px 18px 14px;
+      box-shadow:0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
+    }
+    #panel h2{
+      font-family:'Arial Black','Segoe UI',system-ui,sans-serif;
+      font-size:13px; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--yellow); margin-bottom:12px;
+      display:flex; align-items:center; gap:8px;
+    }
+    #panel h2::before{
+      content:""; width:10px; height:10px; background:var(--pink);
+      border-radius:2px; transform:rotate(45deg);
+      box-shadow:14px 0 0 var(--cyan), 28px 0 0 var(--lime);
+      margin-right:30px;
+    }
+    .ctl{ margin-bottom:13px; }
+    .ctl label{
+      display:flex; justify-content:space-between; align-items:baseline;
+      font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      margin-bottom:6px; color:#ffe9c9;
+    }
+    .ctl label output{
+      font-family:'Arial Black','Segoe UI',system-ui,sans-serif;
+      font-size:13px; color:var(--cyan);
+    }
+    input[type="range"]{
+      -webkit-appearance:none; appearance:none; width:100%; height:10px;
+      border-radius:6px; outline:none; cursor:pointer;
+      background:linear-gradient(90deg, var(--pink), var(--orange), var(--yellow), var(--lime), var(--cyan));
+      border:1px solid rgba(0,0,0,.4);
+    }
+    input[type="range"]::-webkit-slider-thumb{
+      -webkit-appearance:none; appearance:none;
+      width:22px; height:22px; border-radius:50%;
+      background:var(--paper); border:3px solid var(--ink);
+      box-shadow:0 2px 6px rgba(0,0,0,.5); cursor:grab;
+    }
+    input[type="range"]::-moz-range-thumb{
+      width:18px; height:18px; border-radius:50%;
+      background:var(--paper); border:3px solid var(--ink);
+      box-shadow:0 2px 6px rgba(0,0,0,.5); cursor:grab;
+    }
+    .row{ display:flex; gap:10px; align-items:center; }
+    .row .ctl{ flex:1; margin-bottom:0; }
+
+    button{
+      font-family:'Arial Black','Segoe UI',system-ui,sans-serif;
+      font-size:12px; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--ink); background:var(--yellow);
+      border:none; border-radius:10px; padding:11px 16px; cursor:pointer;
+      box-shadow:0 4px 0 #b98f00; transition:transform .08s, box-shadow .08s, background .2s;
+      white-space:nowrap;
+    }
+    button:hover{ background:#ffe14d; }
+    button:active{ transform:translateY(3px); box-shadow:0 1px 0 #b98f00; }
+    #playBtn{ width:100%; margin-bottom:12px; background:var(--pink); color:#fff; box-shadow:0 4px 0 #8f1147; }
+    #playBtn:hover{ background:#ff54a0; }
+    #playBtn.playing{ background:var(--lime); color:var(--ink); box-shadow:0 4px 0 #3f8f00; }
+    #playBtn.playing:hover{ background:#a4ff5e; }
+
+    #mood{
+      margin-top:13px; padding-top:11px; border-top:1px dashed rgba(255,212,0,.4);
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    #moodLabel{
+      font-family:'Arial Black','Segoe UI',system-ui,sans-serif; font-size:15px;
+      letter-spacing:.1em; text-transform:uppercase;
+    }
+    #moodBar{ flex:1; height:8px; border-radius:5px; overflow:hidden;
+      background:rgba(255,255,255,.12); }
+    #moodFill{ height:100%; width:20%; border-radius:5px;
+      background:linear-gradient(90deg, var(--cyan), var(--lime), var(--yellow), var(--orange), var(--pink));
+      transition:width .25s ease; }
+
+    #hint{
+      position:absolute; right:26px; bottom:26px;
+      font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      color:#ffd9f0; opacity:.75; text-align:right; line-height:1.8;
+      background:rgba(23,10,38,.55); padding:10px 14px; border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    #hint b{ color:var(--yellow); }
+
+    /* ---------- Loader ---------- */
+    #loader{
+      position:fixed; inset:0; z-index:20; display:flex; flex-direction:column;
+      align-items:center; justify-content:center; gap:18px;
+      background:radial-gradient(1200px 700px at 50% 30%, #341355, #170a26 70%);
+      transition:opacity .6s ease; 
+    }
+    #loader.hidden{ opacity:0; pointer-events:none; }
+    #loader .flags{ display:flex; gap:10px; }
+    #loader .flags i{
+      width:26px; height:38px; border-radius:3px; display:block;
+      animation:wave 1s ease-in-out infinite;
+    }
+    #loader .flags i:nth-child(1){ background:var(--pink);   animation-delay:0s; }
+    #loader .flags i:nth-child(2){ background:var(--yellow); animation-delay:.12s; }
+    #loader .flags i:nth-child(3){ background:var(--cyan);   animation-delay:.24s; }
+    #loader .flags i:nth-child(4){ background:var(--lime);   animation-delay:.36s; }
+    #loader .flags i:nth-child(5){ background:var(--orange); animation-delay:.48s; }
+    @keyframes wave{
+      0%,100%{ transform:skewX(0deg) scaleY(1); }
+      50%{ transform:skewX(-14deg) scaleY(.88); }
+    }
+    #loader p{
+      font-family:'Arial Black','Segoe UI',system-ui,sans-serif; letter-spacing:.3em;
+      text-transform:uppercase; font-size:13px; color:var(--yellow);
+    }
+    #err{
+      position:fixed; inset:0; z-index:30; display:none;
+      align-items:center; justify-content:center; background:#170a26;
+      color:#ff8fb8; font-weight:700; font-size:15px; text-align:center; padding:30px;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-y7LfAE-k.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud">
+    <div id="title">
+      <h1>Festival<br/>of <span>Flags</span></h1>
+      <p>Kinetic Street &middot; Wind &amp; Sound</p>
+    </div>
+
+    <div id="panel">
+      <h2>Atmosphere</h2>
+      <button id="playBtn" aria-label="Play music">Play the Music</button>
+      <div class="ctl">
+        <label for="wind">Wind Strength <output id="windOut">35%</output></label>
+        <input id="wind" type="range" min="0" max="100" value="35" step="1" />
+      </div>
+      <div class="ctl">
+        <label for="music">Music Intensity <output id="musicOut">55%</output></label>
+        <input id="music" type="range" min="0" max="100" value="55" step="1" />
+      </div>
+      <div class="row">
+        <div class="ctl">
+          <label for="speed">BPM <output id="speedOut">112</output></label>
+          <input id="speed" type="range" min="70" max="160" value="112" step="1" />
+        </div>
+        <button id="presetCalm">Calm</button>
+        <button id="presetWild">Wild</button>
+      </div>
+      <div id="mood">
+        <span id="moodLabel">Gentle Breeze</span>
+        <div id="moodBar"><div id="moodFill"></div></div>
+      </div>
+    </div>
+
+    <div id="hint">
+      <b>Drag</b> to orbit &middot; <b>Scroll</b> to zoom<br/>
+      <b>Space</b> play/pause &middot; <b>W</b> wind &middot; <b>M</b> music
+    </div>
+  </div>
+
+  <div id="loader">
+    <div class="flags"><i></i><i></i><i></i><i></i><i></i></div>
+    <p>Raising the banners</p>
+  </div>
+  <div id="err"></div>
+
+</body>
+</html>

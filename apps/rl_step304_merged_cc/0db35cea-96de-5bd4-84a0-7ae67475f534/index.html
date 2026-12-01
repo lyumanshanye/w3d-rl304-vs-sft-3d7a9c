@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a1218" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%230a1218'/%3E%3Cpath d='M13 2 4 14h6l-1 8 9-12h-6z' fill='%236ff5ff'/%3E%3C/svg%3E" />
+    <title>Night Shift — Substation 07</title>
+    <meta name="description" content="An interactive blue-hour story about energizing a city through a living electrical substation." />
+    <script type="module" crossorigin src="./assets/index-CfNxCKtn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BKbMnv4k.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D electrical substation at blue hour"></canvas>
+      <div class="vignette"></div>
+      <div class="scanlines"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-title">SUBSTATION <b>07</b></div>
+            <div class="brand-sub">BLUE HOUR OPERATIONS · SECTOR 4</div>
+          </div>
+        </div>
+        <div class="top-status">
+          <div class="status-item"><span class="dot cyan"></span> GRID SYNCED</div>
+          <div class="status-item"><span id="clock">21:47</span> UTC</div>
+          <button id="sound-toggle" class="icon-btn" aria-label="Toggle transformer hum" title="Toggle transformer hum">
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="none" stroke="currentColor" stroke-width="1.5"/><path id="sound-waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <aside class="story-panel">
+        <div class="chapter"><span id="chapter-num">01</span><span class="chapter-line"></span><span>FIELD LOG</span></div>
+        <h1 id="story-title">THE NIGHT<br/>SHIFT</h1>
+        <p id="story-text">The city is dark. The grid is waiting. Energize the bay in sequence and watch the night come alive.</p>
+        <div class="story-meta">
+          <span>OPERATOR <b>YOU</b></span>
+          <span>SEQ <b id="seq-count">0/3</b></span>
+        </div>
+      </aside>
+
+      <aside class="telemetry">
+        <div class="panel-label">LIVE TELEMETRY</div>
+        <div class="readout">
+          <div class="readout-head"><span>BUSBAR VOLTAGE</span><span id="voltage">0.0 kV</span></div>
+          <div class="bar"><i id="voltage-bar"></i></div>
+        </div>
+        <div class="readout">
+          <div class="readout-head"><span>TRANSFORMER LOAD</span><span id="load">0%</span></div>
+          <div class="bar amber"><i id="load-bar"></i></div>
+        </div>
+        <div class="readout">
+          <div class="readout-head"><span>CITY ILLUMINATION</span><span id="illumination">0%</span></div>
+          <div class="bar"><i id="illumination-bar"></i></div>
+        </div>
+        <div class="freq"><span>FREQ</span><b id="frequency">0.00</b><span>Hz</span></div>
+      </aside>
+
+      <div class="hint">DRAG TO ORBIT <span>·</span> SELECT BREAKERS TO ENERGIZE</div>
+
+      <section class="control-deck" aria-label="Breaker sequence controls">
+        <div class="deck-head">
+          <div>
+            <div class="panel-label">BREAKER SEQUENCE</div>
+            <div class="deck-title">ENERGIZE THE BAY</div>
+          </div>
+          <div class="sequence-meter">
+            <span>SEQUENCE</span>
+            <div class="meter-track"><i id="meter-fill"></i></div>
+            <b id="meter-text">0 / 3</b>
+          </div>
+        </div>
+        <div class="breakers">
+          <button class="breaker" data-index="0" aria-pressed="false">
+            <span class="breaker-index">01</span>
+            <span class="breaker-info"><strong>MAIN INFEED</strong><small>GRID → BUSBAR</small></span>
+            <span class="toggle"><span class="toggle-track"><span class="toggle-thumb"></span></span></span>
+            <span class="state">OFF</span>
+          </button>
+          <button class="breaker" data-index="1" aria-pressed="false">
+            <span class="breaker-index">02</span>
+            <span class="breaker-info"><strong>TRANSFORMER BAY</strong><small>BUSBAR → STEP-UP</small></span>
+            <span class="toggle"><span class="toggle-track"><span class="toggle-thumb"></span></span></span>
+            <span class="state">OFF</span>
+          </button>
+          <button class="breaker" data-index="2" aria-pressed="false">
+            <span class="breaker-index">03</span>
+            <span class="breaker-info"><strong>CITY FEED</strong><small>STEP-UP → CITY</small></span>
+            <span class="toggle"><span class="toggle-track"><span class="toggle-thumb"></span></span></span>
+            <span class="state">OFF</span>
+          </button>
+        </div>
+        <div class="deck-foot">
+          <span id="flow-status">SYSTEM IDLE · AWAITING INFEED</span>
+          <span class="deck-code">NS-07 / REV. 04</span>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status"></div>
+    </div>
+  </body>
+</html>

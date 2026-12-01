@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050b0a" />
+    <title>Inside the mitochondrion — Cytoscope</title>
+    <script type="module" crossorigin src="./assets/index-Dfhf88jJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dnk4TBoQ.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D journey through a mitochondrion"></canvas>
+
+      <header class="masthead">
+        <div class="brand">
+          <span class="eyebrow">Cytoscope · Live section</span>
+          <h1>Inside the<br /><em>mitochondrion</em></h1>
+        </div>
+        <button id="station-button" class="station-chip" type="button" aria-label="Open field guide for current station">
+          <span class="station-index" id="station-index">01 / 05</span>
+          <span class="station-copy">
+            <strong id="station-name">Cell exterior</strong>
+            <small id="station-location">Plasma membrane · extracellular space</small>
+          </span>
+          <span class="station-arrow" aria-hidden="true">↗</span>
+        </button>
+      </header>
+
+      <div class="oxygen-panel">
+        <span class="oxygen-label">Oxygen supply</span>
+        <button id="oxygen-toggle" class="toggle oxygen-toggle" type="button" aria-pressed="true">
+          <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          <span class="toggle-text">On</span>
+        </button>
+      </div>
+
+      <div class="explore-hint" id="explore-hint" hidden>
+        Drag to orbit · Scroll to zoom · R to reset
+      </div>
+
+      <footer class="dock">
+        <div class="dock-group mode-group">
+          <button id="guided-toggle" class="segment active" type="button" aria-pressed="true">Guided</button>
+          <button id="explore-toggle" class="segment" type="button" aria-pressed="false">Explore</button>
+        </div>
+        <div class="dock-divider"></div>
+        <button id="play-toggle" class="icon-button" type="button" aria-label="Pause tour" aria-pressed="true">
+          <span id="play-icon" aria-hidden="true">❚❚</span>
+        </button>
+        <div class="dock-group pace-group">
+          <label for="pace-slider">Pace</label>
+          <input id="pace-slider" type="range" min="0.4" max="2.2" step="0.05" value="1" />
+          <output id="pace-value" for="pace-slider">1.0×</output>
+        </div>
+        <div class="dock-divider"></div>
+        <button id="guide-button" class="guide-button" type="button">
+          <span aria-hidden="true">✦</span> Field Guide
+        </button>
+      </footer>
+
+      <div class="modal-backdrop" id="guide-modal" hidden>
+        <section class="field-guide" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+          <button id="guide-close" class="modal-close" type="button" aria-label="Close field guide">×</button>
+          <div class="guide-header">
+            <span class="eyebrow">Cytoscope atlas</span>
+            <h2 id="guide-title">Field Guide</h2>
+            <p>Five stations, one powerhouse. Select a station to travel there.</p>
+          </div>
+          <div class="guide-columns">
+            <div class="guide-section">
+              <h3>Stations</h3>
+              <ol class="station-list" id="station-list"></ol>
+            </div>
+            <div class="guide-section">
+              <h3>Molecular keys</h3>
+              <ul class="molecule-list">
+                <li><span class="key-dot key-i"></span><div><strong>Complex I</strong><small>NADH dehydrogenase · proton pump</small></div></li>
+                <li><span class="key-dot key-ii"></span><div><strong>Complex II</strong><small>Succinate dehydrogenase · FADH₂</small></div></li>
+                <li><span class="key-dot key-iii"></span><div><strong>Complex III</strong><small>Cytochrome bc₁ · electron relay</small></div></li>
+                <li><span class="key-dot key-iv"></span><div><strong>Complex IV</strong><small>Cytochrome c oxidase · O₂ reduction</small></div></li>
+                <li><span class="key-dot key-atp"></span><div><strong>ATP synthase</strong><small>Proton-driven phosphorylation</small></div></li>
+                <li><span class="key-dot key-kinesin"></span><div><strong>Kinesin</strong><small>Microtubule motor · cargo transport</small></div></li>
+                <li><span class="key-dot key-vesicle"></span><div><strong>Vesicle</strong><small>Golgi-derived · mitochondrial trafficking</small></div></li>
+              </ul>
+            </div>
+          </div>
+          <div class="guide-footer">
+            <span>Space play/pause</span><span>← → stations</span><span>R reset view</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="loading" id="loading">
+        <span class="loading-mark">◉</span>
+        <span>Preparing cytoscope…</span>
+      </div>
+    </div>
+  </body>
+</html>

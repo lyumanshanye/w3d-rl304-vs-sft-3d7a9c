@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030708" />
+    <title>The Invisible Shield — Magnetosphere Field Notes</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='14' fill='%230ff' opacity='.7'/><ellipse cx='32' cy='32' rx='28' ry='10' fill='none' stroke='%23ff2bd6' stroke-width='3'/></svg>" />
+    <script type="module" crossorigin src="./assets/index-C-hQun-G.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-6bO7Z3Wv.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D visualization of Earth's magnetosphere"></canvas>
+
+      <header class="masthead">
+        <span class="brand">FIELD<span class="slash">/</span>NOTES</span>
+        <span class="issue">VOL. 04 · EARTH SYSTEMS</span>
+      </header>
+
+      <section class="hero-copy" aria-labelledby="headline">
+        <p class="kicker">SOLAR WIND × PLANETARY DEFENSE</p>
+        <h1 id="headline">THE<br />INVISIBLE<br />SHIELD</h1>
+        <p class="deck">A charged ribbon of plasma wraps our world. Ride the field from open space into the magnetotail — and watch the sun's particles fall as light.</p>
+      </section>
+
+      <nav class="chapters" aria-label="Journey chapters">
+        <button class="chapter active" data-progress="0.04"><span>01</span>Open space</button>
+        <button class="chapter" data-progress="0.34"><span>02</span>Bow shock</button>
+        <button class="chapter" data-progress="0.66"><span>03</span>Magnetotail</button>
+        <button class="chapter" data-progress="0.94"><span>04</span>Polar funnel</button>
+      </nav>
+
+      <div class="readout" aria-live="polite">
+        <span class="readout-label">DESCENT</span>
+        <span class="readout-value" id="depth">0.0</span>
+        <span class="readout-unit">R<sub>E</sub></span>
+      </div>
+
+      <footer class="hud">
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        <p class="scroll-hint"><span class="mouse"></span>SCROLL OR DRAG TO TRAVEL</p>
+        <p class="coords" id="coords">X −38.0 · Y 10.0 · Z 24.0</p>
+      </footer>
+
+      <p class="edge-caption">FIG. 01 — MAGNETOPAUSE / DAYSIDE</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gatun Locks — Ascent Simulator</title>
+    <script type="module" crossorigin src="./assets/index-BdgWq1bz.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DLcNbIsD.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="vignette"></div>
+      <header id="brand">
+        <div class="eyebrow">PANAMA CANAL · LEVEL 3</div>
+        <h1>GATUN LOCKS</h1>
+        <div class="sub">ASCENT SIMULATOR · ELECTRIC MULE FLEET</div>
+      </header>
+      <aside id="hud">
+        <div class="hud-row"><span>PHASE</span><strong id="phaseLabel">Approach</strong></div>
+        <div class="hud-row"><span>WATER</span><strong id="waterLabel">0%</strong></div>
+        <div class="hud-row"><span>GATES</span><strong id="gateLabel">0°</strong></div>
+        <div class="hud-row"><span>SHIP Z</span><strong id="shipLabel">+40.0</strong></div>
+        <div class="hud-row"><span>DIRECTION</span><strong id="dirLabel">ASCENDING</strong></div>
+      </aside>
+      <section id="controls">
+        <div class="control-block">
+          <button id="playBtn" class="primary">▶ Play cycle</button>
+          <label class="scrub-label" for="scrub">CYCLE SCRUB <output id="scrubOut">0%</output></label>
+          <input id="scrub" type="range" min="0" max="1000" value="0" />
+        </div>
+        <div class="control-block toggles">
+          <label class="switch"><input id="gateOverride" type="checkbox" /><span class="track"></span>Force gates open</label>
+          <label class="switch"><input id="muleToggle" type="checkbox" checked /><span class="track"></span>Mule locomotives</label>
+        </div>
+        <div class="control-block">
+          <label for="chamberSelect">ACTIVE CHAMBER</label>
+          <select id="chamberSelect">
+            <option value="0">Lower chamber</option>
+            <option value="1">Middle chamber</option>
+            <option value="2">Upper chamber</option>
+          </select>
+        </div>
+        <div class="control-block cameras">
+          <label>CAMERA PRESETS</label>
+          <div class="cam-grid">
+            <button data-preset="overview">Overview</button>
+            <button data-preset="lower">Lower chamber</button>
+            <button data-preset="gates">Mitre gates</button>
+            <button data-preset="bow">Ship bow</button>
+            <button data-preset="control">Control house</button>
+          </div>
+        </div>
+      </section>
+      <div id="hint">Drag to orbit · Scroll to zoom · Right-drag to pan</div>
+      <div id="loading">Building Gatun Locks…</div>
+    </div>
+  </body>
+</html>

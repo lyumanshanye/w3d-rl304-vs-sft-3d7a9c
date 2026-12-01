@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0907" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff6a00'/%3E%3Ctext x='16' y='23' font-size='18' font-weight='bold' text-anchor='middle' fill='%230b0907'%3EFP%3C/text%3E%3C/svg%3E" />
+    <title>Forge Pinball — Heavy Steel Division</title>
+    <script type="module" crossorigin src="./assets/index-CzZGJ2tB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C50O06Sq.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="vignette"></div>
+      <div id="hud">
+        <header class="hud-top">
+          <div class="brand">
+            <div class="brand-mark">FP</div>
+            <div>
+              <h1>FORGE <span>//</span> PINBALL</h1>
+              <p>HEAVY STEEL DIVISION · ARENA 07</p>
+            </div>
+          </div>
+          <div class="stats">
+            <div class="stat"><label>SCORE</label><strong id="score">000000</strong></div>
+            <div class="stat"><label>STRIKES</label><strong id="strikes">0</strong></div>
+            <div class="stat"><label>COMBO</label><strong id="combo">x1</strong></div>
+            <div class="stat"><label>BEST</label><strong id="best">000000</strong></div>
+          </div>
+        </header>
+
+        <div id="toast" class="toast"></div>
+        <div id="subtoast" class="subtoast"></div>
+
+        <div class="hud-bottom">
+          <div class="controls">
+            <span><kbd>A</kbd><kbd>←</kbd> LEFT FLIPPER</span>
+            <span><kbd>D</kbd><kbd>→</kbd> RIGHT FLIPPER</span>
+            <span><kbd>SPACE</kbd> FIRE / NUDGE</span>
+            <span><kbd>R</kbd> RESET BALL</span>
+          </div>
+          <div class="flipper-status">
+            <div class="flipper-indicator" id="left-indicator"><span>L</span><i></i></div>
+            <div class="nudge-meter"><label>NUDGE PRESSURE</label><div class="bar"><div id="nudge-fill"></div></div></div>
+            <div class="flipper-indicator right" id="right-indicator"><span>R</span><i></i></div>
+          </div>
+        </div>
+
+        <div id="launch-prompt" class="launch-prompt">
+          <div class="launch-key">SPACE</div>
+          <div>
+            <strong>STRIKE THE ANVIL</strong>
+            <span>Fire the steel ball into the forge</span>
+          </div>
+        </div>
+
+        <div id="win-screen" class="win-screen hidden">
+          <div class="win-panel">
+            <p class="win-kicker">CORE TEMPERATURE CRITICAL</p>
+            <h2>TARGET STRUCK</h2>
+            <div class="win-score"><span id="win-score">0</span><small>PTS</small></div>
+            <p id="win-detail">The forge remembers your name.</p>
+            <button id="restart-btn">REFORGE BALL</button>
+          </div>
+        </div>
+
+        <div id="loading" class="loading">
+          <div class="loading-inner">
+            <div class="loading-logo">FP</div>
+            <p>HEATING THE FORGE</p>
+            <div class="loading-bar"><div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

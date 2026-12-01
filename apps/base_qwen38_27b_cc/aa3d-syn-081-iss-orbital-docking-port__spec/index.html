@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>ISS Proximity Ops — Crew Docking Simulator</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22><circle cx=%228%22 cy=%228%22 r=%227%22 fill=%22%235fd4ff%22/></svg>"/>
+  <script type="module" crossorigin src="./assets/index-C0jCgNeo.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B1xWDBwd.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+
+  <!-- ===== Masthead ===== -->
+  <header id="masthead">
+    <div class="mh-left">
+      <div class="mh-title">ISS&nbsp;PROXIMITY&nbsp;OPS</div>
+      <div class="mh-sub">CREW VEHICLE DOCKING SIMULATOR · EXPEDITION 71</div>
+    </div>
+    <div class="mh-tel">
+      <div class="tel"><span class="tel-l">MISSION CLOCK</span><span class="tel-v" id="tClock">T-00:00:00</span></div>
+      <div class="tel"><span class="tel-l">RANGE</span><span class="tel-v" id="tRange">—</span></div>
+      <div class="tel"><span class="tel-l">CLOSING RATE</span><span class="tel-v" id="tClose">—</span></div>
+      <div class="tel"><span class="tel-l">ALIGN ERR</span><span class="tel-v" id="tAlign">—</span></div>
+      <div class="tel"><span class="tel-l">ΔV BUDGET</span><span class="tel-v" id="tDv">—</span></div>
+      <div class="tel"><span class="tel-l">PHASE</span><span class="tel-v" id="tPhase">IDLE</span></div>
+    </div>
+  </header>
+
+  <!-- ===== Left rail ===== -->
+  <aside id="rail">
+    <div class="rail-sec">
+      <div class="rail-h">TRANSLATION · LOCAL ΔV <span class="rail-hint">m/s</span></div>
+      <label class="sl"><span>FORWARD (V&#8243;)</span><input id="sTx" type="range" min="-0.30" max="0.30" step="0.005" value="0"><b id="vTx">0.000</b></label>
+      <label class="sl"><span>RIGHT (R&#8243;)</span><input id="sTy" type="range" min="-0.30" max="0.30" step="0.005" value="0"><b id="vTy">0.000</b></label>
+      <label class="sl"><span>DOWN (T&#8243;)</span><input id="sTz" type="range" min="-0.30" max="0.30" step="0.005" value="0"><b id="vTz">0.000</b></label>
+    </div>
+    <div class="rail-sec">
+      <div class="rail-h">ROTATION · RCS TORQUE <span class="rail-hint">deg/s</span></div>
+      <label class="sl"><span>PITCH</span><input id="sRx" type="range" min="-12" max="12" step="0.1" value="0"><b id="vRx">0.0</b></label>
+      <label class="sl"><span>YAW</span><input id="sRy" type="range" min="-12" max="12" step="0.1" value="0"><b id="vRy">0.0</b></label>
+      <label class="sl"><span>ROLL</span><input id="sRz" type="range" min="-12" max="12" step="0.1" value="0"><b id="vRz">0.0</b></label>
+    </div>
+    <div class="rail-sec">
+      <div class="rail-h">RCS THRUST</div>
+      <label class="sl"><span>THROTTLE</span><input id="sThr" type="range" min="0" max="100" step="1" value="60"><b id="vThr">60%</b></label>
+    </div>
+    <div class="rail-sec">
+      <div class="rail-h">SEQUENCE</div>
+      <div class="btnrow">
+        <button id="bAuto" class="btn primary">AUTO-APPROACH</button>
+        <button id="bPause" class="btn">PAUSE</button>
+        <button id="bReset" class="btn">RESET</button>
+      </div>
+      <div class="rail-h" style="margin-top:10px">CAMERA</div>
+      <div class="btnrow">
+        <button id="bCam1" class="btn cam">CHASE [1]</button>
+        <button id="bCam2" class="btn cam">ISS [2]</button>
+        <button id="bCam3" class="btn cam">PORT [3]</button>
+      </div>
+    </div>
+    <div class="rail-sec">
+      <div class="rail-h">KEYS</div>
+      <div class="keymap">
+        <span><b>W/S</b> fwd</span><span><b>A/D</b> lat</span><span><b>R/F</b> vert</span>
+        <span><b>Q/E</b> roll</span><span><b>Z/X</b> pitch</span><span><b>C/V</b> yaw</span>
+        <span><b>SPACE</b> pause</span><span><b>1–3</b> cam</span><span><b>A</b> auto</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== Inspector ===== -->
+  <aside id="inspector" class="hidden">
+    <div class="insp-h"><span id="inspName">—</span><button id="inspClose">✕</button></div>
+    <div id="inspBody" class="insp-body"></div>
+  </aside>
+
+  <!-- ===== Timeline ===== -->
+  <footer id="timeline">
+    <button id="tlPlay" class="tlbtn">❚❚</button>
+    <div class="tl-track" id="tlTrack">
+      <div class="tl-fill" id="tlFill"></div>
+      <div class="tl-ticks">
+        <span style="left:0%">-30:00</span><span style="left:25%">-22:30</span><span style="left:50%">-15:00</span>
+        <span style="left:75%">-7:30</span><span style="left:100%">+05:00</span>
+      </div>
+      <div class="tl-mark" id="tlDock" title="Docking event"></div>
+      <input id="tlScrub" type="range" min="-1800" max="300" step="1" value="-1800"/>
+    </div>
+    <span class="tl-time" id="tlTime">T-30:00</span>
+    <div class="tl-speeds">
+      <button data-s="1" class="spd">1×</button><button data-s="4" class="spd">4×</button>
+      <button data-s="16" class="spd">16×</button><button data-s="64" class="spd">64×</button>
+    </div>
+  </footer>
+
+  <div id="toast" class="hidden"></div>
+  <div id="hint">DRAG&nbsp;ORBIT · WHEEL&nbsp;ZOOM · RIGHT-DRAG&nbsp;PAN · CLICK&nbsp;PARTS</div>
+</div>
+</body>
+</html>

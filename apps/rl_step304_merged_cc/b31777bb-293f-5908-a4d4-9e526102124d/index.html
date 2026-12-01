@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#8ee3ef" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173d3a'/%3E%3Cpath d='M6 22h20M9 22l4-8h6l4 8' stroke='%23ffd84d' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+    <title>Alpine Express — Model Railway</title>
+    <script type="module" crossorigin src="./assets/index-D9xGQx98.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-vpqmn_Qp.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D model railway"></canvas>
+
+      <header class="hud top-hud">
+        <div class="brand">
+          <span class="eyebrow">MODEL RAILWAY · NO. 7</span>
+          <h1>Alpine Express</h1>
+          <p>A tiny train with a big adventure.</p>
+        </div>
+        <div class="live-pill"><span class="live-dot"></span> LOOP IN MOTION</div>
+      </header>
+
+      <div class="hud bottom-hud">
+        <div class="speed-control" role="group" aria-label="Train speed">
+          <button type="button" data-speed="0.5">0.5×</button>
+          <button type="button" data-speed="1" class="active">1×</button>
+          <button type="button" data-speed="2">2×</button>
+        </div>
+        <div class="hints" aria-hidden="true">
+          <span>↔ DRAG TO TILT THE WORLD</span>
+          <span>· MOVE TO LEAN CAMERA ·</span>
+          <span>SCROLL TO ZOOM</span>
+        </div>
+        <div class="tilt-meter" aria-hidden="true">
+          <span>TILT</span>
+          <div class="meter-track"><div class="meter-fill" id="meter-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="vignette" aria-hidden="true"></div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a1015" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a1015'/%3E%3Crect x='8' y='16' width='5' height='8' fill='%23d6ff57'/%3E%3Crect x='14' y='11' width='5' height='13' fill='%23d6ff57'/%3E%3Crect x='20' y='6' width='5' height='18' fill='%23d6ff57'/%3E%3C/svg%3E" />
+    <meta
+      name="description"
+      content="The Vertical — an interactive glass elevator and exposed elevator machinery in a four-story apartment building."
+    />
+    <title>The Vertical — Glass Elevator</title>
+    <script type="module" crossorigin src="./assets/index-_TD0zeNw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bv9QGpvR.css">
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Interactive 3D glass elevator in a four-story apartment building"></canvas>
+
+      <div class="atmosphere" aria-hidden="true"></div>
+
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-copy"><b>THE VERTICAL</b><small>GLASS ELEVATOR / 04</small></span>
+        </div>
+        <div class="masthead-right">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>LIVE MACHINE</span>
+          <span class="masthead-divider" aria-hidden="true"></span>
+          <span id="clock">18:42</span>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span>01</span> EXPOSED VERTICAL TRANSPORT</p>
+        <h1 id="page-title">The<br /><em>Vertical</em></h1>
+        <p class="intro-copy">
+          A glass elevator suspended in a four-storey apartment building.
+          Watch the cables, counterweight and hoist work in real time.
+        </p>
+        <div class="intro-meta" aria-label="Elevator technical specifications">
+          <div><span>SHAFT</span><strong>3.2 × 2.4 M</strong></div>
+          <div><span>TRAVEL</span><strong>12.4 M</strong></div>
+          <div><span>RATED</span><strong>1,000 KG</strong></div>
+        </div>
+      </section>
+
+      <aside class="floor-panel" aria-label="Destination floor controls">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">DESTINATION</p>
+            <p class="panel-title">Choose a floor</p>
+          </div>
+          <div class="current-readout" aria-live="polite">
+            <span>AT</span>
+            <strong id="current-floor">G</strong>
+          </div>
+        </div>
+
+        <div class="floor-list" id="floor-list" role="group" aria-label="Select destination floor">
+          <button class="floor-button is-active" data-floor="0" aria-pressed="true">
+            <span class="floor-index">00</span>
+            <span class="floor-name">Street level<small>Ground floor</small></span>
+            <span class="floor-dot" aria-hidden="true"></span>
+          </button>
+          <button class="floor-button" data-floor="1" aria-pressed="false">
+            <span class="floor-index">01</span>
+            <span class="floor-name">Garden floor<small>Level one</small></span>
+            <span class="floor-dot" aria-hidden="true"></span>
+          </button>
+          <button class="floor-button" data-floor="2" aria-pressed="false">
+            <span class="floor-index">02</span>
+            <span class="floor-name">Sky lounge<small>Level two</small></span>
+            <span class="floor-dot" aria-hidden="true"></span>
+          </button>
+          <button class="floor-button" data-floor="3" aria-pressed="false">
+            <span class="floor-index">03</span>
+            <span class="floor-name">Penthouse<small>Level three</small></span>
+            <span class="floor-dot" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="travel-readout">
+          <div class="travel-topline">
+            <span>TRAVEL</span>
+            <strong id="travel-value">0.0 M</strong>
+          </div>
+          <div class="travel-track" aria-hidden="true"><span id="travel-fill"></span></div>
+          <div class="travel-bottomline">
+            <span id="travel-state">At ground floor</span>
+            <span id="travel-percent">0%</span>
+          </div>
+        </div>
+
+        <div class="machine-readout" aria-label="Elevator machine status">
+          <div><span>HOIST</span><strong id="hoist-state">IDLE</strong></div>
+          <div><span>CABLE</span><strong>4 × 18 MM</strong></div>
+          <div><span>LOAD</span><strong>0 KG</strong></div>
+        </div>
+      </aside>
+
+      <div class="scene-labels" id="scene-labels" aria-hidden="true">
+        <div class="scene-label label-shaft" data-label="shaft">
+          <span class="label-line"></span><span class="label-copy"><b>GLASS SHAFT</b><small>EXPOSED / 4 CABLE</small></span>
+        </div>
+        <div class="scene-label label-machine" data-label="machine">
+          <span class="label-line"></span><span class="label-copy"><b>HOIST MACHINE</b><small>GEARLESS / 1.4 kW</small></span>
+        </div>
+        <div class="scene-label label-car" data-label="car">
+          <span class="label-line"></span><span class="label-copy"><b>GLASS CAR</b><small id="label-car-floor">GROUND / G</small></span>
+        </div>
+      </div>
+
+      <div class="view-controls" role="group" aria-label="Camera view">
+        <button class="view-button is-active" data-view="overview" aria-label="Overview camera view" title="Overview">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6.5 10 3l7 3.5v7L10 17l-7-3.5v-7Z"/><path d="m3 6.5 7 3.5 7-3.5M10 10v7"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="view-button" data-view="shaft" aria-label="Shaft camera view" title="Shaft close-up">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="3" width="10" height="14" rx="1"/><path d="M10 3v14M5 8h10M5 13h10"/></svg>
+          <span>Shaft</span>
+        </button>
+      </div>
+
+      <div class="interaction-hint">
+        <span class="mouse-icon" aria-hidden="true"></span>
+        <span>Drag to orbit <i></i> Scroll to zoom <i></i> Select a floor</span>
+      </div>
+
+      <div class="loading-screen" id="loading-screen" aria-live="polite">
+        <div class="loading-inner">
+          <span class="loading-mark"><i></i><i></i><i></i></span>
+          <p>THE VERTICAL</p>
+          <div class="loading-track"><span></span></div>
+          <small>INITIALISING MACHINE</small>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

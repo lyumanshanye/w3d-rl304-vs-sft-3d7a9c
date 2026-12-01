@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Microgrid — Portable Power Station</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314213d'/%3E%3Cpath d='M18 5 8 18h7l-1 9 10-13h-7z' fill='%23c8f53f'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-BVXhFlVQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DW3TtZ-o.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="labels" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"><span>⚡</span></div>
+          <div>
+            <h1>CAMPUS MICROGRID</h1>
+            <p>PORTABLE POWER STATION · UNIT 01</p>
+          </div>
+        </div>
+        <div class="top-status">
+          <div class="status-pill" id="status-pill">
+            <span class="status-dot"></span>
+            <span id="status-text">GRID ONLINE</span>
+          </div>
+          <div class="clock" id="clock">00:00:00</div>
+        </div>
+      </header>
+
+      <aside class="station-panel panel">
+        <div class="panel-kicker">HERO ASSET</div>
+        <h2>Power Station</h2>
+        <div class="station-row">
+          <div class="battery-ring" id="battery-ring">
+            <div class="battery-value"><span id="battery-pct">84</span><small>%</small></div>
+          </div>
+          <div class="station-stats">
+            <div><span>OUTPUT</span><strong id="station-output">0.0 kW</strong></div>
+            <div><span>MODE</span><strong id="station-mode">STANDBY</strong></div>
+            <div><span>UPTIME</span><strong id="station-uptime">00:00</strong></div>
+          </div>
+        </div>
+        <div class="meter-label"><span>POWER RESERVE</span><span id="reserve-text">HEALTHY</span></div>
+        <div class="meter"><div class="meter-fill" id="battery-meter"></div></div>
+        <p class="panel-note" id="station-note">Station idle. Grid power is serving all buildings.</p>
+      </aside>
+
+      <aside class="building-panel panel" id="building-panel">
+        <div class="panel-kicker">SELECTED BUILDING</div>
+        <h2 id="building-name">Library</h2>
+        <p class="building-desc" id="building-desc">Research stacks and reading rooms.</p>
+        <div class="building-stats">
+          <div><span>LOAD</span><strong id="building-load">1.4 kW</strong></div>
+          <div><span>STATUS</span><strong id="building-status" class="ok">POWERED</strong></div>
+        </div>
+        <div class="route-box">
+          <div class="route-head"><span>POWER ROUTE</span><span id="route-arrow">→</span></div>
+          <div class="route-path" id="route-path">GRID → LIBRARY</div>
+        </div>
+        <p class="panel-note" id="building-note">Click another building to reroute station power during a blackout.</p>
+      </aside>
+
+      <div class="control-dock">
+        <div class="sequence" id="sequence">
+          <div class="seq-step active" data-step="0"><span class="seq-num">01</span><span>GRID FAILS</span></div>
+          <div class="seq-line"></div>
+          <div class="seq-step" data-step="1"><span class="seq-num">02</span><span>STATION SWITCHES</span></div>
+          <div class="seq-line"></div>
+          <div class="seq-step" data-step="2"><span class="seq-num">03</span><span>POWER REROUTED</span></div>
+        </div>
+        <button class="blackout-btn" id="blackout-btn">
+          <span class="btn-icon">⚡</span>
+          <span class="btn-text"><strong>SIMULATE BLACKOUT</strong><small>Test the microgrid</small></span>
+        </button>
+        <button class="restore-btn" id="restore-btn" hidden>RESTORE GRID</button>
+      </div>
+
+      <div class="hint"><span class="mouse-icon"></span> Click a building to reroute power · Drag to orbit · Scroll to zoom</div>
+
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+  </body>
+</html>

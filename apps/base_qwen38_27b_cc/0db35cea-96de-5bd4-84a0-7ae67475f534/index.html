@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GRIDLINE — Substation at Blue Hour</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%230a141d%27/%3E%3Cpath d=%27M9 1 3 9h4l-1 6 7-9H8l1-5z%27 fill=%27%233fd9ff%27/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<style>
+  :root{
+    --bg:#0a141d; --panel:rgba(9,17,24,.82); --panel2:rgba(13,24,33,.9);
+    --line:#24404f; --line2:#33586c;
+    --cyan:#3fd9ff; --cyan-dim:#1a7d9c; --amber:#ffb020; --amber-dim:#8a5c14;
+    --steel:#8fa3b0; --steel-dim:#54697a; --white:#e8f4fa; --ok:#39e08a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);
+    font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--white);-webkit-font-smoothing:antialiased}
+  .mono{font-family:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,"SF Mono",Menlo,monospace}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  /* ---------- HUD ---------- */
+  #hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+  .hud-panel{position:absolute;background:var(--panel);border:1px solid var(--line);
+    backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(0,0,0,.35),0 8px 28px rgba(0,0,0,.45)}
+  .hud-panel::before{content:"";position:absolute;top:-1px;left:-1px;width:10px;height:10px;
+    border-top:2px solid var(--cyan-dim);border-left:2px solid var(--cyan-dim)}
+  .hud-panel::after{content:"";position:absolute;bottom:-1px;right:-1px;width:10px;height:10px;
+    border-bottom:2px solid var(--cyan-dim);border-right:2px solid var(--cyan-dim)}
+  /* top-left: brand + status */
+  #brand{top:18px;left:18px;padding:14px 18px 12px;min-width:300px}
+  #brand h1{font-size:15px;letter-spacing:.34em;font-weight:600;color:var(--white)}
+  #brand h1 b{color:var(--cyan);font-weight:700}
+  #brand .sub{font-size:9.5px;letter-spacing:.22em;color:var(--steel-dim);margin-top:4px}
+  #sysline{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:10px;letter-spacing:.18em}
+  #sysdot{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);
+    animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  #sysstate{color:var(--amber)}
+  #clock{margin-left:auto;color:var(--steel);font-size:10px;letter-spacing:.12em}
+  /* top-right: telemetry */
+  #telemetry{top:18px;right:18px;width:252px;padding:12px 14px}
+  #telemetry h2{font-size:9px;letter-spacing:.3em;color:var(--steel-dim);margin-bottom:10px}
+  .trow{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+  .trow .lab{font-size:9px;letter-spacing:.16em;color:var(--steel)}
+  .trow .val{font-size:13px;color:var(--cyan);text-shadow:0 0 10px rgba(63,217,255,.45)}
+  .trow .val.amber{color:var(--amber);text-shadow:0 0 10px rgba(255,176,32,.45)}
+  .trow .unit{font-size:9px;color:var(--steel-dim);margin-left:4px}
+  #meter{height:6px;background:#0d1c26;border:1px solid var(--line);margin:2px 0 4px;position:relative}
+  #meterfill{position:absolute;inset:1px auto 1px 1px;width:0%;background:linear-gradient(90deg,var(--cyan-dim),var(--cyan));
+    box-shadow:0 0 8px rgba(63,217,255,.6);transition:width .5s ease}
+  #meter.amber #meterfill{background:linear-gradient(90deg,var(--amber-dim),var(--amber));
+    box-shadow:0 0 8px rgba(255,176,32,.6)}
+  /* bottom-left: story */
+  #story{left:18px;bottom:18px;width:392px;padding:16px 18px 14px}
+  #story .ch{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  #story .chno{font-size:9px;letter-spacing:.28em;color:var(--amber)}
+  #story .chline{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+  #story h3{font-size:13px;letter-spacing:.24em;font-weight:600;margin-bottom:8px}
+  #story p{font-size:11.5px;line-height:1.65;color:var(--steel)}
+  #story p b{color:var(--cyan);font-weight:600}
+  #story p em{color:var(--amber);font-style:normal;font-weight:600}
+  #story .hint{margin-top:10px;font-size:9px;letter-spacing:.2em;color:var(--steel-dim)}
+  /* bottom-right: breaker panel */
+  #panel{right:18px;bottom:18px;width:296px;padding:12px 14px 14px}
+  #panel h2{font-size:9px;letter-spacing:.3em;color:var(--steel-dim);margin-bottom:10px;display:flex;justify-content:space-between}
+  #panel h2 .seq{color:var(--cyan)}
+  .brk{display:grid;grid-template-columns:14px 1fr 74px 12px;gap:10px;align-items:center;
+    padding:8px 8px;margin-bottom:6px;border:1px solid transparent;cursor:pointer;
+    pointer-events:auto;transition:background .25s,border-color .25s;position:relative}
+  .brk:hover{background:rgba(63,217,255,.05)}
+  .brk.locked{cursor:default;opacity:.42}
+  .brk.locked:hover{background:transparent}
+  .brk.active{border-color:var(--line2);background:rgba(63,217,255,.07)}
+  .brk .led{width:8px;height:8px;border-radius:50%;background:#22323d;border:1px solid #31485a;justify-self:center;transition:all .3s}
+  .brk.on .led{background:var(--cyan);box-shadow:0 0 10px var(--cyan),0 0 3px var(--cyan)}
+  .brk.warn .led{background:var(--amber);box-shadow:0 0 10px var(--amber)}
+  .brk .meta .nm{font-size:11px;letter-spacing:.14em;font-weight:600}
+  .brk .meta .id{font-size:8.5px;letter-spacing:.18em;color:var(--steel-dim);margin-top:2px}
+  .brk .sw{position:relative;width:74px;height:26px;background:#0c1a24;border:1px solid var(--line);cursor:pointer}
+  .brk .sw .track{position:absolute;inset:2px;background:linear-gradient(180deg,#0a141c,#101f2a)}
+  .brk .sw .knob{position:absolute;top:3px;left:3px;width:32px;height:20px;
+    background:linear-gradient(180deg,#3b4c58,#232f39);border:1px solid #4a5d6b;
+    box-shadow:0 2px 4px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);
+    transition:left .28s cubic-bezier(.5,1.6,.4,1),background .3s,border-color .3s}
+  .brk .sw .knob::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:4px;height:10px;background:#141d24;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+  .brk.on .sw .knob{left:37px;background:linear-gradient(180deg,#2f9fc4,#16607d);border-color:var(--cyan);
+    box-shadow:0 0 12px rgba(63,217,255,.55),0 2px 4px rgba(0,0,0,.5)}
+  .brk.warn .sw .knob{background:linear-gradient(180deg,#d99a2b,#8a5c14);border-color:var(--amber);
+    box-shadow:0 0 12px rgba(255,176,32,.55),0 2px 4px rgba(0,0,0,.5)}
+  .brk .st{font-size:8.5px;letter-spacing:.2em;text-align:center;color:var(--steel-dim)}
+  .brk.on .st{color:var(--cyan)}
+  .brk.warn .st{color:var(--amber)}
+  .brk .lock{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:9px;color:var(--steel-dim)}
+  /* center caption */
+  #caption{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+    font-size:10px;letter-spacing:.3em;color:var(--steel-dim);text-align:center;
+    padding:6px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:rgba(9,17,24,.55)}
+  /* toast */
+  #toast{position:absolute;top:96px;left:50%;transform:translate(-50%,-8px);opacity:0;
+    background:var(--panel2);border:1px solid var(--line2);padding:9px 22px;
+    font-size:10.5px;letter-spacing:.26em;color:var(--cyan);transition:all .45s ease;
+    box-shadow:0 0 24px rgba(63,217,255,.15)}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #toast.warn{color:var(--amber);border-color:var(--amber-dim);box-shadow:0 0 24px rgba(255,176,32,.18)}
+  /* vignette + scanline */
+  #vignette{position:fixed;inset:0;pointer-events:none;z-index:9;
+    background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(4,9,14,.55) 100%)}
+  #scan{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.5;
+    background:repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px)}
+  /* intro overlay */
+  #intro{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(ellipse at 50% 45%,rgba(10,20,29,.42),rgba(5,10,15,.92));
+    transition:opacity 1.1s ease;pointer-events:auto}
+  #intro.gone{opacity:0;pointer-events:none}
+  #intro .card{width:520px;max-width:88vw;padding:34px 40px 30px;background:var(--panel);
+    border:1px solid var(--line2);position:relative;
+    box-shadow:0 0 0 1px rgba(0,0,0,.4),0 24px 80px rgba(0,0,0,.6),0 0 60px rgba(63,217,255,.06)}
+  #intro .card::before{content:"";position:absolute;top:-1px;left:-1px;width:16px;height:16px;
+    border-top:2px solid var(--cyan);border-left:2px solid var(--cyan)}
+  #intro .card::after{content:"";position:absolute;bottom:-1px;right:-1px;width:16px;height:16px;
+    border-bottom:2px solid var(--cyan);border-right:2px solid var(--cyan)}
+  #intro .k{font-size:9px;letter-spacing:.42em;color:var(--amber);margin-bottom:14px}
+  #intro h1{font-size:30px;letter-spacing:.3em;font-weight:700;margin-bottom:6px}
+  #intro h1 b{color:var(--cyan)}
+  #intro .t{font-size:10px;letter-spacing:.3em;color:var(--steel-dim);margin-bottom:20px}
+  #intro p{font-size:12px;line-height:1.75;color:var(--steel);margin-bottom:8px}
+  #intro p b{color:var(--cyan);font-weight:600}
+  #intro .keys{display:flex;gap:18px;margin:18px 0 24px;font-size:9px;letter-spacing:.18em;color:var(--steel-dim)}
+  #intro .keys span b{display:inline-block;padding:2px 7px;border:1px solid var(--line2);color:var(--cyan);
+    font-weight:600;margin-right:6px;background:rgba(63,217,255,.06)}
+  #begin{pointer-events:auto;display:inline-block;padding:12px 34px;font-size:11px;letter-spacing:.34em;
+    color:var(--cyan);background:rgba(63,217,255,.07);border:1px solid var(--cyan-dim);cursor:pointer;
+    transition:all .3s;font-family:inherit}
+  #begin:hover{background:rgba(63,217,255,.16);box-shadow:0 0 24px rgba(63,217,255,.35);border-color:var(--cyan)}
+  #begin:active{transform:translateY(1px)}
+  @media (max-width:1100px){ #telemetry{display:none} #story{width:340px} }
+</style>
+  <script type="module" crossorigin src="./assets/index-CvvOjXwa.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div><div id="scan"></div>
+<div id="hud">
+  <div class="hud-panel" id="brand">
+    <h1>GRID<b>LINE</b></h1>
+    <div class="sub mono">SUBSTATION 115 / BLUE-HOUR SEQUENCE</div>
+    <div id="sysline" class="mono">
+      <span id="sysdot"></span><span id="sysstate">STANDBY</span>
+      <span id="clock">21:42:00</span>
+    </div>
+  </div>
+  <div class="hud-panel" id="telemetry">
+    <h2 class="mono">TELEMETRY — LIVE</h2>
+    <div class="trow mono"><span class="lab">BUS VOLTAGE</span>
+      <span><span class="val" id="t-volt">0.0</span><span class="unit">kV</span></span></div>
+    <div class="trow mono"><span class="lab">LOAD DRAW</span>
+      <span><span class="val" id="t-load">0.0</span><span class="unit">MW</span></span></div>
+    <div class="trow mono"><span class="lab">LOAD FACTOR</span>
+      <span><span class="val" id="t-lf">—</span></span></div>
+    <div class="trow mono"><span class="lab">CITY DEMAND</span>
+      <span><span class="val amber" id="t-city">0</span><span class="unit">%</span></span></div>
+    <div class="mono" style="font-size:8.5px;letter-spacing:.2em;color:var(--steel-dim);margin-bottom:3px">DEMAND</div>
+    <div id="meter"><div id="meterfill"></div></div>
+    <div class="mono" style="font-size:8.5px;letter-spacing:.2em;color:var(--steel-dim);margin:8px 0 3px">HARMONICS</div>
+    <div id="meter" style="height:4px"><div id="meterfill2" style="width:0%"></div></div>
+  </div>
+  <div class="hud-panel" id="story">
+    <div class="ch mono"><span class="chno" id="ch-no">CH 01 / 06</span><span class="chline"></span></div>
+    <h3 id="ch-title">COLD GRID</h3>
+    <p id="ch-text"></p>
+    <div class="hint mono" id="ch-hint">CLICK THE AMBER SWITCH IN THE CONTROL PANEL →</div>
+  </div>
+  <div class="hud-panel" id="panel">
+    <h2 class="mono">BREAKER PANEL <span class="seq" id="seq">SEQ 0/6</span></h2>
+    <div id="brks"></div>
+  </div>
+  <div id="caption" class="mono">DRAG TO ORBIT · SCROLL TO ZOOM · RIGHT-DRAG TO PAN</div>
+  <div id="toast" class="mono"></div>
+</div>
+<div id="intro">
+  <div class="card">
+    <div class="k mono">NIGHT SHIFT · 21:42 · CLEAR SKIES</div>
+    <h1>GRID<b>LINE</b></h1>
+    <div class="t mono">AN INTERACTIVE STORY IN SIX BREAKERS</div>
+    <p>Blue hour over <b>Substation 115</b>. The grid is dark, the busbars cold.
+       Somewhere beyond the fence, a city is waiting for its evening.</p>
+    <p>Work the breaker panel in sequence. Each switch reroutes real power —
+       watch the current surge, the transformers wake, the skyline answer.</p>
+    <div class="keys mono">
+      <span><b>1–6</b>BREAKERS</span><span><b>R</b>RESET</span><span><b>DRAG</b>ORBIT</span>
+    </div>
+    <button id="begin">BEGIN SEQUENCE</button>
+  </div>
+</div>
+</body>
+</html>

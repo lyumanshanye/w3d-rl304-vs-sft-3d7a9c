@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05060d" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2305060d'/%3E%3Cpath d='M16 4l3 9h6l-8 6 3 9-7-5-7 5 3-9-8-6h6z' fill='%2335e7ff'/%3E%3C/svg%3E" />
+    <title>Resonance Cup — Storm Arena Final</title>
+    <script type="module" crossorigin src="./assets/index-BZ2iNY8j.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-7NEwXZrY.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Storm-lit 3D arena with gigantic tuning forks"></canvas>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <div class="hud">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">◈</span>
+          <span class="brand-text">RESONANCE&nbsp;CUP</span>
+          <span class="brand-sub">STORM DIVISION</span>
+        </div>
+        <div class="live"><span class="live-dot"></span>LIVE&nbsp;FINAL&nbsp;·&nbsp;ARENA&nbsp;09</div>
+        <div class="top-actions">
+          <button id="soundBtn" class="chip" type="button" aria-pressed="false">SOUND&nbsp;OFF</button>
+          <button id="cameraBtn" class="chip" type="button">CAM&nbsp;·&nbsp;CINEMA</button>
+        </div>
+      </header>
+
+      <section class="scoreboard" aria-label="Scoreboard">
+        <div class="team team-a">
+          <div class="team-name">VOLTAGE</div>
+          <div class="team-score" id="scoreA">7</div>
+        </div>
+        <div class="match">
+          <div class="round">ROUND&nbsp;3&nbsp;/&nbsp;3</div>
+          <div class="timer" id="timer">00:42</div>
+          <div class="strike-label" id="strikeLabel">VOLTAGE&nbsp;STRIKE</div>
+        </div>
+        <div class="team team-b">
+          <div class="team-score" id="scoreB">6</div>
+          <div class="team-name">RESONANCE</div>
+        </div>
+      </section>
+
+      <aside class="rail rail-left">
+        <span>MYTHIC&nbsp;CONCERT&nbsp;SERIES</span>
+        <span class="rail-line"></span>
+        <span>CHARGED&nbsp;ATMOSPHERE&nbsp;·&nbsp;MAX</span>
+      </aside>
+
+      <aside class="rail rail-right">
+        <div class="energy-head">CROWD&nbsp;ENERGY</div>
+        <div class="energy-bar"><div id="energyFill"></div></div>
+        <div class="energy-val" id="energyVal">78%</div>
+        <div class="spectators">18,400&nbsp;SPECTATORS</div>
+      </aside>
+
+      <footer class="bottombar">
+        <div class="hint">CLICK&nbsp;ARENA&nbsp;OR&nbsp;PRESS&nbsp;<kbd>SPACE</kbd>&nbsp;TO&nbsp;STRIKE&nbsp;·&nbsp;<kbd>C</kbd>&nbsp;CAMERA</div>
+        <button id="strikeBtn" class="strike-btn" type="button">
+          <span class="strike-icon">ϟ</span>
+          <span class="strike-text">STRIKE</span>
+          <span class="strike-key">SPACE</span>
+        </button>
+        <div class="credit">THREE.JS&nbsp;·&nbsp;PROCEDURAL&nbsp;STORM</div>
+      </footer>
+    </div>
+
+    <div id="flash" class="flash"></div>
+  </body>
+</html>

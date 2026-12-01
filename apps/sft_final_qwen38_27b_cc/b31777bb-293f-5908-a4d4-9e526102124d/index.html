@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3e2c2" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d94f3d'/%3E%3Cpath d='M12 42h40v8H12z' fill='%23f6e7c8'/%3E%3Crect x='18' y='24' width='22' height='18' rx='4' fill='%23f2b544'/%3E%3Crect x='40' y='30' width='10' height='12' rx='3' fill='%232f8f83'/%3E%3Ccircle cx='24' cy='44' r='4' fill='%232b2418'/%3E%3Ccircle cx='34' cy='44' r='4' fill='%232b2418'/%3E%3C/svg%3E" />
+    <title>Alpine Express — A Tiny Railway</title>
+    <script type="module" crossorigin src="./assets/index-CEtYwUAN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BB98iuK8.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="scene" aria-label="Interactive 3D model railway"></div>
+
+      <header class="masthead">
+        <div class="badge">MODEL RAILWAY · No. 7</div>
+        <h1>Alpine Express</h1>
+        <p>A pocket-sized journey through the peaks.</p>
+      </header>
+
+      <section class="ride-panel" aria-label="Train controls">
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause train">❚❚</button>
+        <label class="speed-label" for="speed">SPEED</label>
+        <input id="speed" type="range" min="0.4" max="2.2" step="0.1" value="1" />
+        <button id="whistleBtn" class="whistle-btn" type="button" aria-label="Sound whistle">📯</button>
+      </section>
+
+      <section class="tilt-panel" aria-label="Tilt the miniature">
+        <div class="tilt-title">TILT THE TABLE</div>
+        <div class="tilt-pad">
+          <button class="tilt-btn" data-dir="up" type="button" aria-label="Tilt forward">▲</button>
+          <button class="tilt-btn" data-dir="left" type="button" aria-label="Tilt left">◀</button>
+          <button class="tilt-btn level" data-dir="level" type="button" aria-label="Level the table">LEVEL</button>
+          <button class="tilt-btn" data-dir="right" type="button" aria-label="Tilt right">▶</button>
+          <button class="tilt-btn" data-dir="down" type="button" aria-label="Tilt backward">▼</button>
+        </div>
+      </section>
+
+      <div class="hint">
+        <span><b>Drag</b> to lean the camera</span>
+        <span><b>Shift + drag</b> or <b>right-drag</b> to tilt</span>
+        <span><b>Scroll</b> to zoom</span>
+      </div>
+
+      <div class="stats">
+        <span>9 CARRIAGES</span>
+        <span>2 TINY BRIDGES</span>
+        <span>1,240 MM OF FUN</span>
+      </div>
+
+      <div id="loading" class="loading">
+        <div class="loading-card">
+          <div class="loading-train">🚂</div>
+          <div>Building your miniature…</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

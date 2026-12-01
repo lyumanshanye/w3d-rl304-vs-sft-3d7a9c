@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05010f" />
+    <title>NEON MARBLE RUSH</title>
+    <script type="module" crossorigin src="./assets/index-DB9zq4Zs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CuCeQe8I.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="brand">NEON MARBLE <span>RUSH</span></div>
+          <div class="stats">
+            <div class="stat"><label>SPEED</label><b id="speed">0</b><small>KM/H</small></div>
+            <div class="stat"><label>SCORE</label><b id="score">0</b></div>
+            <div class="stat"><label>COMBO</label><b id="combo">x1</b></div>
+          </div>
+        </div>
+        <div class="beat-wrap">
+          <div class="beat-label">DRIVING BEAT <span id="bpm">128</span> BPM</div>
+          <div class="beat-bar"><i id="beat-fill"></i></div>
+          <div class="beat-dots" id="beat-dots"></div>
+        </div>
+        <div id="prompt" class="prompt hidden"></div>
+        <div class="boost-wrap">
+          <label>BOOST</label>
+          <div class="boost-bar"><i id="boost-fill"></i></div>
+        </div>
+        <div class="hud-bottom">
+          <span>A / D — STEER</span>
+          <span>SPACE — BOOST ON BEAT</span>
+          <span id="distance">0 M</span>
+        </div>
+      </div>
+      <div id="start-screen" class="overlay">
+        <div class="start-card">
+          <div class="kicker">ARCADE RHYTHM RACE</div>
+          <h1>NEON MARBLE<br/><span>RUSH</span></h1>
+          <p>Tumble down the twisting chute. Hit the beat. Choose your line.</p>
+          <button id="start-btn">START RACE</button>
+          <div class="controls">
+            <span><kbd>A</kbd><kbd>D</kbd> steer</span>
+            <span><kbd>SPACE</kbd> boost</span>
+            <span><kbd>M</kbd> mute</span>
+          </div>
+        </div>
+      </div>
+      <div id="pause-screen" class="overlay hidden">
+        <div class="start-card small">
+          <h2>PAUSED</h2>
+          <button id="resume-btn">RESUME</button>
+        </div>
+      </div>
+      <div id="flash"></div>
+    </div>
+  </body>
+</html>

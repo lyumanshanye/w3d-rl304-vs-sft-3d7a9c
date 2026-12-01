@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08131f" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff5a1f'/%3E%3Cpath d='M16 6 26 26H6Z' fill='%2308131f'/%3E%3C/svg%3E" />
+    <title>VERTIGO — Big Air Lab</title>
+    <script type="module" crossorigin src="./assets/index-C_3E1b-T.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-7rKLtGXa.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene" aria-label="Interactive 3D big-air freestyle ski jump"></canvas>
+
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">▲</span>
+          <span class="brand-name">VERTIGO</span>
+          <span class="brand-sub">BIG AIR LAB</span>
+        </div>
+        <div class="live"><span class="live-dot"></span> LIVE RUN <span class="slash">//</span> ALPINE DIVISION</div>
+      </header>
+
+      <section class="hero-copy" aria-label="Title">
+        <p class="eyebrow"><span>RUN 001</span> / KESTREL BASIN</p>
+        <h1>READ THE<br /><span>WIND.</span></h1>
+        <p class="tagline">Set the conditions. Own the air.<br />No safety net.</p>
+      </section>
+
+      <aside class="conditions" aria-label="Live conditions">
+        <div class="cond-head"><span>CONDITIONS</span><span class="cond-id">KB-07</span></div>
+        <div class="cond-row"><span class="cond-label">WIND</span><span class="cond-value" id="condWind">+0.0 m/s</span></div>
+        <div class="cond-row"><span class="cond-label">SNOW</span><span class="cond-value" id="condSnow">POWDER</span></div>
+        <div class="cond-row"><span class="cond-label">AIR TEMP</span><span class="cond-value">−14°C</span></div>
+        <div class="cond-bar"><i id="condBar"></i></div>
+      </aside>
+
+      <div class="reticle" aria-hidden="true"><span></span></div>
+
+      <div class="telemetry" id="telemetry" aria-hidden="true">
+        <span class="telemetry-label">AIRBORNE</span>
+        <span class="telemetry-value" id="telemetrySpin">0°</span>
+        <span class="telemetry-sub" id="telemetryDrift">DRIFT +0.0 m</span>
+      </div>
+
+      <div class="result" id="result" role="status" aria-live="polite">
+        <p class="result-kicker">RUN COMPLETE</p>
+        <h2 id="resultTitle">LANDED</h2>
+        <div class="result-stats">
+          <div><span>SPIN</span><strong id="resultSpin">0°</strong></div>
+          <div><span>DRIFT</span><strong id="resultDrift">0.0 m</strong></div>
+          <div><span>IMPACT</span><strong id="resultImpact">—</strong></div>
+        </div>
+        <p class="result-note" id="resultNote">Clean landing. The powder ate the impact.</p>
+      </div>
+
+      <footer class="control-deck">
+        <div class="deck-head">
+          <span>SET THE JUMP</span>
+          <span class="deck-hint">LIVE PREVIEW</span>
+        </div>
+        <div class="controls">
+          <label class="control" for="wind">
+            <span class="control-top"><span class="control-name">WIND</span><span class="control-value" id="windValue">+0.0 m/s</span></span>
+            <input id="wind" type="range" min="-20" max="20" step="0.5" value="0" />
+            <span class="control-scale"><span>HEADWIND</span><span>CROSSWIND</span><span>TAILWIND</span></span>
+          </label>
+          <label class="control" for="snow">
+            <span class="control-top"><span class="control-name">SNOW</span><span class="control-value" id="snowValue">POWDER</span></span>
+            <input id="snow" type="range" min="0" max="1" step="0.01" value="0.85" />
+            <span class="control-scale"><span>PACKED</span><span>POWDER</span><span>DEEP</span></span>
+          </label>
+        </div>
+        <button id="launch" class="launch" type="button">
+          <span class="launch-label" id="launchLabel">DROP IN</span>
+          <span class="launch-arrow" aria-hidden="true">→</span>
+        </button>
+      </footer>
+
+      <div class="corner-tag left">47°21' N / 121°48' W</div>
+      <div class="corner-tag right">CAM 02 // SIDE</div>
+    </div>
+  </body>
+</html>

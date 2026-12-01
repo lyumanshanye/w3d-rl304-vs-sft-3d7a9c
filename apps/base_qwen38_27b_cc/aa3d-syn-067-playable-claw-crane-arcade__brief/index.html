@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>NEON UFO CATCHER — ARCADE</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🕹</text></svg>" />
+<style>
+  :root{
+    --pink:#ff2e88; --cyan:#22e6ff; --purple:#8b5cff; --gold:#ffd23e;
+    --bg:#05010f; --panel:#120a2a;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ width:100%; height:100%; overflow:hidden; background:var(--bg);
+    font-family:"DejaVu Sans","Segoe UI",Arial,sans-serif; color:#eaf6ff;
+    -webkit-user-select:none; user-select:none; touch-action:none; }
+  #app{ position:fixed; inset:0; }
+  canvas{ display:block; }
+
+  /* ---------- HUD ---------- */
+  .hud{ position:fixed; top:0; left:0; right:0; display:flex; justify-content:space-between;
+    align-items:flex-start; padding:14px 18px; pointer-events:none; z-index:5; }
+  .hud .box{ background:linear-gradient(180deg, rgba(20,8,44,.85), rgba(10,4,26,.85));
+    border:1px solid rgba(120,220,255,.35); border-radius:10px; padding:10px 16px;
+    box-shadow:0 0 18px rgba(34,230,255,.18), inset 0 0 14px rgba(34,230,255,.08);
+    backdrop-filter:blur(4px); }
+  .hud .label{ font-size:10px; letter-spacing:3px; color:#7fd9ff; text-transform:uppercase; }
+  #credits{ font-size:30px; font-weight:bold; color:var(--gold);
+    text-shadow:0 0 10px rgba(255,210,62,.9), 0 0 26px rgba(255,120,40,.5);
+    font-variant-numeric:tabular-nums; line-height:1.1; }
+  #combo{ font-size:13px; color:#ff9ad5; min-height:16px; text-shadow:0 0 8px rgba(255,46,136,.8); }
+  #stateChip{ font-size:12px; letter-spacing:2px; color:#9fe8ff; margin-top:4px; }
+
+  /* ---------- bottom controls ---------- */
+  .dock{ position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:center;
+    align-items:flex-end; gap:26px; padding:18px; z-index:5; pointer-events:none; }
+  .dpad{ pointer-events:auto; width:150px; height:150px; position:relative; opacity:.92; }
+  .dpad .btn{ position:absolute; width:48px; height:48px; border-radius:12px;
+    background:linear-gradient(180deg,#1b1040,#0d0620); border:1px solid rgba(255,46,136,.55);
+    color:var(--pink); font-size:20px; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 0 12px rgba(255,46,136,.25); cursor:pointer; }
+  .dpad .btn:active,.dpad .btn.held{ background:var(--pink); color:#12001a; box-shadow:0 0 22px rgba(255,46,136,.9); }
+  .dpad .up{ top:0; left:51px; } .dpad .down{ bottom:0; left:51px; }
+  .dpad .left{ top:51px; left:0; } .dpad .right{ top:51px; right:0; }
+  .dpad .mid{ position:absolute; top:51px; left:51px; width:48px; height:48px; border-radius:50%;
+    border:1px dashed rgba(120,220,255,.4); }
+  .dropBtn{ pointer-events:auto; width:120px; height:120px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #ff6ab0, var(--pink) 55%, #a1004c);
+    border:3px solid #ffd7ea; color:#fff; font-size:15px; font-weight:bold; letter-spacing:2px;
+    box-shadow:0 0 30px rgba(255,46,136,.75), inset 0 -8px 18px rgba(90,0,40,.6);
+    cursor:pointer; text-shadow:0 0 8px rgba(255,255,255,.8); }
+  .dropBtn:active{ transform:scale(.94); }
+  .dropBtn:disabled{ filter:grayscale(.8) brightness(.55); cursor:default; }
+  .sideCol{ pointer-events:none; display:flex; flex-direction:column; gap:10px; align-items:center; }
+  .miniBtn{ pointer-events:auto; font-size:11px; letter-spacing:2px; padding:8px 14px; border-radius:8px;
+    background:rgba(18,10,42,.85); border:1px solid rgba(34,230,255,.5); color:var(--cyan);
+    cursor:pointer; box-shadow:0 0 10px rgba(34,230,255,.2); }
+  .miniBtn:active{ background:var(--cyan); color:#00141c; }
+  #hint{ position:fixed; bottom:190px; left:50%; transform:translateX(-50%); z-index:4;
+    font-size:12px; letter-spacing:2px; color:#8fd8ff; opacity:.75; pointer-events:none;
+    text-shadow:0 0 8px rgba(34,230,255,.6); text-align:center; }
+
+  /* ---------- title / win overlays ---------- */
+  .overlay{ position:fixed; inset:0; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; z-index:10; background:radial-gradient(ellipse at center, rgba(10,2,30,.55), rgba(3,0,10,.88));
+    backdrop-filter:blur(3px); }
+  .overlay.hidden{ display:none; }
+  .titleMain{ font-size:clamp(34px,7vw,72px); font-weight:900; letter-spacing:6px;
+    background:linear-gradient(180deg,#fff, var(--cyan) 45%, var(--pink));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 0 18px rgba(34,230,255,.8)) drop-shadow(0 0 40px rgba(255,46,136,.5));
+    animation:pulse 2.2s ease-in-out infinite; text-align:center; }
+  .titleSub{ margin-top:10px; font-size:clamp(12px,2vw,18px); letter-spacing:8px; color:#ffb3dd;
+    text-shadow:0 0 12px rgba(255,46,136,.9); }
+  .titleRules{ margin-top:26px; font-size:13px; line-height:2; letter-spacing:2px; color:#bfeaff;
+    text-align:center; opacity:.9; }
+  .titleRules b{ color:var(--gold); text-shadow:0 0 8px rgba(255,210,62,.8); }
+  .startBtn{ margin-top:34px; padding:16px 52px; font-size:18px; font-weight:bold; letter-spacing:4px;
+    color:#001018; background:linear-gradient(180deg,#a8f4ff,var(--cyan)); border:none; border-radius:14px;
+    box-shadow:0 0 34px rgba(34,230,255,.8); cursor:pointer; animation:pulse 1.6s ease-in-out infinite; }
+  .startBtn:active{ transform:scale(.95); }
+  @keyframes pulse{ 0%,100%{ transform:scale(1); opacity:1; } 50%{ transform:scale(1.03); opacity:.88; } }
+  #winOverlay .titleMain{ background:linear-gradient(180deg,#fff,var(--gold) 45%,var(--pink));
+    -webkit-background-clip:text; background-clip:text; }
+  #winName{ margin-top:14px; font-size:20px; letter-spacing:3px; color:#fff; text-shadow:0 0 14px rgba(255,210,62,.9); }
+  .neonFrame{ position:fixed; inset:10px; border:2px solid rgba(139,92,255,.35); border-radius:18px;
+    pointer-events:none; z-index:3; box-shadow:0 0 30px rgba(139,92,255,.25), inset 0 0 30px rgba(34,230,255,.12); }
+  .vignette{ position:fixed; inset:0; pointer-events:none; z-index:2;
+    background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,8,.55) 100%); }
+</style>
+  <script type="module" crossorigin src="./assets/index-B1fWhgaU.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div class="vignette"></div>
+<div class="neonFrame"></div>
+
+<div class="hud">
+  <div class="box">
+    <div class="label">Credits</div>
+    <div id="credits">10</div>
+    <div id="stateChip">READY</div>
+  </div>
+  <div class="box" style="text-align:right">
+    <div class="label">Neon UFO Catcher</div>
+    <div id="combo"></div>
+  </div>
+</div>
+
+<div id="hint">MOVE: WASD / ARROWS / DRAG &nbsp;·&nbsp; DROP: SPACE / TAP BIG BUTTON</div>
+
+<div class="dock">
+  <div class="dpad" id="dpad">
+    <div class="btn up" data-k="up">▲</div>
+    <div class="btn left" data-k="left">◀</div>
+    <div class="btn right" data-k="right">▶</div>
+    <div class="btn down" data-k="down">▼</div>
+    <div class="mid"></div>
+  </div>
+  <div class="sideCol">
+    <button class="miniBtn" id="coinBtn">+1 CREDIT</button>
+    <button class="miniBtn" id="soundBtn">SOUND: ON</button>
+    <button class="miniBtn" id="resetBtn">RESET PRIZES</button>
+  </div>
+  <button class="dropBtn" id="dropBtn">DROP<br>CLAW</button>
+</div>
+
+<div class="overlay" id="titleOverlay">
+  <div class="titleMain">NEON UFO CATCHER</div>
+  <div class="titleSub">★ MIDNIGHT ARCADE ★</div>
+  <div class="titleRules">
+    Slide the claw on <b>X / Y</b> — drop it over a plush capsule.<br>
+    Grab one and <b>drag it to the chute</b> before the claw closes.<br>
+    Prizes that slip away will be <b>loose and easy</b> to catch next time.<br>
+    <b>3 CREDITS</b> per drop · Start with <b>10</b>
+  </div>
+  <button class="startBtn" id="startBtn">INSERT COIN — START</button>
+</div>
+
+<div class="overlay hidden" id="winOverlay">
+  <div class="titleMain">★ PRIZE WON ★</div>
+  <div id="winName">NEON KITTEN</div>
+  <button class="startBtn" id="winBtn">KEEP PLAYING</button>
+</div>
+
+</body>
+</html>

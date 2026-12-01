@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOLLOW PEAK TRANSIT — Subterranean People-Mover</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307090c'/%3E%3Cpath d='M16 4 L28 16 L16 28 L4 16 Z' fill='none' stroke='%2322e0ff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ff3d5a'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-Co5hQPdr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B3hYukcS.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <!-- ===================== HUD ===================== -->
+    <div id="hud" class="ui">
+      <!-- top-left: wordmark + status -->
+      <div class="panel panel-tl">
+        <div class="wordmark">
+          <span class="wm-mark"></span>
+          <div>
+            <div class="wm-title">HOLLOW&nbsp;PEAK</div>
+            <div class="wm-sub">SUBTERRANEAN TRANSIT AUTHORITY</div>
+          </div>
+        </div>
+        <div class="status-row">
+          <span class="dot" id="status-dot"></span>
+          <span id="status-text">SURFACE — STATION MOUTH</span>
+        </div>
+      </div>
+
+      <!-- top-right: clock + depth -->
+      <div class="panel panel-tr">
+        <div class="big-clock" id="clock">07:00:00</div>
+        <div class="depth-row">
+          <span class="lbl">DEPTH</span>
+          <span class="val" id="depth-val">0 m</span>
+        </div>
+        <div class="depth-row">
+          <span class="lbl">ZONE</span>
+          <span class="val" id="zone-val">SURFACE</span>
+        </div>
+      </div>
+
+      <!-- bottom-left: system map -->
+      <div class="panel panel-bl">
+        <div class="panel-head">
+          <span>SYSTEM MAP</span>
+          <span class="map-legend">
+            <i style="background:#22e0ff"></i>ALPHA
+            <i style="background:#ff3d5a"></i>BETA
+          </span>
+        </div>
+        <svg id="map" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <marker id="arr" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M0,0 L8,4 L0,8 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g id="map-grid" class="map-grid"></g>
+          <g id="map-lines"></g>
+          <g id="map-stations"></g>
+          <g id="map-trains"></g>
+          <g id="map-camera"></g>
+        </svg>
+      </div>
+
+      <!-- bottom-right: controls -->
+      <div class="panel panel-br">
+        <div class="panel-head"><span>NAVIGATION</span></div>
+        <div class="key-row"><kbd>←</kbd><kbd>→</kbd><span>MOVE ALONG LINE</span></div>
+        <div class="key-row"><kbd>↑</kbd><kbd>↓</kbd><span>LOOK AROUND</span></div>
+        <div class="key-row"><kbd>1</kbd><kbd>2</kbd><span>JUMP TO STATION</span></div>
+        <div class="key-row"><kbd>SPACE</kbd><span>PAUSE / RESUME</span></div>
+        <div class="key-row"><kbd>ESC</kbd><span>RETURN TO SURFACE</span></div>
+      </div>
+
+      <!-- center: station banner -->
+      <div id="banner" class="banner hidden">
+        <div class="banner-line" id="banner-line">LINE ALPHA</div>
+        <div class="banner-name" id="banner-name">PEAK MOUTH</div>
+        <div class="banner-sub" id="banner-sub">SURFACE TERMINUS</div>
+      </div>
+
+      <!-- center-bottom: progress line -->
+      <div id="progress" class="progress">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+          <div class="progress-thumb" id="progress-thumb"></div>
+        </div>
+        <div class="progress-labels">
+          <span id="prog-from">PEAK MOUTH</span>
+          <span id="prog-to">DEEP HALL</span>
+        </div>
+      </div>
+
+      <!-- intro overlay -->
+      <div id="intro" class="intro">
+        <div class="intro-card">
+          <div class="intro-kicker">HOLLOW PEAK TRANSIT AUTHORITY</div>
+          <h1 class="intro-title">THE<br/>PEOPLE-MOVER<br/>BELOW</h1>
+          <p class="intro-copy">
+            A capsule network carved through a hollowed mountain.
+            Enter at the station mouth. Trace the line.
+            Follow the light down.
+          </p>
+          <div class="intro-keys">
+            <span><kbd>←</kbd><kbd>→</kbd> travel</span>
+            <span><kbd>↑</kbd><kbd>↓</kbd> look</span>
+            <span><kbd>SPACE</kbd> pause</span>
+          </div>
+          <button id="enter-btn" class="enter-btn">
+            <span class="eb-dot"></span> ENTER THE STATION
+          </button>
+          <div class="intro-foot">100% OFFLINE · WEBGL · NO TRACKING</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="err" class="err hidden"></div>
+  </div>
+</body>
+</html>

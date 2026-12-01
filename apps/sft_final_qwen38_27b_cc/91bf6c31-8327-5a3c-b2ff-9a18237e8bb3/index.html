@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HYPERLINE // Tesseract Transit</title>
+  <link rel="icon" href="data:," />
+  <script type="module" crossorigin src="./assets/index-Co3f6Le-.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-rLqQNcoI.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+    <div id="vignette"></div>
+    <div id="hud">
+      <div class="panel top-left">
+        <div class="brand">HYPERLINE<span>//</span>TESSERACT TRANSIT</div>
+        <div class="objective">REACH THE <b>HYPERCORE</b></div>
+        <div class="route-line">
+          <div class="route-label">NEXT SWITCH</div>
+          <div id="next-switch" class="next-switch">LAUNCH PAD</div>
+          <div id="next-choice" class="next-choice">CLICK TO ROTATE</div>
+        </div>
+      </div>
+      <div class="panel top-right">
+        <div class="stat"><span>TIME</span><b id="timer">00:00</b></div>
+        <div class="stat"><span>SHARDS</span><b id="shards">0 / 3</b></div>
+        <div class="stat"><span>BEST</span><b id="best">--:--</b></div>
+      </div>
+      <div class="panel bottom-left">
+        <div id="toast" class="toast"></div>
+      </div>
+      <div class="panel bottom-center">
+        <div class="prompt"><span class="key">CLICK / TAP</span> ROTATE · <span class="key">GO</span> LAUNCH</div>
+        <div class="buttons">
+          <button id="go-btn" class="btn go" disabled>GO ▶</button>
+          <button id="rewind-btn" class="btn">REWIND</button>
+          <button id="restart-btn" class="btn danger">RESTART</button>
+          <button id="mute-btn" class="btn">SOUND: ON</button>
+        </div>
+      </div>
+      <div class="panel bottom-right">
+        <div class="progress-label">ROUTE PROGRESS</div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+      </div>
+    </div>
+    <div id="overlay" class="overlay hidden">
+      <div class="overlay-card">
+        <div id="overlay-kicker" class="kicker">HYPERCORE REACHED</div>
+        <h1 id="overlay-title">ROUTE COMPLETE</h1>
+        <div id="overlay-stats" class="overlay-stats"></div>
+        <div id="overlay-msg" class="overlay-msg"></div>
+        <button id="overlay-btn" class="btn primary">RIDE AGAIN</button>
+      </div>
+    </div>
+    <div id="flash"></div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1626" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23c8f53f'/%3E%3Cpath d='M13 3 5 14h6l-1 7 9-12h-6l0-6Z' fill='%230b1626'/%3E%3C/svg%3E" />
+    <title>Campus Microgrid · Portable Power Station</title>
+    <script type="module" crossorigin src="./assets/index-6mR0sGKJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-TR-E9MHe.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="labels" aria-hidden="true"></div>
+
+    <header class="hud topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" fill="currentColor"/></svg>
+        </span>
+        <div class="brand-text">
+          <strong>CAMPUS MICROGRID</strong>
+          <small>Portable power station · live simulation</small>
+        </div>
+      </div>
+      <div class="top-status">
+        <span id="grid-chip" class="chip online">GRID ONLINE</span>
+        <span id="clock" class="clock">--:--:--</span>
+      </div>
+    </header>
+
+    <aside class="hud panel station-panel">
+      <div class="panel-head">
+        <span class="panel-title">POWER STATION</span>
+        <span id="station-badge" class="badge idle">IDLE</span>
+      </div>
+      <div class="battery-block">
+        <div class="battery-top">
+          <span id="battery-pct" class="battery-pct">100%</span>
+          <span id="battery-state" class="battery-state">CHARGING</span>
+        </div>
+        <div class="battery-bar"><div id="battery-fill" class="battery-fill"></div></div>
+      </div>
+      <div class="readout-grid">
+        <div class="readout"><label>OUTPUT</label><span id="output-kw">0.0 kW</span></div>
+        <div class="readout"><label>LOAD</label><span id="load-kw">0.0 kW</span></div>
+        <div class="readout"><label>GRID</label><span id="grid-status">ONLINE</span></div>
+        <div class="readout"><label>UPTIME</label><span id="uptime">00:00</span></div>
+      </div>
+      <p id="station-msg" class="station-msg">Station ready · grid online</p>
+    </aside>
+
+    <aside class="hud panel routes-panel">
+      <div class="panel-head">
+        <span class="panel-title">BUILDING ROUTES</span>
+        <span id="route-count" class="badge idle">0/3</span>
+      </div>
+      <div id="route-list" class="route-list"></div>
+      <p class="routes-hint">Click a building or row to reroute power.</p>
+    </aside>
+
+    <div class="hud bottom-bar">
+      <button id="blackout-btn" class="cta" type="button">
+        <span class="cta-icon" aria-hidden="true">⚡</span>
+        <span id="blackout-label">SIMULATE BLACKOUT</span>
+      </button>
+      <div class="bottom-hint">
+        <span class="dot legend-station"></span> Station
+        <span class="dot legend-grid"></span> Grid
+        <span class="dot legend-off"></span> Offline
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </body>
+</html>

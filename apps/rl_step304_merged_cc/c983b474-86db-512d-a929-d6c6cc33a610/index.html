@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Bone Breaker — Fossil Rush</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23241a12'/%3E%3Cpath d='M18 3 7 18h7l-2 11 11-15h-7z' fill='%2313c7b4'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-B2CsZyo1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B-noYonS.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div id="speed-lines"></div>
+      <div id="flash"></div>
+
+      <header id="hud-top">
+        <div class="brand">
+          <span class="brand-kicker">DIG SITE 07 // HIGH NOON</span>
+          <h1>BONE<span>BREAKER</span></h1>
+        </div>
+        <div class="timer-wrap">
+          <span class="hud-label">TIME LEFT</span>
+          <div id="timer">01:15</div>
+        </div>
+        <div class="fossil-wrap">
+          <span class="hud-label">FOSSIL FRAGMENTS</span>
+          <div class="fossil-count"><span id="fossil-count">0</span><span class="fossil-total">/ 14</span></div>
+          <div class="progress-track"><div id="progress-fill"></div></div>
+        </div>
+      </header>
+
+      <div id="toast-stack"></div>
+
+      <div id="hud-bottom-left">
+        <div class="speed-readout"><span id="speed">0</span><span class="speed-unit">KM/H</span></div>
+        <div class="boost-label">BOOST <span class="key">SHIFT</span></div>
+        <div class="boost-track"><div id="boost-fill"></div></div>
+      </div>
+
+      <div id="hud-bottom-right">
+        <span class="hud-label">SITE MAP</span>
+        <canvas id="minimap" width="180" height="180"></canvas>
+      </div>
+
+      <button id="mute-btn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="sound-wave" d="M16 8a5 5 0 0 1 0 8M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+
+      <div id="touch-controls">
+        <div class="touch-left">
+          <button data-action="left" aria-label="Steer left">◀</button>
+          <button data-action="right" aria-label="Steer right">▶</button>
+        </div>
+        <div class="touch-right">
+          <button data-action="drift" aria-label="Drift">DRIFT</button>
+          <button data-action="boost" aria-label="Boost">BOOST</button>
+          <button data-action="back" aria-label="Reverse">▼</button>
+          <button data-action="forward" aria-label="Accelerate">▲</button>
+        </div>
+      </div>
+
+      <section id="start-screen" class="overlay">
+        <div class="start-card">
+          <div class="eyebrow">DESERT DIG SITE // 07</div>
+          <h2>BONE<br /><span>BREAKER</span></h2>
+          <p class="tagline">Race the dig site. Smash the rocks.<br />Uncover the skeleton before the sun goes down.</p>
+          <div class="mission-row">
+            <div><strong>14</strong><span>FOSSIL FRAGMENTS</span></div>
+            <div><strong>75s</strong><span>ON THE CLOCK</span></div>
+            <div><strong>1</strong><span>COMPLETE SKELETON</span></div>
+          </div>
+          <div class="controls-grid">
+            <div><span class="key wide">WASD / ARROWS</span><span>Drive</span></div>
+            <div><span class="key wide">SPACE</span><span>Drift</span></div>
+            <div><span class="key wide">SHIFT</span><span>Boost</span></div>
+            <div><span class="key wide">M</span><span>Mute</span></div>
+          </div>
+          <button id="start-btn" class="cta">START THE DIG <span>→</span></button>
+          <p class="hint">Collect every glowing fossil. Rocks slow you down — hit them hard.</p>
+        </div>
+      </section>
+
+      <section id="end-screen" class="overlay hidden">
+        <div class="end-card">
+          <div id="end-eyebrow" class="eyebrow">DIG COMPLETE</div>
+          <h2 id="end-title">SKELETON<br /><span>ASSEMBLED</span></h2>
+          <svg id="skeleton-svg" viewBox="0 0 300 260" aria-hidden="true">
+            <g stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none">
+              <circle cx="150" cy="52" r="22" fill="#f3e2b8" stroke="none"/>
+              <path d="M150 74 L150 150"/>
+              <path d="M150 92 L95 118 M150 92 L205 118"/>
+              <path d="M150 112 L105 132 M150 112 L195 132"/>
+              <path d="M150 132 L108 148 M150 132 L192 148"/>
+              <path d="M150 150 L112 215 M150 150 L188 215"/>
+              <path d="M112 215 L100 245 M188 215 L200 245"/>
+              <path d="M95 118 L70 160 M205 118 L230 160"/>
+            </g>
+          </svg>
+          <p id="end-text" class="tagline"></p>
+          <div class="end-stats">
+            <div><strong id="stat-fossils">14/14</strong><span>FOSSILS</span></div>
+            <div><strong id="stat-rocks">0</strong><span>ROCKS SMASHED</span></div>
+            <div><strong id="stat-time">0:00</strong><span>TIME USED</span></div>
+          </div>
+          <button id="restart-btn" class="cta">DIG AGAIN <span>↻</span></button>
+        </div>
+      </section>
+
+      <div id="loading">WARMING UP THE ENGINE…</div>
+    </div>
+  </body>
+</html>

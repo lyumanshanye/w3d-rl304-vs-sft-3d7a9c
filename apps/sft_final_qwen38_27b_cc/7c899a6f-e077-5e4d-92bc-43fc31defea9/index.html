@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07141c" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307141c'/%3E%3Cpath d='M16 4l9 22H7z' fill='%23ffb454'/%3E%3C/svg%3E" />
+    <title>The Wandering Light</title>
+    <script type="module" crossorigin src="./assets/index-bVS1gjts.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-oVzxdG6j.css">
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="vignette"></div>
+    <div id="grain"></div>
+
+    <header class="hud-top">
+      <div class="brand">
+        <span class="eyebrow">A VOYAGE IN THREE ACTS</span>
+        <h1>THE WANDERING<br /><em>LIGHT</em></h1>
+        <p class="tagline">A lighthouse on stone legs, fleeing the storm.</p>
+      </div>
+      <div class="status">
+        <span class="dot"></span>
+        <span id="status-text">LEG ROOM · STONE DRIVE</span>
+      </div>
+    </header>
+
+    <nav class="rail" aria-label="Lighthouse levels">
+      <div class="rail-line"><div id="rail-fill"></div></div>
+      <button class="rail-dot active" data-progress="0.02"><span>01</span>Stone Legs</button>
+      <button class="rail-dot" data-progress="0.26"><span>02</span>Gear Room</button>
+      <button class="rail-dot" data-progress="0.42"><span>03</span>Boiler Deck</button>
+      <button class="rail-dot" data-progress="0.58"><span>04</span>Keeper's Quarters</button>
+      <button class="rail-dot" data-progress="0.82"><span>05</span>Lantern Loft</button>
+    </nav>
+
+    <section class="chapter" aria-live="polite">
+      <span id="chapter-index">ACT I</span>
+      <h2 id="chapter-title">The Stone Drive</h2>
+      <p id="chapter-copy">Six granite legs carry the tower over a churning sea. Below, gears turn the world into forward motion.</p>
+    </section>
+
+    <div class="scroll-hint">
+      <span>SCROLL TO ASCEND</span>
+      <div class="mouse"><div class="wheel"></div></div>
+    </div>
+
+    <div class="depth-readout">
+      <span>DEPTH</span>
+      <strong id="depth-value">−12 m</strong>
+    </div>
+
+    <div id="loader">
+      <div class="loader-inner">
+        <span class="eyebrow">IGNITING THE LAMP</span>
+        <div class="loader-bar"><div id="loader-fill"></div></div>
+        <span id="loader-text">Winding the gears…</span>
+      </div>
+    </div>
+
+  </body>
+</html>

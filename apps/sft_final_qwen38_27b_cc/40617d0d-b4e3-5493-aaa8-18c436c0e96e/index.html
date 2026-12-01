@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070b12" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='17' fill='none' stroke='%23b8f275' stroke-width='2'/%3E%3Ccircle cx='20' cy='20' r='4' fill='%23b8f275'/%3E%3C/svg%3E" />
+    <title>CENTRA 06 — Home Science Centrifuge</title>
+    <script type="module" crossorigin src="./assets/index-DNyNU8lO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bs47hqDZ.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+      <div class="vignette"></div>
+      <div class="grid-overlay"></div>
+
+      <header class="topbar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="20" cy="20" r="4" fill="currentColor"/>
+            <path d="M20 3v8M20 29v8M3 20h8M29 20h8" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <div>
+            <div class="brand-name">CENTRA</div>
+            <div class="brand-sub">HOME SCIENCE / 06</div>
+          </div>
+        </div>
+        <div class="top-status">
+          <span class="status-dot"></span>
+          <span id="system-status">SYSTEM READY</span>
+          <span class="divider"></span>
+          <span class="mono" id="clock">00:00:00</span>
+        </div>
+      </header>
+
+      <aside class="panel left-panel">
+        <div class="panel-heading">
+          <span class="eyebrow">CONTROL DECK</span>
+          <span class="mono muted" id="mode-label">IDLE</span>
+        </div>
+
+        <div class="rpm-block">
+          <div class="rpm-value"><span id="rpm-readout">0</span><small>RPM</small></div>
+          <div class="rpm-target mono" id="target-readout">TARGET 0</div>
+        </div>
+
+        <div class="slider-wrap">
+          <input id="speed-slider" type="range" min="0" max="4000" step="50" value="0" aria-label="Spin speed" />
+          <div class="slider-ticks mono"><span>0</span><span>1000</span><span>2000</span><span>3000</span><span>4000</span></div>
+        </div>
+
+        <div class="presets">
+          <button class="preset" data-rpm="800">GENTLE<span>800</span></button>
+          <button class="preset" data-rpm="1800">STANDARD<span>1800</span></button>
+          <button class="preset" data-rpm="3200">DEEP<span>3200</span></button>
+        </div>
+
+        <div class="actions">
+          <button id="start-btn" class="primary-btn"><span class="btn-icon">▶</span><span id="start-label">START SPIN</span></button>
+          <button id="reset-btn" class="ghost-btn" title="Reset separation">↺</button>
+        </div>
+
+        <div class="progress-block">
+          <div class="progress-label"><span>SEPARATION</span><span class="mono" id="progress-readout">0%</span></div>
+          <div class="progress-track"><div id="progress-bar" class="progress-fill"></div></div>
+          <div class="progress-meta mono"><span id="force-readout">0 × g</span><span id="timer-readout">00:00</span></div>
+        </div>
+
+        <div class="sample-list">
+          <div class="panel-heading sub"><span class="eyebrow">SAMPLES</span><span class="mono muted">6 TUBES</span></div>
+          <div id="sample-rows"></div>
+        </div>
+      </aside>
+
+      <aside class="panel right-panel">
+        <div class="panel-heading"><span class="eyebrow">LIVE ANALYSIS</span><span class="mono muted" id="sample-count">06 / 06</span></div>
+        <div class="analysis-title">Density stratification</div>
+        <div class="layer-legend" id="layer-legend"></div>
+        <div class="metric-grid">
+          <div class="metric"><span class="mono muted">ROTOR</span><strong id="rotor-metric">0.0°/s</strong></div>
+          <div class="metric"><span class="mono muted">FORCE</span><strong id="force-metric">0 × g</strong></div>
+          <div class="metric"><span class="mono muted">TEMP</span><strong>4.0 °C</strong></div>
+          <div class="metric"><span class="mono muted">BALANCE</span><strong class="ok">PASS</strong></div>
+        </div>
+        <div class="hint">Drag to orbit · Scroll to zoom<br/>Adjust speed to drive separation</div>
+      </aside>
+
+      <div class="bottom-bar">
+        <div class="bottom-left mono"><span class="pulse"></span> REAL-TIME SIMULATION</div>
+        <div class="bottom-center" id="tooltip"></div>
+        <div class="bottom-right mono">CENTRA OS v2.4.1</div>
+      </div>
+
+      <div class="loading" id="loading"><div class="loading-ring"></div><span>INITIALIZING ROTOR</span></div>
+    </div>
+  </body>
+</html>

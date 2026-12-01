@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Slab Transcoder</title>
+    <link rel="icon" href="data:," />
+    <script type="module" crossorigin src="./assets/index-Bt6r0P_J.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C97qsOco.css">
+  </head>
+  <body>
+    <main id="app" aria-label="Pixel Slab Transcoder 3D viewport"></main>
+    <aside class="panel" aria-label="Transcoder controls">
+      <header>
+        <h1>Pixel Slab Transcoder</h1>
+        <p class="subtitle">CSS pixels → extruded 3D slabs</p>
+      </header>
+      <div class="specs">
+        <span>800 × 1000 px</span>
+        <span>PPU 50</span>
+        <span>16 × 20 m</span>
+      </div>
+      <label class="field" for="badge-left">
+        <span class="field-label">Badge left <output id="badge-left-value" for="badge-left">700</output> px</span>
+        <input id="badge-left" type="number" min="0" max="800" step="10" value="700" />
+      </label>
+      <div class="actions">
+        <button id="reset" type="button">Reset fixture</button>
+        <label class="toggle" for="show-clipping">
+          <input id="show-clipping" type="checkbox" />
+          <span>Show clipping planes</span>
+        </label>
+      </div>
+      <ul class="legend" aria-label="Element colours">
+        <li><i style="--swatch:#334155"></i>root</li>
+        <li><i style="--swatch:#0f766e"></i>header</li>
+        <li><i style="--swatch:#1d4ed8"></i>sidebar</li>
+        <li><i style="--swatch:#6d28d9"></i>card</li>
+        <li><i style="--swatch:#b45309"></i>badge</li>
+      </ul>
+      <p class="hint">Drag to orbit · scroll to zoom · right-drag to pan</p>
+    </aside>
+  </body>
+</html>

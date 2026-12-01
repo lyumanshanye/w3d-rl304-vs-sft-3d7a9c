@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff5a3c'/%3E%3Ctext x='16' y='22' font-size='16' font-family='Arial' font-weight='bold' text-anchor='middle' fill='white'%3E!%3C/text%3E%3C/svg%3E" />
+  <title>Crash Test Lab — Interactive 3D Vehicle Crash Test</title>
+  <style>
+    :root {
+      --accent: #ff5a3c;
+      --accent2: #ffc24b;
+      --panel: rgba(13, 18, 28, 0.82);
+      --line: rgba(255, 255, 255, 0.12);
+      --text: #e8edf5;
+      --muted: #9aa7ba;
+      --green: #43d17c;
+      --red: #ff4d4d;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #0a0e16; }
+    body {
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    #app { position: fixed; inset: 0; }
+    canvas { display: block; }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ---------- top bar ---------- */
+    #topbar {
+      position: fixed; top: 14px; left: 14px; right: 14px;
+      display: flex; align-items: center; gap: 14px;
+      padding: 10px 16px; z-index: 10; pointer-events: none;
+    }
+    #topbar > * { pointer-events: auto; }
+    #logo {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; letter-spacing: 0.14em; font-size: 13px;
+      text-transform: uppercase; white-space: nowrap;
+    }
+    #logo .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 12px var(--accent);
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    #logo small { color: var(--muted); font-weight: 500; letter-spacing: 0.08em; }
+    #statusPill {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+      border: 1px solid var(--line);
+      background: rgba(10, 14, 22, 0.7);
+      text-transform: uppercase;
+    }
+    #statusPill .led { width: 8px; height: 8px; border-radius: 50%; background: #556; }
+    #statusPill.ready .led { background: var(--green); box-shadow: 0 0 10px var(--green); }
+    #statusPill.running .led { background: var(--accent2); box-shadow: 0 0 10px var(--accent2); animation: pulse 0.8s infinite; }
+    #statusPill.crashed .led { background: var(--red); box-shadow: 0 0 10px var(--red); }
+
+    /* ---------- left control panel ---------- */
+    #controls {
+      position: fixed; left: 14px; top: 74px; width: 264px;
+      padding: 16px; z-index: 10;
+    }
+    #controls h2 {
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 12px;
+    }
+    .row { margin-bottom: 14px; }
+    .row label {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--text); margin-bottom: 6px;
+    }
+    .row label .val { color: var(--accent2); font-weight: 700; font-variant-numeric: tabular-nums; }
+    input[type="range"] {
+      width: 100%; appearance: none; -webkit-appearance: none;
+      height: 4px; border-radius: 2px; background: #2a3548; outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none; -webkit-appearance: none;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent); border: 2px solid #fff2;
+      cursor: pointer; box-shadow: 0 0 10px rgba(255, 90, 60, 0.6);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent); border: 2px solid #fff2; cursor: pointer;
+    }
+    .seg { display: flex; gap: 6px; }
+    .seg button {
+      flex: 1; padding: 8px 4px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.06em; color: var(--muted);
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line);
+      border-radius: 8px; cursor: pointer; text-transform: uppercase;
+      transition: all 0.15s;
+    }
+    .seg button:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+    .seg button.on {
+      color: #10141c; background: var(--accent2);
+      border-color: var(--accent2); box-shadow: 0 0 14px rgba(255,194,75,0.4);
+    }
+    .toggles { display: flex; flex-direction: column; gap: 8px; }
+    .toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; cursor: pointer; user-select: none;
+    }
+    .toggle .sw {
+      width: 34px; height: 18px; border-radius: 999px;
+      background: #2a3548; position: relative; transition: background 0.15s;
+    }
+    .toggle .sw::after {
+      content: ""; position: absolute; top: 2px; left: 2px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: #8b98ad; transition: all 0.15s;
+    }
+    .toggle.on .sw { background: rgba(255, 90, 60, 0.55); }
+    .toggle.on .sw::after { left: 18px; background: #fff; }
+    #crashBtn {
+      width: 100%; margin-top: 4px; padding: 14px;
+      font-size: 14px; font-weight: 800; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #fff; cursor: pointer;
+      background: linear-gradient(135deg, #ff5a3c, #d92b12);
+      border: none; border-radius: 10px;
+      box-shadow: 0 6px 24px rgba(255, 74, 40, 0.45);
+      transition: transform 0.1s, box-shadow 0.15s, filter 0.15s;
+    }
+    #crashBtn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(255, 74, 40, 0.6); }
+    #crashBtn:active:not(:disabled) { transform: translateY(1px); }
+    #crashBtn:disabled { filter: grayscale(0.7) brightness(0.6); cursor: not-allowed; }
+    #resetBtn {
+      width: 100%; margin-top: 8px; padding: 9px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--muted); cursor: pointer;
+      background: transparent; border: 1px solid var(--line); border-radius: 8px;
+      transition: all 0.15s;
+    }
+    #resetBtn:hover { color: var(--text); border-color: rgba(255,255,255,0.35); }
+
+    /* ---------- right telemetry panel ---------- */
+    #telemetry {
+      position: fixed; right: 14px; top: 74px; width: 236px;
+      padding: 16px; z-index: 10;
+    }
+    #telemetry h2 {
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 12px;
+    }
+    .trow {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 5px 0; border-bottom: 1px dashed rgba(255,255,255,0.08);
+      font-size: 12px;
+    }
+    .trow:last-child { border-bottom: none; }
+    .trow .k { color: var(--muted); }
+    .trow .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+    .trow .v.warn { color: var(--accent2); }
+    .trow .v.bad { color: var(--red); }
+    .trow .v.good { color: var(--green); }
+    #gforceBarWrap {
+      margin-top: 10px; height: 8px; border-radius: 4px;
+      background: #202a3c; overflow: hidden;
+    }
+    #gforceBar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--green), var(--accent2) 55%, var(--red));
+      transition: width 0.1s linear;
+    }
+    #gforceLabel { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+    /* ---------- bottom hint ---------- */
+    #hint {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      padding: 7px 18px; font-size: 11px; color: var(--muted);
+      letter-spacing: 0.06em; z-index: 10; white-space: nowrap;
+    }
+    #hint b { color: var(--text); font-weight: 600; }
+
+    /* ---------- crash flash ---------- */
+    #flash {
+      position: fixed; inset: 0; background: #fff; opacity: 0;
+      pointer-events: none; z-index: 20;
+    }
+    #banner {
+      position: fixed; top: 22%; left: 50%; transform: translate(-50%, -50%) scale(0.8);
+      z-index: 21; pointer-events: none; opacity: 0;
+      font-size: 44px; font-weight: 900; letter-spacing: 0.3em;
+      color: #fff; text-transform: uppercase;
+      text-shadow: 0 0 30px rgba(255, 90, 60, 0.9), 0 4px 20px rgba(0,0,0,0.6);
+      transition: opacity 0.2s, transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1);
+      white-space: nowrap;
+    }
+    #banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+    @media (max-width: 900px) {
+      #controls { width: 220px; }
+      #telemetry { display: none; }
+      #banner { font-size: 28px; }
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-qwtDXvde.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="topbar" class="panel">
+    <div id="logo">
+      <span class="dot"></span>
+      CRASH&nbsp;TEST&nbsp;LAB <small>// FMV-50 FRONTAL IMPACT</small>
+    </div>
+    <div id="statusPill" class="ready">
+      <span class="led"></span><span id="statusText">ARMED</span>
+    </div>
+  </div>
+
+  <div id="controls" class="panel">
+    <h2>Impact Parameters</h2>
+    <div class="row">
+      <label>Impact Speed <span class="val" id="speedVal">56 km/h</span></label>
+      <input type="range" id="speed" min="20" max="120" step="1" value="56" />
+    </div>
+    <div class="row">
+      <label>Test Mode</label>
+      <div class="seg" id="modeSeg">
+        <button data-mode="full" class="on">Full Width</button>
+        <button data-mode="offset">40% Offset</button>
+      </div>
+    </div>
+    <div class="row">
+      <label>Restraints</label>
+      <div class="seg" id="beltSeg">
+        <button data-belt="on" class="on">Belted</button>
+        <button data-belt="off">Unbelted</button>
+      </div>
+    </div>
+    <div class="row">
+      <label>Camera</label>
+      <div class="seg" id="camSeg">
+        <button data-cam="side" class="on">Side</button>
+        <button data-cam="front">Front</button>
+        <button data-cam="dummy">Dummy</button>
+        <button data-cam="free">Free</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="toggles">
+        <div class="toggle on" id="tgSlowmo"><span>Slow Motion (×0.25)</span><span class="sw"></span></div>
+        <div class="toggle" id="tgXray"><span>X-Ray Body</span><span class="sw"></span></div>
+        <div class="toggle on" id="tgParticles"><span>Debris &amp; Particles</span><span class="sw"></span></div>
+      </div>
+    </div>
+    <button id="crashBtn">▶ Initiate Crash</button>
+    <button id="resetBtn">↺ Reset Rig</button>
+  </div>
+
+  <div id="telemetry" class="panel">
+    <h2>Telemetry</h2>
+    <div class="trow"><span class="k">Test Time</span><span class="v" id="tTime">0.000 s</span></div>
+    <div class="trow"><span class="k">Vehicle Speed</span><span class="v" id="tSpeed">0 km/h</span></div>
+    <div class="trow"><span class="k">Peak G-Force</span><span class="v" id="tG">0.0 g</span></div>
+    <div class="trow"><span class="k">Decel. Duration</span><span class="v" id="tDecel">—</span></div>
+    <div class="trow"><span class="k">Airbag</span><span class="v" id="tAirbag">STANDBY</span></div>
+    <div class="trow"><span class="k">Seatbelt</span><span class="v" id="tBelt">LOCKED</span></div>
+    <div class="trow"><span class="k">HIC (head)</span><span class="v" id="tHic">0</span></div>
+    <div id="gforceBarWrap"><div id="gforceBar"></div></div>
+    <div id="gforceLabel"><span>0 g</span><span>peak</span><span id="gMax">60 g</span></div>
+  </div>
+
+  <div id="hint" class="panel">
+    <b>Drag</b> orbit &nbsp;·&nbsp; <b>Scroll</b> zoom &nbsp;·&nbsp; <b>Space</b> crash &nbsp;·&nbsp; <b>R</b> reset
+  </div>
+
+  <div id="flash"></div>
+  <div id="banner">Impact</div>
+
+</body>
+</html>

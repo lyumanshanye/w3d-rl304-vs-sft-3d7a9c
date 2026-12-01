@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071014" />
+    <title>The Wandering Light</title>
+    <script type="module" crossorigin src="./assets/index-9-qP5ac6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DjSwVIoD.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="Interactive 3D lighthouse interior"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <p class="eyebrow">Archipelago No. 7 · Passage Active</p>
+          <h1>The Wandering Light</h1>
+        </div>
+      </div>
+      <div class="status">
+        <span class="status-dot"></span>
+        <span id="status-text">Legs in stride</span>
+      </div>
+    </header>
+
+    <aside class="altimeter" aria-label="Altitude">
+      <div class="alt-track">
+        <div class="alt-fill" id="alt-fill"></div>
+        <div class="alt-marker" id="alt-marker"></div>
+      </div>
+      <div class="alt-readout">
+        <span class="alt-label">Above keel</span>
+        <span class="alt-value"><span id="alt-number">08</span><small>m</small></span>
+      </div>
+    </aside>
+
+    <nav class="chapters" aria-label="Lighthouse levels">
+      <button class="chapter active" data-index="0"><span class="chapter-num">01</span><span class="chapter-name">Gear Room</span></button>
+      <button class="chapter" data-index="1"><span class="chapter-num">02</span><span class="chapter-name">Chart Deck</span></button>
+      <button class="chapter" data-index="2"><span class="chapter-num">03</span><span class="chapter-name">Spiral Ascent</span></button>
+      <button class="chapter" data-index="3"><span class="chapter-num">04</span><span class="chapter-name">Lantern Loft</span></button>
+    </nav>
+
+    <section class="chapter-copy" aria-live="polite">
+      <p class="chapter-index" id="chapter-index">Level 01 / 04</p>
+      <h2 id="chapter-title">The Churning Heart</h2>
+      <p id="chapter-desc">Beneath the waterline of the world, stone legs carry the tower forward. Gears turn the sea into motion.</p>
+    </section>
+
+    <footer class="controls">
+      <div class="scroll-cue">
+        <span class="scroll-line"></span>
+        <span>Scroll to climb</span>
+      </div>
+      <div class="speed-readout">
+        <span>Onward</span>
+        <strong id="speed-value">12.4</strong>
+        <span>knots</span>
+      </div>
+      <button class="auto-btn" id="auto-btn" aria-pressed="false">Auto ascent</button>
+    </footer>
+
+    <div class="intro" id="intro">
+      <div class="intro-inner">
+        <p class="eyebrow">A voyage in four levels</p>
+        <h2>From the<br /><em>churning deep</em><br />to the open sky.</h2>
+        <p class="intro-desc">Climb the living lighthouse. Watch the horizon move through every porthole. The storm is not a backdrop — it is the road.</p>
+        <button class="begin-btn" id="begin-btn">Begin the ascent <span>↑</span></button>
+      </div>
+    </div>
+
+  </body>
+</html>
